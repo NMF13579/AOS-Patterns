@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Library Snapshot Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "library_id",
+    "library_version",
+    "registry_version",
+    "pinned_revision",
+    "snapshot_digest",
+    "retrieval_mode",
+    "hidden_updates_allowed",
+    "validator_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "library_id": {
+      "type": "string",
+      "const": "AOS-SOLUTION-PATTERNS"
+    },
+    "library_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "registry_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pinned_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "snapshot_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "retrieval_mode": {
+      "type": "string",
+      "const": "local_read_only_snapshot"
+    },
+    "hidden_updates_allowed": {
+      "type": "boolean",
+      "const": false
+    },
+    "validator_status": {
+      "type": "string",
+      "enum": [
+        "NOT_RUN",
+        "PASS",
+        "FAIL",
+        "UNKNOWN_BLOCKED"
+      ]
+    }
+  }
+}

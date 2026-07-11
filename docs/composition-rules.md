@@ -1,34 +1,31 @@
 # Composition Rules
 
-Composition checks the selected patterns as a set.
+Composition rules define how a selected primary pattern grows into a safe, non-contradictory set.
 
-## What to verify
+## Composition order
 
-- prerequisites exist
-- required patterns exist
-- incompatible patterns are not selected together
-- safe defaults do not conflict
-- task ordering is valid
-- validation obligations are not duplicated or omitted
-- scope is not expanded by the library
-- unresolved decisions are surfaced, not hidden
+1. primary patterns
+2. required_patterns
+3. required_patterns of required_patterns
+4. validation obligations
+5. coverage matrix
 
-## Example compositions
+## Hard checks
 
-### Password recovery
+- prerequisites must be satisfied;
+- incompatible patterns must not coexist;
+- required patterns cannot be silently skipped;
+- dependency cycles block the result;
+- excluded required patterns block the result.
 
-Requires:
-- transactional messaging
-- rate limiting
-- audit logging
-- a human decision on session invalidation
+## Soft outcomes
 
-### Bulk messaging
+If a safe default exists and does not change product meaning or protected boundaries, the engine may record it as a decision candidate. Otherwise it remains unresolved.
 
-Requires:
-- rate limiting
-- idempotency
-- retry
-- audit logging
+## Selection vs implementation
 
-If a required cross-cutting pattern is missing, the composition is blocked.
+Selection planning does **not** mean implementation, validation evidence, approval, or release.
+
+## Consumption boundary
+
+Composition output may feed a decision ledger and a draft task breakdown, but it must not create a Controlled Task Brief, execution authorization, or router eligibility by itself.

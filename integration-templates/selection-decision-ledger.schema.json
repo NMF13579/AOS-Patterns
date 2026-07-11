@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Selection Decision Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "selection_report_ref",
+    "source_patterns",
+    "question",
+    "options",
+    "safe_default",
+    "safe_default_applicable",
+    "blocking",
+    "authority_required",
+    "human_decision_status",
+    "decision_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selection_report_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^SOL-[A-Z0-9-]+$"
+      },
+      "uniqueItems": true
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "safe_default": {},
+    "safe_default_applicable": {
+      "type": "boolean"
+    },
+    "blocking": {
+      "type": "boolean"
+    },
+    "authority_required": {
+      "type": "boolean"
+    },
+    "human_decision_status": {
+      "type": "string",
+      "enum": [
+        "UNRESOLVED",
+        "RESOLVED"
+      ]
+    },
+    "decision_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

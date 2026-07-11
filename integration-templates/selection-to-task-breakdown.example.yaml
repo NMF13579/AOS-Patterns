@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "selection_report_ref": "aos-state/pattern-selection/report.json",
+  "task_breakdown_status": "DRAFT",
+  "pattern_mappings": [
+    {
+      "pattern_id": "SOL-IDENTITY-PASSWORD-RECOVERY",
+      "blueprint_ref": "task-blueprints/sol-identity-password-recovery.md",
+      "proposed_task_kinds": [
+        "architecture",
+        "implementation",
+        "security",
+        "positive_validation",
+        "negative_validation",
+        "dogfood"
+      ]
+    }
+  ],
+  "coverage_mapping": [
+    {
+      "criterion_id": "REQ-AUTH-001.1",
+      "planned_task_ids": [],
+      "planning_status": "PLANNED"
+    }
+  ],
+  "authorization": {
+    "task_brief_created": false,
+    "execution_authorized": false
+  }
+}

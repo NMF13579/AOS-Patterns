@@ -1,0 +1,16 @@
+schema_version: 1
+task_brief_ref: "aos/task-briefs/password-recovery.md"
+selection_report_ref: "aos-state/pattern-selection/report.json"
+library_snapshot_ref: "aos-state/pattern-selection/library-snapshot.json"
+human_execution_authorization_ref: null
+routing_eligibility:
+  task_brief_exists: true
+  selection_blockers_resolved: false
+  human_execution_authorized: false
+  allowed_to_route: false
+router_constraints:
+  may_choose_executor: false
+  may_change_patterns: false
+  may_change_scope: false
+  may_resolve_decisions: false
+  may_grant_authority: false

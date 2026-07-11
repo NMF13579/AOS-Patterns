@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Library Update Impact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "previous_snapshot",
+    "candidate_snapshot",
+    "affected_selection_reports",
+    "affected_task_graphs",
+    "changes_detected",
+    "reselection_required",
+    "human_review_required"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "previous_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "digest"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "candidate_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "digest"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "affected_selection_reports": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "affected_task_graphs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "changes_detected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reselection_required": {
+      "type": "boolean"
+    },
+    "human_review_required": {
+      "type": "boolean"
+    }
+  }
+}

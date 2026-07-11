@@ -1,0 +1,15 @@
+schema_version: 1
+selection_report_ref: "aos-state/pattern-selection/report.json"
+library_snapshot_ref: "aos-state/pattern-selection/library-snapshot.json"
+engine_status: "SELECTION_COMPLETE_WITH_DECISIONS"
+library_maturity: "DRAFT"
+planning_action: "DRAFT_TASK_GRAPH_ONLY"
+execution_action: "NOT_AUTHORIZED"
+human_review_required: true
+blocking_conditions:
+  - "draft_library_maturity"
+  - "unresolved_decisions"
+authority:
+  approval_granted: false
+  execution_authorized: false
+  risk_profile_assigned: false

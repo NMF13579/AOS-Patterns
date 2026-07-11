@@ -1,0 +1,8 @@
+{
+  "fixture_id": "SEL-NEG-EMPTY-REQUEST",
+  "request_path": "fixtures/selection/negative/requests/empty-request.request.json",
+  "expected_status": "INVALID_REQUEST",
+  "expected_exit_code": 30,
+  "expected_error_code": "EMPTY_REQUEST",
+  "expected_message_contains": "empty request"
+}

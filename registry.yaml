@@ -39,7 +39,14 @@
         "OWASP_AUTHENTICATION_CHEATSHEET",
         "NIST_SP_800_63B",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "user_registration",
+        "account_creation",
+        "signup",
+        "invite_acceptance"
+      ],
+      "selection_mode": "primary"
     },
     {
       "pattern_id": "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
@@ -78,7 +85,14 @@
         "OWASP_AUTHENTICATION_CHEATSHEET",
         "NIST_SP_800_63B",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "password_authentication",
+        "login",
+        "reauthentication",
+        "credential_check"
+      ],
+      "selection_mode": "primary"
     },
     {
       "pattern_id": "SOL-IDENTITY-SESSION-MANAGEMENT",
@@ -90,9 +104,9 @@
       "summary": "Create, rotate, expire, revoke, and observe session state independently from authentication and authorization decisions.",
       "triggers": [
         "successful login",
-        "privilege change",
+        "session privilege change",
         "logout",
-        "security event"
+        "session security event"
       ],
       "prerequisites": [
         "successful authentication",
@@ -116,7 +130,14 @@
         "OWASP_SESSION_MANAGEMENT_CHEATSHEET",
         "NIST_SP_800_63B",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "session_management",
+        "session_rotation",
+        "session_revocation",
+        "logout"
+      ],
+      "selection_mode": "primary"
     },
     {
       "pattern_id": "SOL-IDENTITY-PASSWORD-RECOVERY",
@@ -157,7 +178,14 @@
         "OWASP_AUTHENTICATION_CHEATSHEET",
         "NIST_SP_800_63B",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "password_recovery",
+        "password_reset",
+        "replay_protection",
+        "recovery_token"
+      ],
+      "selection_mode": "primary"
     },
     {
       "pattern_id": "SOL-IDENTITY-EMAIL-VERIFICATION",
@@ -196,7 +224,13 @@
         "OWASP_FORGOT_PASSWORD_CHEATSHEET",
         "NIST_SP_800_63B",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "email_verification",
+        "address_verification",
+        "verification_token"
+      ],
+      "selection_mode": "primary"
     },
     {
       "pattern_id": "SOL-AUTHORIZATION-ROLE-BASED-ACCESS",
@@ -234,7 +268,14 @@
         "OWASP_ACCESS_CONTROL_CHEATSHEET",
         "OWASP_AUTHENTICATION_CHEATSHEET",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "role_based_access",
+        "authorization",
+        "permission_check",
+        "access_control"
+      ],
+      "selection_mode": "primary"
     },
     {
       "pattern_id": "SOL-MESSAGING-TRANSACTIONAL",
@@ -276,7 +317,15 @@
         "RFC_5322",
         "RFC_8058",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "transactional_messaging",
+        "payment_confirmation",
+        "notification_delivery",
+        "email_delivery",
+        "transactional_email"
+      ],
+      "selection_mode": "primary"
     },
     {
       "pattern_id": "SOL-MESSAGING-BULK",
@@ -314,7 +363,13 @@
         "RFC_8058",
         "RFC_5322",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "bulk_messaging",
+        "subscription_management",
+        "campaign_delivery"
+      ],
+      "selection_mode": "primary"
     },
     {
       "pattern_id": "SOL-CROSS-RATE-LIMITING",
@@ -353,7 +408,13 @@
         "RFC_6585",
         "OWASP_AUTHENTICATION_CHEATSHEET",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "rate_limiting",
+        "abuse_throttling",
+        "request_throttling"
+      ],
+      "selection_mode": "cross_cutting"
     },
     {
       "pattern_id": "SOL-CROSS-IDEMPOTENCY",
@@ -389,7 +450,13 @@
       "source_ids": [
         "RFC_9110",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "idempotency",
+        "duplicate_suppression",
+        "deduplication"
+      ],
+      "selection_mode": "cross_cutting"
     },
     {
       "pattern_id": "SOL-CROSS-RETRY",
@@ -426,7 +493,13 @@
       "source_ids": [
         "RFC_6585",
         "OWASP_LOGGING_CHEATSHEET"
-      ]
+      ],
+      "capabilities": [
+        "retry",
+        "backoff",
+        "failure_recovery"
+      ],
+      "selection_mode": "cross_cutting"
     },
     {
       "pattern_id": "SOL-CROSS-AUDIT-LOGGING",
@@ -464,7 +537,13 @@
       "source_ids": [
         "OWASP_LOGGING_CHEATSHEET",
         "NIST_SP_800_63B"
-      ]
+      ],
+      "capabilities": [
+        "audit_logging",
+        "security_logging",
+        "traceability"
+      ],
+      "selection_mode": "cross_cutting"
     }
   ]
 }

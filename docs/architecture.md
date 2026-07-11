@@ -10,6 +10,7 @@ The repository is organized as a small knowledge system:
 - `schemas/` define the expected shapes
 - `fixtures/` hold good and bad cases for validation
 - `validators/validate_library.py` enforces the local contract
+- `docs/repository-scope-and-content-policy.md` (`AOS-SP-REPOSITORY-SCOPE`) defines the repository boundary that the validator and reviewers enforce
 
 ## Design choices
 

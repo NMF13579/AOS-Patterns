@@ -1,0 +1,14 @@
+{
+  "fixture_id": "SEL-POS-TRANSACTIONAL-PAYMENT",
+  "request_path": "examples/selection/transactional-payment-notification.yaml",
+  "expected_status": "SELECTION_COMPLETE_WITH_DECISIONS",
+  "expected_exit_code": 10,
+  "expected_primary_patterns": [
+    "SOL-MESSAGING-TRANSACTIONAL"
+  ],
+  "expected_required_patterns": [
+    "SOL-CROSS-AUDIT-LOGGING",
+    "SOL-CROSS-IDEMPOTENCY",
+    "SOL-CROSS-RETRY"
+  ]
+}

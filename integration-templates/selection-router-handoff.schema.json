@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Selection Router Handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_brief_ref",
+    "selection_report_ref",
+    "library_snapshot_ref",
+    "routing_eligibility",
+    "router_constraints",
+    "human_execution_authorization_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "task_brief_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selection_report_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "library_snapshot_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "human_execution_authorization_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "routing_eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_brief_exists",
+        "selection_blockers_resolved",
+        "human_execution_authorized",
+        "allowed_to_route"
+      ],
+      "properties": {
+        "task_brief_exists": {
+          "type": "boolean"
+        },
+        "selection_blockers_resolved": {
+          "type": "boolean"
+        },
+        "human_execution_authorized": {
+          "type": "boolean"
+        },
+        "allowed_to_route": {
+          "type": "boolean"
+        }
+      }
+    },
+    "router_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "may_choose_executor",
+        "may_change_patterns",
+        "may_change_scope",
+        "may_resolve_decisions",
+        "may_grant_authority"
+      ],
+      "properties": {
+        "may_choose_executor": {
+          "type": "boolean"
+        },
+        "may_change_patterns": {
+          "type": "boolean"
+        },
+        "may_change_scope": {
+          "type": "boolean"
+        },
+        "may_resolve_decisions": {
+          "type": "boolean"
+        },
+        "may_grant_authority": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

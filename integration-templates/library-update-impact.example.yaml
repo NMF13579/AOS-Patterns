@@ -1,0 +1,15 @@
+schema_version: 1
+previous_snapshot:
+  revision: "abc123"
+  digest: "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+candidate_snapshot:
+  revision: "def456"
+  digest: "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+affected_selection_reports:
+  - "aos-state/pattern-selection/report.json"
+affected_task_graphs:
+  - "aos-state/task-graphs/password-recovery.json"
+changes_detected:
+  - "dependency_changed"
+reselection_required: true
+human_review_required: true

@@ -1,0 +1,19 @@
+request_id: EXAMPLE-PAYMENT-CONFIRMATION
+schema_version: 1
+capabilities:
+  - payment_confirmation
+  - transactional_messaging
+constraints:
+  application_type: web
+  delivery_channels:
+    - email
+  audit_required: true
+requirements:
+  - requirement_id: REQ-PAY-001
+    acceptance_criteria:
+      - criterion_id: REQ-PAY-001.1
+        capabilities:
+          - payment_confirmation
+      - criterion_id: REQ-PAY-001.2
+        capabilities:
+          - transactional_messaging

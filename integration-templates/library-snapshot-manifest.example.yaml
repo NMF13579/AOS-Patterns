@@ -1,0 +1,9 @@
+schema_version: 1
+library_id: "AOS-SOLUTION-PATTERNS"
+library_version: "0.1.0"
+registry_version: "0.1.0"
+pinned_revision: "bc57df442c0c715b5053ad36a140b5a22b236094"
+snapshot_digest: "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+retrieval_mode: "local_read_only_snapshot"
+hidden_updates_allowed: false
+validator_status: "NOT_RUN"

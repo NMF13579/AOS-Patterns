@@ -1,25 +1,51 @@
 # AOS-FARM Integration Contract
 
-This is a future contract for connecting AOS-FARM to a pinned revision of this library.
+This library is consumed as a **pinned, read-only snapshot**. It remains advisory for deterministic selection and composition only. The boundary contract is `docs/repository-scope-and-content-policy.md` (`AOS-SP-REPOSITORY-SCOPE`).
 
 ## Required conditions
 
-- select a specific library version and revision
-- record a manifest and digest
-- use a local read-only snapshot
-- do not read the moving `main` branch directly
-- do not allow hidden updates
-- re-validate after any explicit update
-- record the selected pattern IDs and versions in the consuming project
-- keep the consuming project's Specification as source of truth
-- keep the consuming project's task graph as source of truth for decomposition
-- keep the consuming project's evidence as proof of execution
-- fail closed on unknown or corrupted snapshots
+- pin a specific library revision and digest;
+- record a snapshot manifest;
+- use a local read-only snapshot;
+- do not read moving `main` or `dev` directly;
+- re-run validation after every explicit update;
+- keep the consuming project Specification as source of truth;
+- keep the consuming project task graph as source of truth for decomposition;
+- keep execution evidence in the consuming project, not in this library;
+- fail closed on unknown, corrupted, or drifting snapshots.
+
+## Artifact pack
+
+- `integration-templates/library-snapshot-manifest.*`
+- `integration-templates/selection-request-provenance.*`
+- `integration-templates/selection-consumption-record.*`
+- `integration-templates/selection-decision-ledger.*`
+- `integration-templates/selection-to-task-breakdown.*`
+- `integration-templates/selection-router-handoff.*`
+- `integration-templates/library-update-impact.*`
+
+## One-way flow
+
+```text
+Specification
+→ structured selection request
+→ deterministic selection report
+→ decision ledger
+→ draft task breakdown
+→ Controlled Task Brief
+→ explicit human execution authorization
+→ Router Agent
+→ Executor Agent
+```
 
 ## Authority boundary
 
-The external library does not grant execution authority, approval, or risk assignment.
+The external library does not grant execution authority, approval, Risk Profile assignment, commit, push, merge, or release authority.
+
+## Router boundary
+
+The Router Agent may choose an executor only after a separately authorized Controlled Task Brief exists. Router handoff must not change selected patterns, scope, decisions, or authority.
 
 ## Update rule
 
-Updates must be explicit, reviewed, and re-validated.
+Explicit update → validate snapshot → calculate impact → re-run selection → human review.

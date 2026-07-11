@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Selection To Task Breakdown",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "selection_report_ref",
+    "task_breakdown_status",
+    "pattern_mappings",
+    "coverage_mapping",
+    "authorization"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "selection_report_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_breakdown_status": {
+      "type": "string",
+      "const": "DRAFT"
+    },
+    "pattern_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pattern_id",
+          "blueprint_ref",
+          "proposed_task_kinds"
+        ],
+        "properties": {
+          "pattern_id": {
+            "type": "string",
+            "pattern": "^SOL-[A-Z0-9-]+$"
+          },
+          "blueprint_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proposed_task_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "coverage_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "planned_task_ids",
+          "planning_status"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "planned_task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "planning_status": {
+            "type": "string",
+            "enum": [
+              "UNPLANNED",
+              "PARTIALLY_PLANNED",
+              "PLANNED"
+            ]
+          }
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_brief_created",
+        "execution_authorized"
+      ],
+      "properties": {
+        "task_brief_created": {
+          "type": "boolean",
+          "const": false
+        },
+        "execution_authorized": {
+          "type": "boolean",
+          "const": false
+        }
+      }
+    }
+  }
+}

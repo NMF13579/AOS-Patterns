@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Selection Consumption Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "selection_report_ref",
+    "library_snapshot_ref",
+    "engine_status",
+    "library_maturity",
+    "planning_action",
+    "execution_action",
+    "human_review_required",
+    "blocking_conditions",
+    "authority"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "selection_report_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "library_snapshot_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engine_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "library_maturity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planning_action": {
+      "type": "string",
+      "enum": [
+        "ADVISORY_ONLY",
+        "DRAFT_TASK_GRAPH_ONLY",
+        "HUMAN_REVIEW_REQUIRED",
+        "UNKNOWN_BLOCKED"
+      ]
+    },
+    "execution_action": {
+      "type": "string",
+      "enum": [
+        "NOT_AUTHORIZED",
+        "UNKNOWN_BLOCKED"
+      ]
+    },
+    "human_review_required": {
+      "type": "boolean"
+    },
+    "blocking_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approval_granted",
+        "execution_authorized",
+        "risk_profile_assigned"
+      ],
+      "properties": {
+        "approval_granted": {
+          "type": "boolean",
+          "const": false
+        },
+        "execution_authorized": {
+          "type": "boolean",
+          "const": false
+        },
+        "risk_profile_assigned": {
+          "type": "boolean",
+          "const": false
+        }
+      }
+    }
+  }
+}

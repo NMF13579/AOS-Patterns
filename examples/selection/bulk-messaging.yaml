@@ -1,0 +1,17 @@
+request_id: EXAMPLE-BULK-MESSAGING
+schema_version: 1
+capabilities:
+  - bulk_messaging
+  - subscription_management
+constraints:
+  application_type: web
+  audit_required: true
+requirements:
+  - requirement_id: REQ-BULK-001
+    acceptance_criteria:
+      - criterion_id: REQ-BULK-001.1
+        capabilities:
+          - bulk_messaging
+      - criterion_id: REQ-BULK-001.2
+        capabilities:
+          - subscription_management

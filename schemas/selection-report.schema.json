@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AOS Selection Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "schema_version",
+    "library_id",
+    "library_version",
+    "final_status",
+    "primary_patterns",
+    "required_patterns",
+    "resolved_dependency_order",
+    "rejected_candidates",
+    "missing_prerequisites",
+    "conflicts",
+    "unmatched_capabilities",
+    "unresolved_decisions",
+    "coverage",
+    "validation_obligations",
+    "authority",
+    "error_code",
+    "message",
+    "provenance_status",
+    "request_provenance",
+    "selected_pattern_maturities",
+    "selection_consumption"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "library_id": {
+      "type": "string"
+    },
+    "library_version": {
+      "type": "string"
+    },
+    "final_status": {
+      "type": "string"
+    },
+    "primary_patterns": {
+      "type": "array"
+    },
+    "required_patterns": {
+      "type": "array"
+    },
+    "resolved_dependency_order": {
+      "type": "array"
+    },
+    "rejected_candidates": {
+      "type": "array"
+    },
+    "missing_prerequisites": {
+      "type": "array"
+    },
+    "conflicts": {
+      "type": "array"
+    },
+    "unmatched_capabilities": {
+      "type": "array"
+    },
+    "unresolved_decisions": {
+      "type": "array"
+    },
+    "coverage": {
+      "type": "array"
+    },
+    "validation_obligations": {
+      "type": "array"
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approval_granted",
+        "execution_authorized",
+        "risk_profile_assigned"
+      ],
+      "properties": {
+        "approval_granted": {
+          "type": "boolean"
+        },
+        "execution_authorized": {
+          "type": "boolean"
+        },
+        "risk_profile_assigned": {
+          "type": "boolean"
+        }
+      }
+    },
+    "error_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provenance_status": {
+      "type": "string",
+      "enum": [
+        "NOT_PROVIDED",
+        "PROVIDED"
+      ]
+    },
+    "request_provenance": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "selected_pattern_maturities": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "selection_consumption": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "specification_ref": {
+    "relative_path": "specs/password-recovery.md",
+    "revision": "abc123",
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "requirement_mappings": [
+    {
+      "requirement_id": "REQ-AUTH-001",
+      "source_locator": "#password-recovery",
+      "extracted_capabilities": [
+        "password_recovery"
+      ]
+    }
+  ],
+  "extraction_mode": "manual_or_ai_assisted",
+  "human_verified": false,
+  "scope_expansion_detected": false
+}

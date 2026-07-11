@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AOS Selection Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "schema_version",
+    "capabilities",
+    "requirements"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "application_type": {
+          "type": "string"
+        },
+        "delivery_channels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "persistent_sessions": {
+          "type": "boolean"
+        },
+        "audit_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirement_id",
+          "acceptance_criteria"
+        ],
+        "properties": {
+          "requirement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "criterion_id",
+                "capabilities"
+              ],
+              "properties": {
+                "criterion_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "explicit_decisions": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "excluded_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SOL-[A-Z0-9-]+$"
+      },
+      "uniqueItems": true
+    },
+    "preferred_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SOL-[A-Z0-9-]+$"
+      },
+      "uniqueItems": true
+    },
+    "provenance": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Selection Request Provenance",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specification_ref",
+        "requirement_mappings",
+        "extraction_mode",
+        "human_verified",
+        "scope_expansion_detected"
+      ],
+      "properties": {
+        "specification_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relative_path",
+            "revision",
+            "digest"
+          ],
+          "properties": {
+            "relative_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        },
+        "requirement_mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requirement_id",
+              "source_locator",
+              "extracted_capabilities"
+            ],
+            "properties": {
+              "requirement_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "extracted_capabilities": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        "extraction_mode": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "manual_or_ai_assisted",
+            "ai_assisted"
+          ]
+        },
+        "human_verified": {
+          "type": "boolean"
+        },
+        "scope_expansion_detected": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

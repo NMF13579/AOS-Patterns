@@ -1,79 +1,65 @@
-# AOS Solution Patterns
+# AOS-Solution-Patterns
 
-AOS Solution Patterns is a **versioned advisory library** of product and engineering patterns that AOS-FARM can consume when it turns an approved Specification into architecture, tasks, validation obligations, and expected evidence.
+Repository of Solution Patterns, registry metadata, composition rules, schemas, fixtures, and deterministic selection tooling.
 
-## What this is
+## What is here
 
-- a reusable library of pattern schemata, not production code
-- a source of architectural guidance, not project authority
-- a versioned registry with provenance and validation rules
+- pattern files under `patterns/`
+- registry index in `registry.yaml`
+- schemas in `schemas/`
+- deterministic selector in `pattern_selection/`
+- validation tooling in `validators/`
+- docs in `docs/`
 
-## What it is not
+## Deterministic Pattern Selection Engine
 
-- not the source of truth for a user project
-- not approval
-- not risk assignment
-- not execution authority
-- not a license decision
-- not a release
+The repository now includes a **Pattern Selection and Composition Engine**. It answers:
 
-## How an agent uses it
+> Which Solution Patterns are required for a structured Specification, and can the resulting set be safely composed?
 
-1. read the Specification
-2. extract required capabilities
-3. select matching patterns
-4. include mandatory cross-cutting patterns
-5. check prerequisites and incompatibilities
-6. compose an architecture proposal
-7. derive a task graph
-8. derive validation obligations and evidence expectations
-9. check coverage against acceptance criteria
+It does **not**:
+- act as an agent router;
+- perform LLM reasoning;
+- assign approval or risk profiles;
+- authorize execution, merge, push, or release.
 
-## Pattern vs code
+### CLI
 
-A pattern describes a proven engineering shape:
-- when it applies
-- when it does not apply
-- what decisions a human must make
-- what failure paths must exist
-- what security and privacy rules are mandatory
-- what evidence must exist
+```bash
+python3 -m pattern_selection.cli select   --request examples/selection/password-recovery-request.yaml   --registry registry.yaml   --json
+```
 
-It does **not** ship ready-made application code.
+### Status
 
-## Provenance
+Selection statuses are local engine states only:
+- `SELECTION_COMPLETE`
+- `SELECTION_COMPLETE_WITH_DECISIONS`
+- `NO_MATCH`
+- `MISSING_PREREQUISITE`
+- `PATTERN_CONFLICT`
+- `DEPENDENCY_CYCLE`
+- `INVALID_REQUEST`
+- `INVALID_REGISTRY`
+- `UNSUPPORTED_SCHEMA`
+- `HUMAN_REVIEW_REQUIRED`
+- `UNKNOWN_BLOCKED`
 
-Every security-critical rule must point to sources in `provenance/sources.yaml`. The library follows a neutral extraction process:
 
-source principle -> normalization -> applicability check -> own wording -> provenance
-
-## Verification
-
-Run:
+### Validation
 
 ```bash
 python3 validators/validate_library.py
 python3 validators/validate_library.py --json
-python3 -m unittest discover
+python3 -m unittest discover -s tests -v
 ```
 
-## Proposal workflow
+`fixtures/selection/negative/` uses explicit expected-refusal contracts. A negative fixture passes only when the Engine rejects it with its declared status and exit code; this validation PASS is not approval.
 
-To propose a new pattern, add:
-- a pattern file with frontmatter
-- a registry entry
-- provenance references
-- a task blueprint
-- tests and fixtures if the pattern changes validation behavior
+## Integration templates
 
-## Why main is not read directly
+`integration-templates/` contains the contract pack for future AOS-FARM consumption: snapshot identity, request provenance, selection consumption, decision ledger, draft task-breakdown mapping, constrained router handoff, and update impact. These templates are non-authoritative and do not implement routing or governance.
 
-AOS-FARM should consume a pinned revision and a local snapshot. The moving `main` branch is not the authoritative contract for consumption.
 
-## Approval and update rules
+## Repository scope policy
 
-- PASS is not approval
-- Evidence is not approval
-- UNKNOWN is not OK
-- NOT_RUN is not PASS
-- updates must be explicit
+The normative boundary document is `docs/repository-scope-and-content-policy.md` (`AOS-SP-REPOSITORY-SCOPE`). It defines what this repository may contain, what it must not contain, and why `AOS-Solution-Patterns` remains advisory-only and optional relative to `AOS-FARM`.

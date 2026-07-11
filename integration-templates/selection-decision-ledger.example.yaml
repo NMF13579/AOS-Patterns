@@ -1,0 +1,15 @@
+schema_version: 1
+decision_id: "revoke_all_sessions_after_password_reset"
+selection_report_ref: "aos-state/pattern-selection/report.json"
+source_patterns:
+  - "SOL-IDENTITY-PASSWORD-RECOVERY"
+question: "Revoke all existing sessions after password reset?"
+options:
+  - "revoke_all"
+  - "revoke_current_only"
+safe_default: null
+safe_default_applicable: false
+blocking: true
+authority_required: true
+human_decision_status: "UNRESOLVED"
+decision_ref: null

@@ -121,5 +121,43 @@ class FixtureTests(unittest.TestCase):
                 self.assert_fixture_error(rel, expected)
 
 
+class SelectionFixtureContractTests(unittest.TestCase):
+    def _temporary_manifest(self, payload):
+        tmp_dir = ROOT / '.aos-tmp'
+        tmp_dir.mkdir(exist_ok=True)
+        path = tmp_dir / 'selection-fixture-contract-test.json'
+        path.write_text(json.dumps(payload), encoding='utf-8')
+        self.addCleanup(lambda: path.unlink(missing_ok=True))
+        return path
+
+    def test_expected_negative_fixture_passes_contract(self):
+        check = mod.validate_selection_fixture(ROOT, ROOT / 'fixtures/selection/negative/empty-request.json', 'negative')
+        self.assertEqual(check.status, 'PASS', check.to_dict())
+
+    def test_unexpected_negative_status_fails_contract(self):
+        manifest = json.loads((ROOT / 'fixtures/selection/negative/empty-request.json').read_text(encoding='utf-8'))
+        manifest['expected_status'] = 'SELECTION_COMPLETE'
+        manifest['expected_exit_code'] = 0
+        check = mod.validate_selection_fixture(ROOT, self._temporary_manifest(manifest), 'negative')
+        self.assertEqual(check.status, 'FAIL', check.to_dict())
+
+    def test_unexpected_acceptance_fails_contract(self):
+        manifest = json.loads((ROOT / 'fixtures/selection/negative/empty-request.json').read_text(encoding='utf-8'))
+        manifest['request_path'] = 'examples/selection/password-recovery-request.yaml'
+        check = mod.validate_selection_fixture(ROOT, self._temporary_manifest(manifest), 'negative')
+        self.assertEqual(check.status, 'FAIL', check.to_dict())
+
+    def test_unstructured_loader_failure_fails_contract(self):
+        tmp_dir = ROOT / '.aos-tmp'
+        tmp_dir.mkdir(exist_ok=True)
+        request = tmp_dir / 'invalid-loader-request.json'
+        request.write_text('{}', encoding='utf-8')
+        self.addCleanup(lambda: request.unlink(missing_ok=True))
+        manifest = json.loads((ROOT / 'fixtures/selection/negative/empty-request.json').read_text(encoding='utf-8'))
+        manifest['request_path'] = '.aos-tmp/invalid-loader-request.json'
+        check = mod.validate_selection_fixture(ROOT, self._temporary_manifest(manifest), 'negative')
+        self.assertEqual(check.status, 'FAIL', check.to_dict())
+
+
 if __name__ == '__main__':
     unittest.main()
