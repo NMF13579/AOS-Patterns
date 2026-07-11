@@ -1,0 +1,5 @@
+{
+  "kind": "doctext",
+  "text": "NOT_RUN = PASS",
+  "expected_error": "NOT_RUN = PASS"
+}

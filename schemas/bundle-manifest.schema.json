@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AOS Solution Bundle Manifest",
+  "type": "object",
+  "required": [
+    "library_id",
+    "library_version",
+    "schema_version",
+    "release_revision",
+    "created_at",
+    "included_patterns",
+    "file_digests",
+    "validator_version",
+    "compatibility"
+  ]
+}

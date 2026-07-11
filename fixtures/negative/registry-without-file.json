@@ -1,0 +1,49 @@
+{
+  "kind": "registry",
+  "registry": {
+    "registry_id": "AOS-SOLUTION-PATTERNS-REGISTRY",
+    "schema_version": 1,
+    "registry_version": "0.1.0",
+    "patterns": [
+      {
+        "pattern_id": "SOL-IDENTITY-USER-REGISTRATION",
+        "title": "User Registration",
+        "category": "identity",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/identity/missing.md",
+        "summary": "Create an account with explicit user action, bounded abuse resistance, and a clear handoff to verification and authentication.",
+        "triggers": [
+          "new user signup",
+          "invite acceptance",
+          "account bootstrap"
+        ],
+        "prerequisites": [
+          "email channel available",
+          "password policy",
+          "rate limiting",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-CROSS-RATE-LIMITING",
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-IDENTITY-EMAIL-VERIFICATION",
+          "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+          "SOL-IDENTITY-SESSION-MANAGEMENT"
+        ],
+        "incompatible_patterns": [
+          "automatic account approval",
+          "silent privileged account creation"
+        ],
+        "source_ids": [
+          "OWASP_AUTHENTICATION_CHEATSHEET",
+          "NIST_SP_800_63B",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      }
+    ]
+  },
+  "expected_error": "missing file"
+}

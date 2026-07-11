@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AOS Solution Registry",
+  "type": "object",
+  "required": [
+    "registry_id",
+    "schema_version",
+    "registry_version",
+    "patterns"
+  ],
+  "properties": {
+    "registry_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer"
+    },
+    "registry_version": {
+      "type": "string"
+    },
+    "patterns": {
+      "type": "array"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AOS Solution Pattern Frontmatter",
+  "type": "object",
+  "required": [
+    "pattern_id",
+    "title",
+    "category",
+    "version",
+    "maturity",
+    "status",
+    "purpose",
+    "problem",
+    "applies_when",
+    "does_not_apply_when",
+    "prerequisites",
+    "required_user_flows",
+    "required_invariants",
+    "required_components",
+    "required_state",
+    "required_failure_paths",
+    "required_security",
+    "required_privacy",
+    "required_observability",
+    "required_accessibility",
+    "implementation_variants",
+    "required_decisions",
+    "safe_defaults",
+    "forbidden_shortcuts",
+    "anti_patterns",
+    "required_tasks",
+    "conditional_tasks",
+    "ordering_constraints",
+    "split_conditions",
+    "merge_conditions",
+    "required_validation",
+    "conditional_validation",
+    "evidence_expectations",
+    "required_patterns",
+    "related_patterns",
+    "incompatible_patterns",
+    "composition_notes",
+    "sources",
+    "last_reviewed"
+  ],
+  "properties": {
+    "pattern_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "maturity": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "problem": {
+      "type": "string"
+    },
+    "applies_when": {
+      "type": "string"
+    },
+    "does_not_apply_when": {
+      "type": "string"
+    },
+    "composition_notes": {
+      "type": "string"
+    },
+    "last_reviewed": {
+      "type": "string"
+    }
+  }
+}

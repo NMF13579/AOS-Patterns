@@ -1,0 +1,7 @@
+{
+  "kind": "composition",
+  "selection": [
+    "SOL-IDENTITY-PASSWORD-RECOVERY"
+  ],
+  "expected_error": "missing required pattern"
+}

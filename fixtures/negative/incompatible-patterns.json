@@ -1,0 +1,8 @@
+{
+  "kind": "composition",
+  "selection": [
+    "SOL-MESSAGING-TRANSACTIONAL",
+    "SOL-MESSAGING-BULK"
+  ],
+  "expected_error": "incompatible patterns"
+}

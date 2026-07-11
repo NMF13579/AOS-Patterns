@@ -1,0 +1,5 @@
+{
+  "kind": "doctext",
+  "text": "DRAFT is production-ready",
+  "expected_error": "DRAFT as production-ready"
+}

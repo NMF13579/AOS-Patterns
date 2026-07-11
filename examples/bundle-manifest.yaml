@@ -1,0 +1,29 @@
+{
+  "library_id": "AOS-SOLUTION-PATTERNS",
+  "library_version": "0.1.0",
+  "schema_version": 1,
+  "release_revision": "dev-snapshot-001",
+  "created_at": "2026-07-11T06:21:40Z",
+  "included_patterns": [
+    "SOL-AUTHORIZATION-ROLE-BASED-ACCESS",
+    "SOL-CROSS-AUDIT-LOGGING",
+    "SOL-CROSS-IDEMPOTENCY",
+    "SOL-CROSS-RATE-LIMITING",
+    "SOL-CROSS-RETRY",
+    "SOL-IDENTITY-EMAIL-VERIFICATION",
+    "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+    "SOL-IDENTITY-PASSWORD-RECOVERY",
+    "SOL-IDENTITY-SESSION-MANAGEMENT",
+    "SOL-IDENTITY-USER-REGISTRATION",
+    "SOL-MESSAGING-BULK",
+    "SOL-MESSAGING-TRANSACTIONAL"
+  ],
+  "file_digests": {
+    "README.md": "DIGEST_PLACEHOLDER"
+  },
+  "validator_version": "0.1.0",
+  "compatibility": {
+    "requires_snapshot": true,
+    "pinned_revision": true
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "doctext",
+  "text": "UNKNOWN = OK",
+  "expected_error": "UNKNOWN = OK"
+}

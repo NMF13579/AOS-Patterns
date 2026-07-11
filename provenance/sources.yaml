@@ -1,0 +1,167 @@
+{
+  "sources": [
+    {
+      "source_id": "OWASP_AUTHENTICATION_CHEATSHEET",
+      "title": "Authentication - OWASP Cheat Sheet Series",
+      "organization": "OWASP",
+      "source_type": "cheat_sheet",
+      "version_or_revision": "current",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "license": "OWASP content license (site-level)",
+      "authority_level": "authoritative_security_guidance",
+      "used_for": [
+        "password authentication",
+        "credential handling",
+        "MFA extension points",
+        "credential stuffing defense"
+      ]
+    },
+    {
+      "source_id": "OWASP_SESSION_MANAGEMENT_CHEATSHEET",
+      "title": "Session Management - OWASP Cheat Sheet Series",
+      "organization": "OWASP",
+      "source_type": "cheat_sheet",
+      "version_or_revision": "current",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "license": "OWASP content license (site-level)",
+      "authority_level": "authoritative_security_guidance",
+      "used_for": [
+        "session creation",
+        "rotation",
+        "logout",
+        "revocation",
+        "multi-device sessions"
+      ]
+    },
+    {
+      "source_id": "OWASP_FORGOT_PASSWORD_CHEATSHEET",
+      "title": "Forgot Password - OWASP Cheat Sheet Series",
+      "organization": "OWASP",
+      "source_type": "cheat_sheet",
+      "version_or_revision": "current",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "license": "OWASP content license (site-level)",
+      "authority_level": "authoritative_security_guidance",
+      "used_for": [
+        "password recovery",
+        "token handling",
+        "enumeration resistance",
+        "open redirect protection"
+      ]
+    },
+    {
+      "source_id": "OWASP_ACCESS_CONTROL_CHEATSHEET",
+      "title": "Access Control - OWASP Cheat Sheet Series",
+      "organization": "OWASP",
+      "source_type": "cheat_sheet",
+      "version_or_revision": "current",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Access_Control_Cheat_Sheet.html",
+      "license": "OWASP content license (site-level)",
+      "authority_level": "authoritative_security_guidance",
+      "used_for": [
+        "role based access",
+        "deny by default",
+        "authorization boundaries"
+      ]
+    },
+    {
+      "source_id": "OWASP_LOGGING_CHEATSHEET",
+      "title": "Logging - OWASP Cheat Sheet Series",
+      "organization": "OWASP",
+      "source_type": "cheat_sheet",
+      "version_or_revision": "current",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "license": "OWASP content license (site-level)",
+      "authority_level": "authoritative_security_guidance",
+      "used_for": [
+        "audit logging",
+        "privacy redaction",
+        "observability"
+      ]
+    },
+    {
+      "source_id": "NIST_SP_800_63B",
+      "title": "NIST Special Publication 800-63B: Digital Identity Guidelines - Authentication and Lifecycle Management",
+      "organization": "NIST",
+      "source_type": "standard",
+      "version_or_revision": "current web edition",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+      "license": "NIST public domain",
+      "authority_level": "authoritative_standard",
+      "used_for": [
+        "authentication assurance",
+        "lifecycle requirements",
+        "session management considerations",
+        "privacy considerations"
+      ]
+    },
+    {
+      "source_id": "RFC_6585",
+      "title": "RFC 6585: Additional HTTP Status Codes",
+      "organization": "IETF",
+      "source_type": "standard",
+      "version_or_revision": "April 2012",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://www.rfc-editor.org/info/rfc6585/",
+      "license": "IETF Trust / Simplified BSD for code excerpts",
+      "authority_level": "authoritative_standard",
+      "used_for": [
+        "429 too many requests",
+        "rate limiting responses"
+      ]
+    },
+    {
+      "source_id": "RFC_8058",
+      "title": "RFC 8058: Signaling One-Click Functionality for List Email Headers",
+      "organization": "IETF",
+      "source_type": "standard",
+      "version_or_revision": "January 2017",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://www.rfc-editor.org/info/rfc8058/",
+      "license": "IETF Trust / Simplified BSD for code excerpts",
+      "authority_level": "authoritative_standard",
+      "used_for": [
+        "bulk messaging unsubscribe handling",
+        "list email semantics",
+        "suppression workflows"
+      ]
+    },
+    {
+      "source_id": "RFC_9110",
+      "title": "RFC 9110: HTTP Semantics",
+      "organization": "IETF",
+      "source_type": "standard",
+      "version_or_revision": "June 2022",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://www.rfc-editor.org/info/rfc9110/",
+      "license": "IETF Trust / Revised BSD for code excerpts",
+      "authority_level": "authoritative_standard",
+      "used_for": [
+        "HTTP method semantics",
+        "idempotency reasoning",
+        "request/response boundaries"
+      ]
+    },
+    {
+      "source_id": "RFC_5322",
+      "title": "RFC 5322: Internet Message Format",
+      "organization": "IETF",
+      "source_type": "standard",
+      "version_or_revision": "October 2008",
+      "retrieved_at": "2026-07-11T06:21:40Z",
+      "url": "https://www.rfc-editor.org/info/rfc5322/",
+      "license": "IETF Trust / Simplified BSD for code excerpts",
+      "authority_level": "authoritative_standard",
+      "used_for": [
+        "email header/body structure",
+        "message formatting"
+      ]
+    }
+  ]
+}

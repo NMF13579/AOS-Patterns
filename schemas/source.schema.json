@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AOS Provenance Source",
+  "type": "object",
+  "required": [
+    "source_id",
+    "title",
+    "organization",
+    "source_type",
+    "version_or_revision",
+    "retrieved_at",
+    "url",
+    "license",
+    "authority_level",
+    "used_for"
+  ]
+}

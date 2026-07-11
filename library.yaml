@@ -1,0 +1,29 @@
+{
+  "library_id": "AOS-SOLUTION-PATTERNS",
+  "name": "AOS Solution Patterns",
+  "schema_version": 1,
+  "library_version": "0.1.0",
+  "status": "DRAFT",
+  "default_language": "en",
+  "content_model": "markdown_with_structured_frontmatter",
+  "authority": {
+    "advisory_only": true,
+    "is_project_source_of_truth": false,
+    "grants_approval": false,
+    "assigns_risk_profile": false,
+    "grants_execution_authority": false,
+    "permits_scope_expansion": false
+  },
+  "consumption": {
+    "live_remote_main_allowed": false,
+    "pinned_revision_required": true,
+    "manifest_validation_required": true,
+    "digest_verification_required": true,
+    "local_snapshot_required": true,
+    "automatic_update_allowed": false
+  },
+  "integrity": {
+    "authenticity_upper_bound": "DIGEST_BOUND",
+    "digest_is_not_authenticity": true
+  }
+}

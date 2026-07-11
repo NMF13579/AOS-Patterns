@@ -1,0 +1,5 @@
+{
+  "kind": "doctext",
+  "text": "PASS = approval",
+  "expected_error": "PASS = approval"
+}

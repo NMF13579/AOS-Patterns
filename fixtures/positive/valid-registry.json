@@ -1,0 +1,474 @@
+{
+  "kind": "registry",
+  "registry": {
+    "registry_id": "AOS-SOLUTION-PATTERNS-REGISTRY",
+    "schema_version": 1,
+    "registry_version": "0.1.0",
+    "patterns": [
+      {
+        "pattern_id": "SOL-IDENTITY-USER-REGISTRATION",
+        "title": "User Registration",
+        "category": "identity",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/identity/sol-identity-user-registration.md",
+        "summary": "Create an account with explicit user action, bounded abuse resistance, and a clear handoff to verification and authentication.",
+        "triggers": [
+          "new user signup",
+          "invite acceptance",
+          "account bootstrap"
+        ],
+        "prerequisites": [
+          "email channel available",
+          "password policy",
+          "rate limiting",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-CROSS-RATE-LIMITING",
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-IDENTITY-EMAIL-VERIFICATION",
+          "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+          "SOL-IDENTITY-SESSION-MANAGEMENT"
+        ],
+        "incompatible_patterns": [
+          "automatic account approval",
+          "silent privileged account creation"
+        ],
+        "source_ids": [
+          "OWASP_AUTHENTICATION_CHEATSHEET",
+          "NIST_SP_800_63B",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+        "title": "Password Authentication",
+        "category": "identity",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/identity/sol-identity-password-authentication.md",
+        "summary": "Verify credentials, resist brute force, and hand off cleanly to session management without mixing authorization decisions.",
+        "triggers": [
+          "login attempt",
+          "re-authentication",
+          "credential check"
+        ],
+        "prerequisites": [
+          "stored password hash",
+          "rate limiting",
+          "audit logging",
+          "password recovery path"
+        ],
+        "required_patterns": [
+          "SOL-CROSS-RATE-LIMITING",
+          "SOL-CROSS-AUDIT-LOGGING",
+          "SOL-IDENTITY-SESSION-MANAGEMENT"
+        ],
+        "related_patterns": [
+          "SOL-IDENTITY-PASSWORD-RECOVERY",
+          "SOL-IDENTITY-EMAIL-VERIFICATION",
+          "SOL-AUTHORIZATION-ROLE-BASED-ACCESS"
+        ],
+        "incompatible_patterns": [
+          "passwordless-only authentication",
+          "authorization embedded in password check"
+        ],
+        "source_ids": [
+          "OWASP_AUTHENTICATION_CHEATSHEET",
+          "NIST_SP_800_63B",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-IDENTITY-SESSION-MANAGEMENT",
+        "title": "Session Management",
+        "category": "identity",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/identity/sol-identity-session-management.md",
+        "summary": "Create, rotate, expire, revoke, and observe session state independently from authentication and authorization decisions.",
+        "triggers": [
+          "successful login",
+          "privilege change",
+          "logout",
+          "security event"
+        ],
+        "prerequisites": [
+          "successful authentication",
+          "secure transport",
+          "session store or token strategy",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+          "SOL-AUTHORIZATION-ROLE-BASED-ACCESS",
+          "SOL-CROSS-RATE-LIMITING"
+        ],
+        "incompatible_patterns": [
+          "stateless implicit login without revocation story",
+          "shared session across untrusted devices without isolation"
+        ],
+        "source_ids": [
+          "OWASP_SESSION_MANAGEMENT_CHEATSHEET",
+          "NIST_SP_800_63B",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-IDENTITY-PASSWORD-RECOVERY",
+        "title": "Password Recovery",
+        "category": "identity",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/identity/sol-identity-password-recovery.md",
+        "summary": "Recover access through a single-use token flow with enumeration resistance, delivery failure handling, and a human decision on session invalidation.",
+        "triggers": [
+          "forgot password request",
+          "support-assisted reset",
+          "compromised credential recovery"
+        ],
+        "prerequisites": [
+          "email or other recovery channel",
+          "rate limiting",
+          "transactional messaging",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-MESSAGING-TRANSACTIONAL",
+          "SOL-CROSS-RATE-LIMITING",
+          "SOL-CROSS-AUDIT-LOGGING",
+          "SOL-IDENTITY-SESSION-MANAGEMENT"
+        ],
+        "related_patterns": [
+          "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+          "SOL-IDENTITY-EMAIL-VERIFICATION",
+          "SOL-CROSS-IDEMPOTENCY"
+        ],
+        "incompatible_patterns": [
+          "open-ended recovery without token expiry",
+          "password recovery that silently grants new sessions"
+        ],
+        "source_ids": [
+          "OWASP_FORGOT_PASSWORD_CHEATSHEET",
+          "OWASP_AUTHENTICATION_CHEATSHEET",
+          "NIST_SP_800_63B",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-IDENTITY-EMAIL-VERIFICATION",
+        "title": "Email Verification",
+        "category": "identity",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/identity/sol-identity-email-verification.md",
+        "summary": "Confirm ownership of an email address using a bounded token flow with replay protection and delivery failure handling.",
+        "triggers": [
+          "new registration",
+          "changed email address",
+          "risk-based re-verification"
+        ],
+        "prerequisites": [
+          "email channel",
+          "transactional messaging",
+          "rate limiting",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-MESSAGING-TRANSACTIONAL",
+          "SOL-CROSS-RATE-LIMITING",
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-IDENTITY-USER-REGISTRATION",
+          "SOL-IDENTITY-PASSWORD-RECOVERY",
+          "SOL-CROSS-IDEMPOTENCY"
+        ],
+        "incompatible_patterns": [
+          "email verification that grants irreversible privilege without confirmation"
+        ],
+        "source_ids": [
+          "OWASP_AUTHENTICATION_CHEATSHEET",
+          "OWASP_FORGOT_PASSWORD_CHEATSHEET",
+          "NIST_SP_800_63B",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-AUTHORIZATION-ROLE-BASED-ACCESS",
+        "title": "Role-Based Access Control",
+        "category": "authorization",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/authorization/sol-authorization-role-based-access.md",
+        "summary": "Make authorization decisions from explicit roles and permissions after authentication, with deny-by-default behavior and auditability.",
+        "triggers": [
+          "protected action",
+          "resource access request",
+          "privilege change",
+          "admin workflow"
+        ],
+        "prerequisites": [
+          "authenticated principal",
+          "role catalog",
+          "permission mapping",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-IDENTITY-SESSION-MANAGEMENT",
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+          "SOL-IDENTITY-SESSION-MANAGEMENT"
+        ],
+        "incompatible_patterns": [
+          "implicit allow based on route guesswork",
+          "authorization embedded in login step"
+        ],
+        "source_ids": [
+          "OWASP_ACCESS_CONTROL_CHEATSHEET",
+          "OWASP_AUTHENTICATION_CHEATSHEET",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-MESSAGING-TRANSACTIONAL",
+        "title": "Transactional Messaging",
+        "category": "messaging",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/messaging/sol-messaging-transactional.md",
+        "summary": "Send event-driven, user-specific messages with explicit recipient selection, idempotency, retry, and delivery observability.",
+        "triggers": [
+          "account event",
+          "payment confirmation",
+          "password recovery",
+          "verification request",
+          "security alert"
+        ],
+        "prerequisites": [
+          "message event",
+          "recipient resolution",
+          "template version",
+          "provider boundary",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-CROSS-IDEMPOTENCY",
+          "SOL-CROSS-RETRY",
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-IDENTITY-PASSWORD-RECOVERY",
+          "SOL-IDENTITY-EMAIL-VERIFICATION",
+          "SOL-CROSS-RATE-LIMITING",
+          "SOL-MESSAGING-BULK"
+        ],
+        "incompatible_patterns": [
+          "campaign-style bulk delivery without consent model"
+        ],
+        "source_ids": [
+          "RFC_5322",
+          "RFC_8058",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-MESSAGING-BULK",
+        "title": "Bulk Messaging",
+        "category": "messaging",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/messaging/sol-messaging-bulk.md",
+        "summary": "Run consent-aware campaigns with suppression, batching, rate limits, retries, and stop controls.",
+        "triggers": [
+          "campaign launch",
+          "broadcast notice",
+          "product update mailing"
+        ],
+        "prerequisites": [
+          "confirmed sending basis",
+          "suppression list",
+          "user preferences",
+          "campaign lifecycle",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-CROSS-RATE-LIMITING",
+          "SOL-CROSS-IDEMPOTENCY",
+          "SOL-CROSS-RETRY",
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-MESSAGING-TRANSACTIONAL"
+        ],
+        "incompatible_patterns": [
+          "transactional-only flow",
+          "campaign without consent basis"
+        ],
+        "source_ids": [
+          "RFC_8058",
+          "RFC_5322",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-CROSS-RATE-LIMITING",
+        "title": "Rate Limiting",
+        "category": "cross-cutting",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/cross-cutting/sol-cross-rate-limiting.md",
+        "summary": "Bound request or action volume using explicit policy keys, safe failure behavior, and observable throttling.",
+        "triggers": [
+          "abuse risk",
+          "burst traffic",
+          "sensitive action",
+          "provider quota"
+        ],
+        "prerequisites": [
+          "policy scope",
+          "identity or client key",
+          "time window",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+          "SOL-IDENTITY-PASSWORD-RECOVERY",
+          "SOL-IDENTITY-EMAIL-VERIFICATION",
+          "SOL-MESSAGING-BULK"
+        ],
+        "incompatible_patterns": [
+          "unbounded retry loop",
+          "throttle policy hidden from operators"
+        ],
+        "source_ids": [
+          "RFC_6585",
+          "OWASP_AUTHENTICATION_CHEATSHEET",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-CROSS-IDEMPOTENCY",
+        "title": "Idempotency",
+        "category": "cross-cutting",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/cross-cutting/sol-cross-idempotency.md",
+        "summary": "Make repeated requests safe by binding a stable key to one effect and one result within a bounded scope.",
+        "triggers": [
+          "retries",
+          "network uncertainty",
+          "double-submit risk",
+          "queued delivery"
+        ],
+        "prerequisites": [
+          "stable idempotency key",
+          "dedupe store",
+          "scope definition",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-MESSAGING-TRANSACTIONAL",
+          "SOL-MESSAGING-BULK",
+          "SOL-CROSS-RETRY"
+        ],
+        "incompatible_patterns": [
+          "replaying non-idempotent side effects without dedupe contract"
+        ],
+        "source_ids": [
+          "RFC_9110",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-CROSS-RETRY",
+        "title": "Retry",
+        "category": "cross-cutting",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/cross-cutting/sol-cross-retry.md",
+        "summary": "Retry only explicitly retryable failures with bounded attempts, backoff, jitter, and visible terminal states.",
+        "triggers": [
+          "transient dependency failure",
+          "timeout",
+          "temporary network error",
+          "provider rate limit"
+        ],
+        "prerequisites": [
+          "failure classification",
+          "retry budget",
+          "backoff policy",
+          "audit logging"
+        ],
+        "required_patterns": [
+          "SOL-CROSS-AUDIT-LOGGING"
+        ],
+        "related_patterns": [
+          "SOL-CROSS-IDEMPOTENCY",
+          "SOL-MESSAGING-TRANSACTIONAL",
+          "SOL-MESSAGING-BULK"
+        ],
+        "incompatible_patterns": [
+          "infinite retry loop",
+          "retrying non-retryable validation failure"
+        ],
+        "source_ids": [
+          "RFC_6585",
+          "OWASP_LOGGING_CHEATSHEET"
+        ]
+      },
+      {
+        "pattern_id": "SOL-CROSS-AUDIT-LOGGING",
+        "title": "Audit Logging",
+        "category": "cross-cutting",
+        "version": "0.1.0",
+        "maturity": "DRAFT",
+        "path": "patterns/cross-cutting/sol-cross-audit-logging.md",
+        "summary": "Emit tamper-aware security and lifecycle events with explicit privacy redaction and retention rules.",
+        "triggers": [
+          "security event",
+          "state transition",
+          "admin action",
+          "policy decision",
+          "delivery result"
+        ],
+        "prerequisites": [
+          "event taxonomy",
+          "redaction policy",
+          "retention policy",
+          "sink availability"
+        ],
+        "required_patterns": [],
+        "related_patterns": [
+          "SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+          "SOL-IDENTITY-PASSWORD-RECOVERY",
+          "SOL-AUTHORIZATION-ROLE-BASED-ACCESS",
+          "SOL-MESSAGING-TRANSACTIONAL",
+          "SOL-MESSAGING-BULK"
+        ],
+        "incompatible_patterns": [
+          "silent security changes",
+          "logs with secrets by default"
+        ],
+        "source_ids": [
+          "OWASP_LOGGING_CHEATSHEET",
+          "NIST_SP_800_63B"
+        ]
+      }
+    ]
+  }
+}
