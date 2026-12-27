@@ -1,0 +1,6 @@
+{
+  "fixture_id": "UX-NEG-UNKNOWN-ACTOR",
+  "request": "fixtures/ux-review/negative/requests/page-unknown-actor.yaml",
+  "expected_status": "INVALID_REQUEST",
+  "expected_exit_code": 30
+}

@@ -1,6 +1,9 @@
 # AGENTS
 
-Primary boundary contract: `docs/repository-scope-and-content-policy.md` (`AOS-SP-REPOSITORY-SCOPE`). If a proposed change touches agent control, project control, lifecycle, approval, Risk Profile, or execution authority, treat it as out of scope for this repository and escalate to human review.
+Primary boundary contract: `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`). If a proposed change touches agent control, project control, lifecycle, approval, Risk Profile, or execution authority, treat it as out of scope for this repository and escalate to human review.
+
+Section-addition workflow: `docs/library-evolution-algorithm.md`. When adding a new section, pattern family, advisory engine, schema family, or authoring contract, follow that algorithm instead of improvising a local workflow.
+Use `templates/new-section-manifest.template.yaml` as the checklist/template before implementation begins, then store the filled result under `section-manifests/`.
 
 ## Operating mode
 
@@ -60,3 +63,10 @@ Primary boundary contract: `docs/repository-scope-and-content-policy.md` (`AOS-S
 - `integration-templates/` defines non-authoritative consumption contracts for future AOS-FARM integration.
 - Do not treat integration templates as Solution Patterns or approval artifacts.
 - Do not let a selection report or router handoff imply execution authority.
+
+## UX review library
+
+- `ux_knowledge/` is advisory-only and deterministic.
+- UX review reports are not project decisions.
+- `authority.*` fields must always remain `false`.
+- Keep UX knowledge framework-neutral; do not generate components or final visual style here.

@@ -1,0 +1,31 @@
+{
+  "request_id": "cogitor-service",
+  "schema_version": 1,
+  "capabilities": [
+    "input_validation",
+    "operational_diagnostics"
+  ],
+  "requirements": [
+    {
+      "requirement_id": "SYN-cogitor-service",
+      "acceptance_criteria": [
+        {
+          "criterion_id": "SYN-input_validation",
+          "capabilities": [
+            "input_validation"
+          ]
+        },
+        {
+          "criterion_id": "SYN-operational_diagnostics",
+          "capabilities": [
+            "operational_diagnostics"
+          ]
+        }
+      ]
+    }
+  ],
+  "explicit_decisions": {
+    "input_contract_defined": true,
+    "diagnostic_scope_defined": true
+  }
+}

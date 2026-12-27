@@ -1,0 +1,6 @@
+{
+  "fixture_id": "UX-NEG-MISSING-PAGE",
+  "request": "fixtures/ux-review/negative/requests/journey-missing-page.yaml",
+  "expected_status": "INVALID_REQUEST",
+  "expected_exit_code": 30
+}

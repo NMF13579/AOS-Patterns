@@ -1,0 +1,11 @@
+{
+  "fixture_id": "eq-write",
+  "request_path": "examples/selection/eq-write.json",
+  "expected_status": "SELECTION_COMPLETE_WITH_DECISIONS",
+  "expected_exit_code": 10,
+  "expected_primary_patterns": [
+    "SOL-CROSS-CONCURRENCY-CONTROL",
+    "SOL-CROSS-TENANT-ISOLATION"
+  ],
+  "expected_required_patterns": []
+}

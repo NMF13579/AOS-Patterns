@@ -1,0 +1,11 @@
+{
+  "fixture_id": "service-boundaries",
+  "request_path": "examples/selection/service-boundaries.json",
+  "expected_status": "SELECTION_COMPLETE_WITH_DECISIONS",
+  "expected_exit_code": 10,
+  "expected_primary_patterns": [
+    "SOL-CROSS-INPUT-VALIDATION",
+    "SOL-CROSS-SECRET-HANDLING"
+  ],
+  "expected_required_patterns": []
+}

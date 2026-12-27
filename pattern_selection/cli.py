@@ -3,25 +3,24 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+from repo_runtime import confined_path
 
 from .formats import dump_data
 from .registry_loader import RegistryLoaderError
 from .selection_engine import STATUS_TO_EXIT, select_from_paths
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED_OUTPUT_ROOTS = [Path('/.aos-tmp').resolve(), (ROOT / '.aos-tmp').resolve()]
+ALLOWED_OUTPUT_ROOTS = [Path('/.aos-tmp'), ROOT / '.aos-tmp']
 
 
 def _safe_output_path(path: Path) -> Path:
-    if path.is_absolute():
-        resolved = path.resolve()
-    else:
-        resolved = (ROOT / path).resolve()
-    if resolved.is_symlink():
-        raise SystemExit(50)
-    if not any(str(resolved).startswith(str(root)) for root in ALLOWED_OUTPUT_ROOTS):
-        raise SystemExit(50)
-    return resolved
+    target = path if path.is_absolute() else ROOT / path
+    for root in ALLOWED_OUTPUT_ROOTS:
+        try:
+            return confined_path(root, target)
+        except (ValueError, OSError, RuntimeError):
+            continue
+    raise SystemExit(50)
 
 
 def main(argv: list[str] | None = None) -> int:

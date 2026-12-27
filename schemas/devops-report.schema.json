@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NMF13579/AOS-Solution-Patterns/schemas/devops-report.schema.json",
+  "title": "DevOps Advisory Report",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["REVIEW_COMPLETE", "REVIEW_COMPLETE_WITH_FINDINGS", "INVALID_REQUEST", "UNKNOWN_BLOCKED"]},
+    "summary": {"type": "string"},
+    "findings": {"type": "array", "items": {"type": "string"}},
+    "recommended_next_steps": {"type": "array", "items": {"type": "string"}},
+    "plain_language_explanation": {"type": "string"},
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approval_granted": {"type": "boolean", "const": false},
+        "execution_authorized": {"type": "boolean", "const": false}
+      },
+      "required": ["approval_granted", "execution_authorized"]
+    }
+  },
+  "required": ["request_id", "status", "summary", "recommended_next_steps", "authority"]
+}

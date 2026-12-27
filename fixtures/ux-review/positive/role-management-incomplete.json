@@ -1,0 +1,50 @@
+{
+  "fixture_id": "UX-POS-ROLE-INCOMPLETE",
+  "request": "examples/ux-review/role-management-incomplete.yaml",
+  "expected_status": "REVIEW_COMPLETE_WITH_SUGGESTIONS",
+  "expected_exit_code": 10,
+  "expected_required_suggestions_exact": [
+    {
+      "suggestion_type": "missing_element",
+      "proposed_item": "CONFIRMATION-DIALOG",
+      "target": {
+        "page_id": "PAGE-ROLE-EDITOR"
+      }
+    },
+    {
+      "suggestion_type": "missing_element",
+      "proposed_item": "CURRENT-ROLE-VISIBILITY",
+      "target": {
+        "page_id": "PAGE-ROLE-EDITOR"
+      }
+    },
+    {
+      "suggestion_type": "missing_element",
+      "proposed_item": "SECONDARY-ACTION",
+      "target": {
+        "page_id": "PAGE-ROLE-EDITOR"
+      }
+    },
+    {
+      "suggestion_type": "missing_state",
+      "proposed_item": "permission_denied",
+      "target": {
+        "page_id": "PAGE-ADMIN-USERS"
+      }
+    },
+    {
+      "suggestion_type": "missing_state",
+      "proposed_item": "permission_denied",
+      "target": {
+        "page_id": "PAGE-ROLE-EDITOR"
+      }
+    },
+    {
+      "suggestion_type": "missing_state",
+      "proposed_item": "success",
+      "target": {
+        "page_id": "PAGE-ROLE-EDITOR"
+      }
+    }
+  ]
+}

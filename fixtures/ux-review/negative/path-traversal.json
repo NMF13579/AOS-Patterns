@@ -1,0 +1,6 @@
+{
+  "fixture_id": "UX-NEG-TRAVERSAL",
+  "request": "fixtures/ux-review/negative/requests/path-traversal.yaml",
+  "expected_status": "INVALID_REQUEST",
+  "expected_exit_code": 30
+}

@@ -162,6 +162,263 @@
         "email header/body structure",
         "message formatting"
       ]
+    },
+    {
+      "source_id": "REF_TENANT",
+      "title": "Multi Tenant Security",
+      "organization": "OWASP",
+      "source_type": "guidance",
+      "version_or_revision": "2026-12-26 snapshot",
+      "retrieved_at": "2026-12-26",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "technical_reference",
+      "used_for": [
+        "tenant_isolation"
+      ]
+    },
+    {
+      "source_id": "REF_INPUT",
+      "title": "Input Validation",
+      "organization": "OWASP",
+      "source_type": "guidance",
+      "version_or_revision": "2026-12-26 snapshot",
+      "retrieved_at": "2026-12-26",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "technical_reference",
+      "used_for": [
+        "input_validation"
+      ]
+    },
+    {
+      "source_id": "REF_SECRETS",
+      "title": "Secrets Management",
+      "organization": "OWASP",
+      "source_type": "guidance",
+      "version_or_revision": "2026-12-26 snapshot",
+      "retrieved_at": "2026-12-26",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "technical_reference",
+      "used_for": [
+        "secret_handling"
+      ]
+    },
+    {
+      "source_id": "REF_PGDUMP",
+      "title": "SQL Dump",
+      "organization": "PostgreSQL",
+      "source_type": "guidance",
+      "version_or_revision": "2026-12-26 snapshot",
+      "retrieved_at": "2026-12-26",
+      "url": "https://www.postgresql.org/docs/18/backup-dump.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "technical_reference",
+      "used_for": [
+        "migration_compatibility",
+        "backup_restore"
+      ]
+    },
+    {
+      "source_id": "REF_PGTX",
+      "title": "Transaction Isolation",
+      "organization": "PostgreSQL",
+      "source_type": "guidance",
+      "version_or_revision": "2026-12-26 snapshot",
+      "retrieved_at": "2026-12-26",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "technical_reference",
+      "used_for": [
+        "concurrency_control"
+      ]
+    },
+    {
+      "source_id": "REF_PARALLEL",
+      "title": "Parallel Change",
+      "organization": "Martin Fowler",
+      "source_type": "guidance",
+      "version_or_revision": "2026-12-26 snapshot",
+      "retrieved_at": "2026-12-26",
+      "url": "https://martinfowler.com/bliki/ParallelChange.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "technical_reference",
+      "used_for": [
+        "migration_compatibility"
+      ]
+    },
+    {
+      "source_id": "REF_SRE",
+      "title": "Monitoring",
+      "organization": "Google SRE",
+      "source_type": "guidance",
+      "version_or_revision": "2026-12-26 snapshot",
+      "retrieved_at": "2026-12-26",
+      "url": "https://sre.google/workbook/monitoring/",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "technical_reference",
+      "used_for": [
+        "operational_diagnostics"
+      ]
+    },
+    {
+      "source_id": "REF_EQ",
+      "title": "project/traceability/EQ-TRACEABILITY.md",
+      "organization": "consilium-eq-app",
+      "source_type": "project_reference",
+      "version_or_revision": "819a4cef2155aea054c58e51afda900b619bac6e",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/consilium-eq-app/blob/819a4cef2155aea054c58e51afda900b619bac6e/project/traceability/EQ-TRACEABILITY.md",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "tenant_isolation"
+      ]
+    },
+    {
+      "source_id": "REF_PLAN",
+      "title": "project/tasks/PR-001/REPORT.md",
+      "organization": "plan-app",
+      "source_type": "project_reference",
+      "version_or_revision": "e68754c0249ff751dc4bb9a8f2f74d9229a96c24",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/plan-app/blob/e68754c0249ff751dc4bb9a8f2f74d9229a96c24/project/tasks/PR-001/REPORT.md",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "domain_rule_parity",
+        "concurrency_control",
+        "input_validation"
+      ]
+    },
+    {
+      "source_id": "REF_HOSP",
+      "title": "project/tasks/CONSILIUM-ENGINEERING-001/VERIFICATION.md",
+      "organization": "hospify",
+      "source_type": "project_reference",
+      "version_or_revision": "1d9c0e5d829747de55a13bc78ad560ee6cb56461",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/hospify/blob/1d9c0e5d829747de55a13bc78ad560ee6cb56461/project/tasks/CONSILIUM-ENGINEERING-001/VERIFICATION.md",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "backup_restore",
+        "input_validation"
+      ]
+    },
+    {
+      "source_id": "REF_COG",
+      "title": "deploy/DIAGNOSTICS.md",
+      "organization": "cogitor-app1",
+      "source_type": "project_reference",
+      "version_or_revision": "3b6862f06515b0ebfeaae2c8fd5047dc141a27d6",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/cogitor-app1/blob/3b6862f06515b0ebfeaae2c8fd5047dc141a27d6/deploy/DIAGNOSTICS.md",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "operational_diagnostics"
+      ]
+    },
+    {
+      "source_id": "REF_HOSPACCESS",
+      "title": "backend/tests/api/institution-cabinet.mjs",
+      "organization": "hospify",
+      "source_type": "project_reference",
+      "version_or_revision": "1d9c0e5d829747de55a13bc78ad560ee6cb56461",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/hospify/blob/1d9c0e5d829747de55a13bc78ad560ee6cb56461/backend/tests/api/institution-cabinet.mjs",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "tenant_isolation"
+      ]
+    },
+    {
+      "source_id": "REF_HOSPRULE",
+      "title": "backend/tests/route-selection-parity.test.mjs",
+      "organization": "hospify",
+      "source_type": "project_reference",
+      "version_or_revision": "1d9c0e5d829747de55a13bc78ad560ee6cb56461",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/hospify/blob/1d9c0e5d829747de55a13bc78ad560ee6cb56461/backend/tests/route-selection-parity.test.mjs",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "domain_rule_parity"
+      ]
+    },
+    {
+      "source_id": "REF_HOSPOPS",
+      "title": "project/architecture/OPERATIONS.md",
+      "organization": "hospify",
+      "source_type": "project_reference",
+      "version_or_revision": "1d9c0e5d829747de55a13bc78ad560ee6cb56461",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/hospify/blob/1d9c0e5d829747de55a13bc78ad560ee6cb56461/project/architecture/OPERATIONS.md",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "operational_diagnostics"
+      ]
+    },
+    {
+      "source_id": "REF_EQDB",
+      "title": "database/README.md",
+      "organization": "consilium-eq-app",
+      "source_type": "project_reference",
+      "version_or_revision": "819a4cef2155aea054c58e51afda900b619bac6e",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/consilium-eq-app/blob/819a4cef2155aea054c58e51afda900b619bac6e/database/README.md",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "migration_compatibility"
+      ]
+    },
+    {
+      "source_id": "REF_EQQUEUE",
+      "title": "frontend/src/lib/offlineQueue.test.ts",
+      "organization": "consilium-eq-app",
+      "source_type": "project_reference",
+      "version_or_revision": "819a4cef2155aea054c58e51afda900b619bac6e",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/consilium-eq-app/blob/819a4cef2155aea054c58e51afda900b619bac6e/frontend/src/lib/offlineQueue.test.ts",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "concurrency_control"
+      ]
+    },
+    {
+      "source_id": "REF_PLANDB",
+      "title": "database/README.md",
+      "organization": "plan-app",
+      "source_type": "project_reference",
+      "version_or_revision": "e68754c0249ff751dc4bb9a8f2f74d9229a96c24",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/plan-app/blob/e68754c0249ff751dc4bb9a8f2f74d9229a96c24/database/README.md",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "migration_compatibility",
+        "backup_restore"
+      ]
+    },
+    {
+      "source_id": "REF_PLANCI",
+      "title": "scripts/README.md",
+      "organization": "plan-app",
+      "source_type": "project_reference",
+      "version_or_revision": "e68754c0249ff751dc4bb9a8f2f74d9229a96c24",
+      "retrieved_at": "2026-12-26",
+      "url": "https://github.com/NMF13579/plan-app/blob/e68754c0249ff751dc4bb9a8f2f74d9229a96c24/scripts/README.md",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "project_observation",
+      "used_for": [
+        "secret_handling"
+      ]
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "request_id": "UX-NEG-AUTH",
+  "schema_version": 1,
+  "selected_solution_patterns": [
+    "SOL-IDENTITY-PASSWORD-RECOVERY"
+  ],
+  "actors": [
+    "guest"
+  ],
+  "journeys": [],
+  "pages": [
+    {
+      "page_id": "PAGE-SIGN-IN",
+      "actors": [
+        "guest"
+      ],
+      "elements": [],
+      "states": []
+    }
+  ],
+  "approval_granted": true
+}

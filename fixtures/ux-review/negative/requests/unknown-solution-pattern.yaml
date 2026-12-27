@@ -1,0 +1,12 @@
+{
+  "request_id": "UX-NEG-UNKNOWN-SOL",
+  "schema_version": 1,
+  "selected_solution_patterns": [
+    "SOL-UNKNOWN"
+  ],
+  "actors": [
+    "guest"
+  ],
+  "journeys": [],
+  "pages": []
+}

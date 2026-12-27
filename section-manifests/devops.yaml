@@ -1,0 +1,131 @@
+manifest_kind: section_addition_template
+manifest_version: 1
+
+section_identity:
+  section_id: DEVOPS
+  section_name: DevOps Reference Pack
+  section_kind: advisory_knowledge_section
+  section_root: docs/devops
+  owner_boundary: AOS-FARM
+  status: DRAFT
+
+admission_check:
+  advisory_only: true
+  structured_input_possible: true
+  structured_output_possible: true
+  deterministic_validation_possible: true
+  source_of_truth_remains_in_aos_farm: true
+  human_review_required_if_any_false: true
+
+boundary_update:
+  repository_scope_update_required: true
+  may_do:
+    - describe DevOps workflows, runbooks, checklists, and troubleshooting guidance
+    - help agents explain operational scenarios to non-programmer users
+    - provide advisory knowledge for deployment, observability, recovery, and incidents
+  must_not_do:
+    - grant approval
+    - authorize execution
+    - assign risk profile
+    - mutate project source of truth
+    - manage lifecycle
+    - route tasks or agents
+  authority_fields_must_remain_false:
+    - approval_granted
+    - execution_authorized
+    - risk_profile_assigned
+    - lifecycle_changed
+    - project_updated
+
+contracts:
+  executable_or_reviewable: false
+  request_schema_path: schemas/devops-request.schema.json
+  report_schema_path: schemas/devops-report.schema.json
+  statuses:
+    - REVIEW_COMPLETE
+    - REVIEW_COMPLETE_WITH_FINDINGS
+    - INVALID_REQUEST
+    - UNKNOWN_BLOCKED
+  exit_codes:
+    REVIEW_COMPLETE: 0
+    REVIEW_COMPLETE_WITH_FINDINGS: 10
+    INVALID_REQUEST: 30
+    UNKNOWN_BLOCKED: 50
+  deterministic_ordering_notes: Keep section files in numeric order, keep checklists stable, and preserve consistent headings.
+
+registry_contract:
+  registry_entrypoint_path: docs/devops/README.md
+  stable_id_prefix: DEVOPS-
+  required_metadata_fields:
+    - id
+    - category
+    - domain
+    - summary
+    - applicability
+    - provenance
+  relation_fields:
+    - prerequisites
+    - related_items
+    - incompatible_items
+  importance_classes:
+    - required
+    - conditional
+    - recommended
+    - optional
+
+minimum_seed_set:
+  overview_doc_path: docs/devops/README.md
+  authoring_guide_path: docs/devops/08-non-programmer-user-guidance.md
+  positive_fixture_path: fixtures/devops/positive/example.json
+  negative_fixture_path: fixtures/devops/negative/example.json
+  validator_hook: validate_devops_reference_pack
+  test_targets:
+    - tests/test_devops_reference_pack.py
+
+implementation_order:
+  - write_failing_tests
+  - add_positive_fixture
+  - add_negative_fixture
+  - implement_minimal_logic
+  - integrate_validator_checks
+  - run_deterministic_replay
+
+cross_section_consistency:
+  terminology_reused: true
+  duplicate_semantics_checked: true
+  existing_section_overlap_checked: true
+  authority_boundary_checked: true
+
+validation_plan:
+  required_checks:
+    - repository.required_files
+    - schema.parse
+    - registry.integrity
+    - duplicate_ids_blocked
+    - provenance.present
+    - authority_claims_blocked
+    - fixture_contracts_enforced
+    - deterministic_replay_checked
+  commands:
+    - python3 validators/validate_library.py
+    - python3 validators/validate_library.py --json
+    - python3 -m unittest discover -s tests -v
+
+human_review_boundary:
+  auto_approval_forbidden: true
+  auto_execution_forbidden: true
+  auto_release_forbidden: true
+  final_acceptance_owner: human_review
+
+completion_checklist:
+  - boundary_updated
+  - request_report_contract_defined
+  - registry_contract_defined
+  - overview_doc_added
+  - authoring_guide_added
+  - positive_fixture_added
+  - negative_fixture_added
+  - validator_checks_added
+  - tests_added
+  - deterministic_replay_confirmed
+  - no_authority_drift

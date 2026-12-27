@@ -1,0 +1,154 @@
+{
+  "library_id": "AOS-SOLUTION-PATTERNS",
+  "ux_pattern_id": "UX-LINK-SOL-MESSAGING-BULK",
+  "title": "UX link for SOL-MESSAGING-BULK",
+  "category": "solution_to_ux_link",
+  "domain": "ux",
+  "version": "0.1.0",
+  "maturity": "DRAFT",
+  "summary": "Links SOL-MESSAGING-BULK to UX obligations.",
+  "applies_when": [
+    "SOL-MESSAGING-BULK is selected"
+  ],
+  "does_not_apply_when": [
+    "SOL-MESSAGING-BULK is not selected"
+  ],
+  "required_solution_patterns": [
+    "SOL-MESSAGING-BULK"
+  ],
+  "related_solution_patterns": [],
+  "required_pages": [
+    {
+      "page_id": "PAGE-CAMPAIGN-LIST"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-EDITOR"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-REVIEW"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-RESULTS"
+    }
+  ],
+  "required_elements": [
+    {
+      "page_id": "PAGE-CAMPAIGN-EDITOR",
+      "element_id": "AUDIENCE-SUMMARY"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-REVIEW",
+      "element_id": "AUDIENCE-SUMMARY"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-REVIEW",
+      "element_id": "SECONDARY-ACTION"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-RESULTS",
+      "element_id": "BOUNCE-COMPLAINT-SUMMARY"
+    }
+  ],
+  "required_states": [
+    {
+      "page_id": "PAGE-CAMPAIGN-LIST",
+      "state_id": "empty"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-LIST",
+      "state_id": "permission_denied"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-EDITOR",
+      "state_id": "draft"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-EDITOR",
+      "state_id": "validation_error"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-RESULTS",
+      "state_id": "delivery_progress"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-RESULTS",
+      "state_id": "partial_failure"
+    }
+  ],
+  "required_flows": [
+    {
+      "journey_id": "JOURNEY-BULK-MESSAGING"
+    }
+  ],
+  "conditional_recommendations": [],
+  "accessibility_obligations": [
+    {
+      "page_id": "PAGE-CAMPAIGN-EDITOR",
+      "obligation_id": "visible_label"
+    }
+  ],
+  "failure_paths": [
+    {
+      "page_id": "PAGE-CAMPAIGN-RESULTS",
+      "state_id": "partial_failure"
+    },
+    {
+      "page_id": "PAGE-CAMPAIGN-LIST",
+      "state_id": "permission_denied"
+    }
+  ],
+  "required": [
+    "PAGE-CAMPAIGN-LIST",
+    "PAGE-CAMPAIGN-EDITOR",
+    "PAGE-CAMPAIGN-REVIEW",
+    "PAGE-CAMPAIGN-RESULTS"
+  ],
+  "conditional": [],
+  "recommended": [],
+  "optional": [],
+  "customizable": [
+    "layout",
+    "copy",
+    "typography",
+    "colors",
+    "spacing",
+    "illustrations",
+    "component_library",
+    "visual_style"
+  ],
+  "protected_invariants": [
+    "error_recovery",
+    "accessibility",
+    "submitting_state",
+    "permission_boundary",
+    "security_feedback",
+    "functional_path",
+    "required_confirmation",
+    "required_failure_state"
+  ],
+  "linked_solution_patterns": [
+    "SOL-MESSAGING-BULK"
+  ],
+  "sources": [
+    {
+      "source_id": "W3C-WCAG-22",
+      "title": "WCAG 2.2 Overview",
+      "used_for": "accessibility obligations"
+    },
+    {
+      "source_id": "GOVUK-DESIGN-SYSTEM",
+      "title": "GOV.UK Design System",
+      "used_for": "page and form patterns"
+    },
+    {
+      "source_id": "NHS-DESIGN-SYSTEM",
+      "title": "NHS Design System",
+      "used_for": "error, recovery, and form guidance"
+    },
+    {
+      "source_id": "USWDS",
+      "title": "US Web Design System",
+      "used_for": "state and navigation guidance"
+    }
+  ]
+}

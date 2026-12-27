@@ -1,0 +1,21 @@
+{
+  "request_id": "missing-scope",
+  "schema_version": 1,
+  "capabilities": [
+    "tenant_isolation"
+  ],
+  "requirements": [
+    {
+      "requirement_id": "SYN-missing-scope",
+      "acceptance_criteria": [
+        {
+          "criterion_id": "SYN-tenant_isolation",
+          "capabilities": [
+            "tenant_isolation"
+          ]
+        }
+      ]
+    }
+  ],
+  "explicit_decisions": {}
+}

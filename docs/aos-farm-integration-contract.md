@@ -1,6 +1,6 @@
 # AOS-FARM Integration Contract
 
-This library is consumed as a **pinned, read-only snapshot**. It remains advisory for deterministic selection and composition only. The boundary contract is `docs/repository-scope-and-content-policy.md` (`AOS-SP-REPOSITORY-SCOPE`).
+This library is consumed as a **pinned, read-only snapshot**. It remains advisory for deterministic selection and composition only. The boundary contract is `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`).
 
 ## Required conditions
 

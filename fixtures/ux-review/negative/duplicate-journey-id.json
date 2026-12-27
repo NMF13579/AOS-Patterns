@@ -1,0 +1,6 @@
+{
+  "fixture_id": "UX-NEG-DUP-JOURNEY",
+  "request": "fixtures/ux-review/negative/requests/duplicate-journey-id.yaml",
+  "expected_status": "INVALID_REQUEST",
+  "expected_exit_code": 30
+}

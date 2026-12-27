@@ -23,12 +23,31 @@ class ValidatorRepoTests(unittest.TestCase):
         result = mod.validate_repo(ROOT)
         self.assertTrue(result.ok, result.errors)
 
+    def test_scope_policy_is_single_canonical_document(self):
+        checks = mod.validate_scope_policy_document(ROOT)
+        self.assertEqual([c.status for c in checks], ['PASS'], [c.to_dict() for c in checks])
+
     def test_cli_json(self):
         proc = subprocess.run([sys.executable, str(ROOT / 'validators' / 'validate_library.py'), '--json'], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         data = json.loads(proc.stdout)
         self.assertTrue(data['ok'], data)
 
+
+    def test_section_manifest_soft_gate_baseline(self):
+        checks = mod.validate_section_manifest_soft_gate(ROOT)
+        self.assertEqual([c.status for c in checks], ['PASS'], [c.to_dict() for c in checks])
+
+    def test_section_manifest_soft_gate_warns_on_new_section_like_root_without_manifest(self):
+        tmp_root = ROOT / 'new-section-like-root'
+        tmp_root.mkdir(exist_ok=True)
+        (tmp_root / '__init__.py').write_text('', encoding='utf-8')
+        self.addCleanup(lambda: tmp_root.rmdir())
+        self.addCleanup(lambda: (tmp_root / '__init__.py').unlink(missing_ok=True))
+        checks = mod.validate_section_manifest_soft_gate(ROOT)
+        warning = [c for c in checks if c.check_id == 'section_manifest.soft_gate.new-section-like-root']
+        self.assertEqual(len(warning), 1, [c.to_dict() for c in checks])
+        self.assertEqual(warning[0].status, 'WARNING', warning[0].to_dict())
 
 class FixtureTests(unittest.TestCase):
     def load(self, rel):

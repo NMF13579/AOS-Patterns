@@ -1,0 +1,99 @@
+{
+  "fixture_id": "UX-POS-BULK-INCOMPLETE",
+  "request": "examples/ux-review/bulk-messaging-incomplete.yaml",
+  "expected_status": "REVIEW_COMPLETE_WITH_SUGGESTIONS",
+  "expected_exit_code": 10,
+  "expected_required_suggestions_exact": [
+    {
+      "suggestion_type": "missing_element",
+      "proposed_item": "AUDIENCE-SUMMARY",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-EDITOR"
+      }
+    },
+    {
+      "suggestion_type": "missing_element",
+      "proposed_item": "AUDIENCE-SUMMARY",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-REVIEW"
+      }
+    },
+    {
+      "suggestion_type": "missing_element",
+      "proposed_item": "BOUNCE-COMPLAINT-SUMMARY",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-RESULTS"
+      }
+    },
+    {
+      "suggestion_type": "missing_element",
+      "proposed_item": "SECONDARY-ACTION",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-REVIEW"
+      }
+    },
+    {
+      "suggestion_type": "missing_page",
+      "proposed_item": "PAGE-CAMPAIGN-LIST",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-LIST"
+      }
+    },
+    {
+      "suggestion_type": "missing_page",
+      "proposed_item": "PAGE-CAMPAIGN-RESULTS",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-RESULTS"
+      }
+    },
+    {
+      "suggestion_type": "missing_page",
+      "proposed_item": "PAGE-CAMPAIGN-REVIEW",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-REVIEW"
+      }
+    },
+    {
+      "suggestion_type": "missing_state",
+      "proposed_item": "delivery_progress",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-RESULTS"
+      }
+    },
+    {
+      "suggestion_type": "missing_state",
+      "proposed_item": "draft",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-EDITOR"
+      }
+    },
+    {
+      "suggestion_type": "missing_state",
+      "proposed_item": "empty",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-LIST"
+      }
+    },
+    {
+      "suggestion_type": "missing_state",
+      "proposed_item": "partial_failure",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-RESULTS"
+      }
+    },
+    {
+      "suggestion_type": "missing_state",
+      "proposed_item": "permission_denied",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-LIST"
+      }
+    },
+    {
+      "suggestion_type": "missing_state",
+      "proposed_item": "validation_error",
+      "target": {
+        "page_id": "PAGE-CAMPAIGN-EDITOR"
+      }
+    }
+  ]
+}

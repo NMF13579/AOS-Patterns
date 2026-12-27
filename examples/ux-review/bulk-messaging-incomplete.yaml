@@ -1,0 +1,39 @@
+{
+  "request_id": "UX-BULK-INCOMPLETE",
+  "schema_version": 1,
+  "library_version": "0.3.0",
+  "selected_solution_patterns": [
+    "SOL-MESSAGING-BULK"
+  ],
+  "actors": [
+    "marketer"
+  ],
+  "journeys": [
+    {
+      "journey_id": "JOURNEY-BULK-MESSAGING",
+      "actor": "marketer",
+      "steps": [
+        "PAGE-CAMPAIGN-EDITOR"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "PAGE-CAMPAIGN-EDITOR",
+      "actors": [
+        "marketer"
+      ],
+      "elements": [
+        "PAGE-HEADING",
+        "PRIMARY-ACTION"
+      ],
+      "states": [
+        "initial"
+      ]
+    }
+  ],
+  "known_constraints": {
+    "application_type": "web"
+  },
+  "excluded_recommendations": []
+}

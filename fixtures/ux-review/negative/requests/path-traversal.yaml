@@ -1,0 +1,24 @@
+{
+  "request_id": "UX-NEG-TRAVERSAL",
+  "schema_version": 1,
+  "selected_solution_patterns": [
+    "SOL-IDENTITY-PASSWORD-RECOVERY"
+  ],
+  "actors": [
+    "guest"
+  ],
+  "journeys": [],
+  "pages": [
+    {
+      "page_id": "PAGE-SIGN-IN",
+      "actors": [
+        "guest"
+      ],
+      "elements": [],
+      "states": []
+    }
+  ],
+  "known_constraints": {
+    "attachment": "../secret"
+  }
+}

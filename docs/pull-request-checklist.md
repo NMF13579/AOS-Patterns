@@ -1,6 +1,6 @@
 # Pull Request Checklist
 
-Reference policy: `docs/repository-scope-and-content-policy.md` (`AOS-SP-REPOSITORY-SCOPE`).
+Reference policy: `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`).
 
 ## Boundary checks
 

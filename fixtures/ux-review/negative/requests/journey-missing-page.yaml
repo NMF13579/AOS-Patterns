@@ -1,0 +1,30 @@
+{
+  "request_id": "UX-NEG-MISSING-PAGE",
+  "schema_version": 1,
+  "selected_solution_patterns": [
+    "SOL-IDENTITY-PASSWORD-RECOVERY"
+  ],
+  "actors": [
+    "guest"
+  ],
+  "journeys": [
+    {
+      "journey_id": "J1",
+      "actor": "guest",
+      "steps": [
+        "PAGE-SIGN-IN",
+        "PAGE-NOT-THERE"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "PAGE-SIGN-IN",
+      "actors": [
+        "guest"
+      ],
+      "elements": [],
+      "states": []
+    }
+  ]
+}

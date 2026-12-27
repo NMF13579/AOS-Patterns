@@ -1,0 +1,12 @@
+{
+  "fixture_id": "plan-upgrade",
+  "request_path": "examples/selection/plan-upgrade.json",
+  "expected_status": "SELECTION_COMPLETE_WITH_DECISIONS",
+  "expected_exit_code": 10,
+  "expected_primary_patterns": [
+    "SOL-DATA-MIGRATION-COMPATIBILITY",
+    "SOL-DATA-BACKUP-RESTORE",
+    "SOL-CROSS-CONCURRENCY-CONTROL"
+  ],
+  "expected_required_patterns": []
+}

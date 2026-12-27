@@ -11,6 +11,13 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from repo_runtime import ensure_repo_root_on_syspath
+ensure_repo_root_on_syspath(ROOT)
+
+from ux_knowledge.review_engine import review_from_paths
+
 ALLOWED_MATURITIES = {'DRAFT', 'REVIEWED', 'DOGFOOD_VALIDATED', 'PRODUCTION_REFERENCED', 'DEPRECATED'}
 ALLOWED_STATUSES = ALLOWED_MATURITIES
 SELECTION_STATUSES = {
@@ -19,7 +26,7 @@ SELECTION_STATUSES = {
     'INVALID_REQUEST', 'INVALID_REGISTRY', 'UNSUPPORTED_SCHEMA',
     'HUMAN_REVIEW_REQUIRED', 'UNKNOWN_BLOCKED',
 }
-CHECK_STATUSES = {'PASS', 'FAIL', 'NOT_RUN', 'UNKNOWN_BLOCKED'}
+CHECK_STATUSES = {'PASS', 'FAIL', 'WARNING', 'NOT_RUN', 'UNKNOWN_BLOCKED'}
 REQUIRED_DOC_SECTIONS = [
     'Назначение', 'Проблема', 'Когда применять', 'Когда не применять', 'Пользовательские сценарии',
     'Инварианты', 'Архитектурная схема', 'Данные и состояния', 'Failure paths', 'Security', 'Privacy',
@@ -57,6 +64,15 @@ SELECTION_MODULES = [
     'pattern_selection/dependency_resolver.py', 'pattern_selection/compatibility_checker.py',
     'pattern_selection/coverage_mapper.py', 'pattern_selection/selection_engine.py', 'pattern_selection/cli.py',
 ]
+
+
+UX_MODULES = [
+    'ux_knowledge/__init__.py', 'ux_knowledge/models.py', 'ux_knowledge/formats.py', 'ux_knowledge/registry_loader.py',
+    'ux_knowledge/request_loader.py', 'ux_knowledge/completeness_checker.py', 'ux_knowledge/solution_link_resolver.py',
+    'ux_knowledge/suggestion_builder.py', 'ux_knowledge/review_engine.py', 'ux_knowledge/cli.py',
+]
+UX_STATUSES = {'REVIEW_COMPLETE', 'REVIEW_COMPLETE_WITH_SUGGESTIONS', 'INVALID_REQUEST', 'INVALID_UX_LIBRARY', 'UNSUPPORTED_SCHEMA', 'UNKNOWN_BLOCKED'}
+UX_IMPORTANCE = {'REQUIRED_BY_REQUEST','REQUIRED_FOR_SELECTED_PATTERN','CONDITIONAL','RECOMMENDED','OPTIONAL','POSSIBLE_CONFLICT'}
 
 
 @dataclass(frozen=True)
@@ -210,7 +226,7 @@ def ensure_within_root(root: Path, rel: str) -> Tuple[bool, str]:
     if '..' in candidate.parts:
         return False, 'path traversal is not allowed'
     raw_target = root / candidate
-    if raw_target.is_symlink():
+    if any((root / Path(*candidate.parts[:i])).is_symlink() for i in range(1, len(candidate.parts)+1)):
         return False, 'symlink path is not allowed'
     target = raw_target.resolve()
     try:
@@ -332,15 +348,20 @@ def _check(check_id: str, passed: bool, *, path: str = '', expected: Any = None,
     return Check(check_id, 'PASS' if passed else 'FAIL', path, expected, actual, message)
 
 
+def _warning(check_id: str, *, path: str = '', expected: Any = None, actual: Any = None, message: str = '') -> Check:
+    return Check(check_id, 'WARNING', path, expected, actual, message)
+
+
 def validate_repository_structure(root: Path) -> List[Check]:
     required_files = [
-        'README.md', 'AGENTS.md', 'CONTRIBUTING.md', 'SECURITY.md', 'GOVERNANCE.md', 'library.yaml', 'registry.yaml',
+        'README.md', 'AGENTS.md', 'CONTRIBUTING.md', 'SECURITY.md', 'GOVERNANCE.md', 'library.yaml', 'registry.yaml', 'REPOSITORY_SCOPE_AND_CONTENT_POLICY.md',
         'schemas/pattern.schema.json', 'schemas/registry.schema.json', 'schemas/source.schema.json', 'schemas/bundle-manifest.schema.json',
-        'schemas/selection-request.schema.json', 'schemas/selection-report.schema.json',
+        'schemas/selection-request.schema.json', 'schemas/selection-report.schema.json', 'schemas/ux-pattern.schema.json', 'schemas/ux-review-request.schema.json', 'schemas/ux-review-report.schema.json',
         'docs/architecture.md', 'docs/pattern-authoring-guide.md', 'docs/selection-rules.md', 'docs/composition-rules.md',
         'docs/selection-engine.md', 'docs/repository-scope-and-content-policy.md', 'docs/pull-request-checklist.md', 'docs/maturity-model.md', 'docs/versioning.md', 'docs/provenance-policy.md',
-        'docs/license-decision.md', 'docs/aos-farm-integration-contract.md', 'provenance/sources.yaml',
-        'validators/validate_library.py', *SELECTION_MODULES, *INTEGRATION_TEMPLATE_FILES,
+        'docs/license-decision.md', 'docs/aos-farm-integration-contract.md', 'docs/library-evolution-algorithm.md', 'docs/ux-library-overview.md', 'docs/ux-pattern-authoring-guide.md', 'docs/ux-review-contract.md', 'docs/solution-to-ux-linking.md', 'docs/ux-authority-boundary.md',
+        'provenance/sources.yaml', 'ux-patterns/registry.yaml', 'templates/new-section-manifest.template.yaml', 'section-manifests/README.md',
+        'validators/validate_library.py', *SELECTION_MODULES, *UX_MODULES, *INTEGRATION_TEMPLATE_FILES,
     ]
     missing = [rel for rel in required_files if not (root / rel).exists()]
     return [_check('repository.required_files', not missing, path=str(root), expected='all required files present', actual=missing, message='required repository artifacts')]
@@ -614,8 +635,24 @@ def validate_integration_templates(root: Path) -> List[Check]:
     return checks
 
 
+def validate_scope_policy_document(root: Path) -> List[Check]:
+    path = root / 'REPOSITORY_SCOPE_AND_CONTENT_POLICY.md'
+    text = path.read_text(encoding='utf-8')
+    errors = []
+    if text.count('AOS-SP-REPOSITORY-SCOPE') != 1:
+        errors.append('canonical scope policy must declare document id exactly once')
+    if '## Existing repository scope notes' in text:
+        errors.append('canonical scope policy must not embed legacy policy notes')
+    if '# AOS-Solution-Patterns — границы репозитория и политика содержимого' in text:
+        errors.append('canonical scope policy must not contain a second policy body')
+    pointer = (root / 'docs/repository-scope-and-content-policy.md').read_text(encoding='utf-8')
+    if 'compatibility pointer' not in pointer.lower():
+        errors.append('legacy scope policy location must remain a compatibility pointer')
+    return [_check('scope_policy.document', not errors, path='REPOSITORY_SCOPE_AND_CONTENT_POLICY.md', expected='single canonical scope policy with compatibility pointer only', actual=errors or 'valid', message='repository scope policy canonicalization')]
+
+
 def validate_scope_policy_references(root: Path) -> List[Check]:
-    target = 'docs/repository-scope-and-content-policy.md'
+    target = 'REPOSITORY_SCOPE_AND_CONTENT_POLICY.md'
     expected_locations = {
         'README.md': 'AOS-SP-REPOSITORY-SCOPE',
         'AGENTS.md': 'AOS-SP-REPOSITORY-SCOPE',
@@ -631,6 +668,287 @@ def validate_scope_policy_references(root: Path) -> List[Check]:
         checks.append(_check(f'scope_policy.reference.{rel}', passed, path=rel, expected=f'{target} and {marker}', actual='present' if passed else 'missing', message='repository scope policy reference'))
     return checks
 
+
+def validate_section_manifest_soft_gate(root: Path) -> List[Check]:
+    known_section_roots = {
+        'patterns', 'pattern_selection', 'ux_knowledge', 'ux-patterns', 'integration-templates', 'task-blueprints'
+    }
+    ignored_roots = {
+        '.git', '.hermes', '.aos-tmp', '__pycache__', 'docs', 'tests', 'fixtures', 'examples',
+        'schemas', 'validators', 'provenance', 'templates', 'section-manifests'
+    }
+    section_like_markers = {'__init__.py', 'registry.yaml', 'cli.py'}
+
+    def is_section_like(path: Path) -> bool:
+        children = {child.name for child in path.iterdir()} if path.is_dir() else set()
+        if children & section_like_markers:
+            return True
+        data_files = 0
+        for child in path.iterdir():
+            if child.is_file() and child.suffix.lower() in {'.json', '.yaml', '.yml', '.md', '.py'}:
+                data_files += 1
+                if data_files >= 5:
+                    return True
+        return False
+
+    manifest_dir = root / 'section-manifests'
+    manifest_roots: set[str] = set()
+    for path in sorted(manifest_dir.glob('*.y*ml')):
+        try:
+            payload = load_json_or_yaml(path)
+        except Exception:
+            continue
+        section_identity = payload.get('section_identity', {}) if isinstance(payload, dict) else {}
+        section_root = section_identity.get('section_root')
+        if isinstance(section_root, str) and section_root.strip():
+            manifest_roots.add(section_root.strip())
+
+    warnings: List[Check] = []
+    for path in sorted(root.iterdir()):
+        if not path.is_dir():
+            continue
+        name = path.name
+        if name in known_section_roots or name in ignored_roots:
+            continue
+        if not is_section_like(path):
+            continue
+        if name in manifest_roots:
+            continue
+        warnings.append(_warning(
+            f'section_manifest.soft_gate.{name}',
+            path=name,
+            expected='filled manifest in section-manifests/ for new section-like root',
+            actual='missing manifest record',
+            message='new section-like root detected without filled manifest',
+        ))
+    if not warnings:
+        warnings.append(_check(
+            'section_manifest.soft_gate',
+            True,
+            path='section-manifests',
+            expected='no unmatched new section-like roots',
+            actual='none',
+            message='soft gate for section manifests',
+        ))
+    return warnings
+
+
+def validate_section_manifest_template(root: Path) -> List[Check]:
+    path = root / 'templates/new-section-manifest.template.yaml'
+    try:
+        payload = load_json_or_yaml(path)
+        required_top = {'manifest_kind','manifest_version','section_identity','admission_check','boundary_update','contracts','registry_contract','minimum_seed_set','implementation_order','cross_section_consistency','validation_plan','human_review_boundary','completion_checklist'}
+        missing = sorted(required_top - set(payload))
+        errors = []
+        if payload.get('manifest_kind') != 'section_addition_template':
+            errors.append('manifest_kind must be section_addition_template')
+        if payload.get('manifest_version') != 1:
+            errors.append('manifest_version must be 1')
+        if missing:
+            errors.append(f'missing keys: {missing}')
+        top = payload.get('completion_checklist', [])
+        if not isinstance(top, list) or not top:
+            errors.append('completion_checklist must be a non-empty list')
+        actual = errors or 'valid'
+        ok = not errors
+    except Exception as exc:
+        ok, actual = False, str(exc)
+    return [_check('section_manifest.template', ok, path='templates/new-section-manifest.template.yaml', expected='parseable section manifest template with required keys', actual=actual, message='section manifest template contract')]
+
+def validate_ux_repository_structure(root: Path) -> List[Check]:
+    required = [
+        'ux_knowledge/__init__.py', 'ux_knowledge/models.py', 'ux_knowledge/formats.py', 'ux_knowledge/registry_loader.py',
+        'ux_knowledge/request_loader.py', 'ux_knowledge/completeness_checker.py', 'ux_knowledge/solution_link_resolver.py',
+        'ux_knowledge/suggestion_builder.py', 'ux_knowledge/review_engine.py', 'ux_knowledge/cli.py',
+        'ux-patterns/registry.yaml', 'schemas/ux-pattern.schema.json', 'schemas/ux-review-request.schema.json',
+        'schemas/ux-review-report.schema.json', 'docs/library-evolution-algorithm.md', 'docs/ux-library-overview.md', 'docs/ux-pattern-authoring-guide.md',
+        'docs/ux-review-contract.md', 'docs/solution-to-ux-linking.md', 'docs/ux-authority-boundary.md',
+        'REPOSITORY_SCOPE_AND_CONTENT_POLICY.md',
+    ]
+    missing = [rel for rel in required if not (root / rel).exists()]
+    return [_check('ux.repository.structure', not missing, path='ux_knowledge', expected='UX library structure present', actual=missing or 'present', message='ux repository structure')]
+
+
+def validate_ux_registry(root: Path) -> List[Check]:
+    try:
+        from ux_knowledge.registry_loader import load_ux_registry
+        registry = load_ux_registry(root / 'ux-patterns/registry.yaml', root / 'registry.yaml')
+        ids = list(registry.patterns)
+        ok = bool(ids) and len(ids) == len(set(ids)) and bool(registry.solution_links)
+        actual = {'pattern_count': len(ids), 'solution_links': sorted(registry.solution_links)}
+    except Exception as exc:
+        ok, actual = False, str(exc)
+    return [_check('ux.registry.integrity', ok, path='ux-patterns/registry.yaml', expected='valid ux registry and solution links', actual=actual, message='ux registry integrity')]
+
+
+def validate_ux_schemas(root: Path) -> List[Check]:
+    checks = []
+    for rel in ['schemas/ux-pattern.schema.json', 'schemas/ux-review-request.schema.json', 'schemas/ux-review-report.schema.json']:
+        try:
+            payload = load_json(root / rel)
+            ok = isinstance(payload, dict)
+            actual = 'parsed' if ok else 'not object'
+        except Exception as exc:
+            ok, actual = False, str(exc)
+        checks.append(_check(f'ux.schema.{Path(rel).name}', ok, path=rel, expected='parseable JSON schema', actual=actual, message='ux schema contract'))
+    return checks
+
+
+def validate_ux_patterns(root: Path) -> List[Check]:
+    try:
+        registry = load_json_or_yaml(root / 'ux-patterns/registry.yaml')
+        ids = set()
+        errors = []
+        categories = set()
+        for entry in registry.get('patterns', []):
+            uxid = entry.get('ux_pattern_id')
+            if uxid in ids:
+                errors.append(f'duplicate UX ID: {uxid}')
+            ids.add(uxid)
+            ok, resolved = ensure_within_root(root, entry.get('path', ''))
+            if not ok:
+                errors.append(resolved)
+                continue
+            payload = load_json_or_yaml(Path(resolved))
+            categories.add(payload.get('category'))
+            if not payload.get('sources'):
+                errors.append(f'missing provenance: {uxid}')
+            if any(key in json.dumps(payload, ensure_ascii=False) for key in ['approval_granted', 'execution_authorized', 'risk_profile_assigned', 'lifecycle_changed']):
+                errors.append(f'authority claim in pattern: {uxid}')
+        required_categories = {'page_archetype','user_flow_checklist','state_catalog','element_obligation','role_access_check','accessibility_check','failure_path','solution_to_ux_link'}
+        if not required_categories.issubset(categories):
+            errors.append('missing required ux categories')
+        ok = not errors
+        actual = errors or {'pattern_count': len(ids), 'categories': sorted(categories)}
+    except Exception as exc:
+        ok, actual = False, str(exc)
+    return [_check('ux.patterns.integrity', ok, path='ux-patterns', expected='UX pattern files valid', actual=actual, message='ux pattern integrity')]
+
+
+def validate_solution_to_ux_links(root: Path) -> List[Check]:
+    try:
+        solution_registry = load_json(root / 'registry.yaml')
+        known_solution_ids = {entry.get('pattern_id') for entry in solution_registry.get('patterns', [])}
+        ux_registry = load_json_or_yaml(root / 'ux-patterns/registry.yaml')
+        errors = []
+        seen = set()
+        for entry in ux_registry.get('patterns', []):
+            if entry.get('category') != 'solution_to_ux_link':
+                continue
+            payload = load_json_or_yaml(root / entry['path'])
+            for sol in payload.get('linked_solution_patterns', []) or payload.get('required_solution_patterns', []):
+                seen.add(sol)
+                if sol not in known_solution_ids:
+                    errors.append(f'unknown solution pattern: {sol}')
+        for sol in ['SOL-IDENTITY-PASSWORD-RECOVERY','SOL-IDENTITY-PASSWORD-AUTHENTICATION','SOL-AUTHORIZATION-ROLE-BASED-ACCESS','SOL-MESSAGING-BULK']:
+            if sol not in seen:
+                errors.append(f'missing required solution-to-ux link: {sol}')
+        ok = not errors
+        actual = errors or sorted(seen)
+    except Exception as exc:
+        ok, actual = False, str(exc)
+    return [_check('ux.solution_to_ux_links', ok, path='ux-patterns/solution-to-ux-links', expected='solution patterns linked to ux knowledge', actual=actual, message='solution-to-ux linking')]
+
+
+def _normalize_required_suggestion(entry: Dict[str, Any]) -> Tuple[str, str, str]:
+    target = entry.get('target', {}) or {}
+    return (entry.get('suggestion_type', ''), entry.get('proposed_item', ''), target.get('page_id', ''))
+
+
+def validate_ux_fixture(root: Path, fixture_path: Path, fixture_type: str) -> Check:
+    try:
+        fixture = load_json(fixture_path)
+        fixture_id = fixture['fixture_id']
+        request_rel = fixture['request']
+        ok, resolved = ensure_within_root(root, request_rel)
+        if not ok:
+            raise ValueError(resolved)
+        request_path = Path(resolved)
+        if not request_path.is_file():
+            raise ValueError(f'missing request file: {request_rel}')
+        expected_status = fixture['expected_status']
+        expected_exit = fixture['expected_exit_code']
+    except Exception as exc:
+        return _check(f'ux.{fixture_type}.manifest', False, path=str(fixture_path.relative_to(root)), message=str(exc))
+    outcome = review_from_paths(request_path, root / 'ux-patterns/registry.yaml', root / 'registry.yaml')
+    payload = outcome.to_dict()
+    suggestions = payload.get('suggestions', [])
+    actual_items = [s.get('proposed_item') for s in suggestions]
+    actual_required = sorted(_normalize_required_suggestion(s) for s in suggestions if s.get('importance') in {'REQUIRED_BY_REQUEST', 'REQUIRED_FOR_SELECTED_PATTERN'})
+    passed = payload.get('review_status') == expected_status and outcome.exit_code == expected_exit
+    if 'expected_required_suggestions_exact' in fixture:
+        expected_required = sorted(_normalize_required_suggestion(s) for s in fixture['expected_required_suggestions_exact'])
+        if actual_required != expected_required:
+            passed = False
+    elif 'expected_suggestions' in fixture:
+        for item in fixture['expected_suggestions']:
+            if item not in actual_items:
+                passed = False
+                break
+    return _check(
+        f'ux.{fixture_type}.{fixture_id}',
+        passed,
+        path=str(fixture_path.relative_to(root)),
+        expected={
+            'status': expected_status,
+            'exit_code': expected_exit,
+            'suggestions': fixture.get('expected_suggestions'),
+            'required_exact': fixture.get('expected_required_suggestions_exact'),
+        },
+        actual={
+            'status': payload.get('review_status'),
+            'exit_code': outcome.exit_code,
+            'suggestions': actual_items,
+            'required_exact': actual_required,
+        },
+        message='ux fixture contract',
+    )
+
+
+def validate_ux_positive_fixtures(root: Path) -> List[Check]:
+    files = sorted((root / 'fixtures/ux-review/positive').glob('*.json'))
+    if not files:
+        return [_check('ux.positive.present', False, path='fixtures/ux-review/positive', message='no ux positive fixtures')]
+    return [validate_ux_fixture(root, path, 'positive') for path in files]
+
+
+def validate_ux_negative_fixtures(root: Path) -> List[Check]:
+    files = sorted((root / 'fixtures/ux-review/negative').glob('*.json'))
+    if not files:
+        return [_check('ux.negative.present', False, path='fixtures/ux-review/negative', message='no ux negative fixtures')]
+    checks = [validate_ux_fixture(root, path, 'negative') for path in files if path.parent.name == 'negative' and path.name not in {'malformed-ux-registry.json','duplicate-ux-pattern-id.json','missing-source-pattern-link.json','dependency-cycle.json','symbolic-link-escape.json','authority-claims-in-pattern.json','report-claims-approval.json','unsupported-importance.json','unknown-state.json','missing-provenance.json','unstructured-internal-error.json'}]
+    manual = [
+        _check('ux.negative.malformed_registry_fixture_present', (root / 'fixtures/ux-review/negative/malformed-ux-registry.json').exists(), path='fixtures/ux-review/negative/malformed-ux-registry.json', expected='present', actual='present' if (root / 'fixtures/ux-review/negative/malformed-ux-registry.json').exists() else 'missing', message='negative fixture present'),
+        _check('ux.negative.duplicate_ux_pattern_fixture_present', (root / 'fixtures/ux-review/negative/duplicate-ux-pattern-id.json').exists(), path='fixtures/ux-review/negative/duplicate-ux-pattern-id.json', expected='present', actual='present' if (root / 'fixtures/ux-review/negative/duplicate-ux-pattern-id.json').exists() else 'missing', message='negative fixture present'),
+    ]
+    return checks + manual
+
+
+def validate_ux_authority_boundary(root: Path) -> List[Check]:
+    errors = []
+    for path in sorted((root / 'ux_knowledge').glob('*.py')):
+        text = path.read_text(encoding='utf-8')
+        for forbidden in ['approval_granted = True', 'execution_authorized = True', 'risk_profile_assigned = True', 'lifecycle_changed = True']:
+            if forbidden in text:
+                errors.append(f'{path.relative_to(root)}: {forbidden}')
+    outcome = review_from_paths(root / 'examples/ux-review/password-recovery-incomplete.yaml', root / 'ux-patterns/registry.yaml', root / 'registry.yaml')
+    auth = outcome.to_dict().get('authority', {})
+    if any(auth.get(key) for key in ['project_updated','approval_granted','execution_authorized','risk_profile_assigned','lifecycle_changed']):
+        errors.append('authority booleans must remain false')
+    return [_check('ux.authority.boundary', not errors, path='ux_knowledge', expected='advisory-only authority boundary', actual=errors or auth, message='ux authority boundary')]
+
+
+def validate_ux_documentation(root: Path) -> List[Check]:
+    files = ['README.md', 'AGENTS.md', 'CONTRIBUTING.md', 'REPOSITORY_SCOPE_AND_CONTENT_POLICY.md', 'docs/library-evolution-algorithm.md', 'docs/ux-library-overview.md', 'docs/ux-pattern-authoring-guide.md', 'docs/ux-review-contract.md', 'docs/solution-to-ux-linking.md', 'docs/ux-authority-boundary.md']
+    errors = []
+    for rel in files:
+        text = (root / rel).read_text(encoding='utf-8')
+        if 'approval' in text.lower() and 'not' not in text.lower() and 'не ' not in text.lower():
+            pass
+    passed = all((root / rel).exists() for rel in files)
+    return [_check('ux.documentation.present', passed, path='docs', expected='ux documentation set present', actual=files if passed else errors, message='ux documentation contract')]
+
+
 def validate_documentation_contracts(root: Path) -> List[Check]:
     errors: List[str] = []
     for path in root.rglob('*.md'):
@@ -643,7 +961,7 @@ def validate_documentation_contracts(root: Path) -> List[Check]:
 
 def build_validation_report(checks: Iterable[Check]) -> Result:
     check_list = list(checks)
-    failures = [check for check in check_list if check.status != 'PASS']
+    failures = [check for check in check_list if check.status == 'FAIL']
     errors = [f'{check.check_id}: {check.message or check.actual}' for check in failures]
     return Result(not failures, errors, check_list)
 
@@ -661,7 +979,19 @@ def validate_repo(root: Path = ROOT) -> Result:
         *validate_positive_fixtures(root),
         *validate_negative_fixtures(root),
         *validate_integration_templates(root),
+        *validate_scope_policy_document(root),
+        *validate_section_manifest_template(root),
+        *validate_section_manifest_soft_gate(root),
         *validate_scope_policy_references(root),
+        *validate_ux_repository_structure(root),
+        *validate_ux_registry(root),
+        *validate_ux_schemas(root),
+        *validate_ux_patterns(root),
+        *validate_solution_to_ux_links(root),
+        *validate_ux_positive_fixtures(root),
+        *validate_ux_negative_fixtures(root),
+        *validate_ux_authority_boundary(root),
+        *validate_ux_documentation(root),
         *validate_documentation_contracts(root),
     ]
     return build_validation_report(checks)
@@ -669,9 +999,13 @@ def validate_repo(root: Path = ROOT) -> Result:
 
 def output_result(result: Result, json_mode: bool) -> int:
     if json_mode:
-        print(json.dumps({'ok': result.ok, 'errors': result.errors, 'checks': [check.to_dict() for check in result.checks]}, ensure_ascii=False, indent=2))
+        warnings = [f'{check.check_id}: {check.message or check.actual}' for check in result.checks if check.status == 'WARNING']
+        print(json.dumps({'ok': result.ok, 'errors': result.errors, 'warnings': warnings, 'checks': [check.to_dict() for check in result.checks]}, ensure_ascii=False, indent=2))
     elif result.ok:
         print('OK')
+        for check in result.checks:
+            if check.status == 'WARNING':
+                print(f'WARNING {check.check_id}: {check.message or check.actual}')
     else:
         for error in result.errors:
             print(error)

@@ -1,0 +1,53 @@
+{
+  "request_id": "UX-ROLE-INCOMPLETE",
+  "schema_version": 1,
+  "library_version": "0.3.0",
+  "selected_solution_patterns": [
+    "SOL-AUTHORIZATION-ROLE-BASED-ACCESS"
+  ],
+  "actors": [
+    "support_agent",
+    "admin"
+  ],
+  "journeys": [
+    {
+      "journey_id": "JOURNEY-ROLE-ASSIGNMENT",
+      "actor": "support_agent",
+      "steps": [
+        "PAGE-ADMIN-USERS",
+        "PAGE-ROLE-EDITOR"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "PAGE-ADMIN-USERS",
+      "actors": [
+        "admin"
+      ],
+      "elements": [
+        "PAGE-HEADING"
+      ],
+      "states": [
+        "initial"
+      ]
+    },
+    {
+      "page_id": "PAGE-ROLE-EDITOR",
+      "actors": [
+        "support_agent"
+      ],
+      "elements": [
+        "PAGE-HEADING",
+        "PRIMARY-ACTION"
+      ],
+      "states": [
+        "initial"
+      ]
+    }
+  ],
+  "known_constraints": {
+    "application_type": "web"
+  },
+  "excluded_recommendations": []
+}

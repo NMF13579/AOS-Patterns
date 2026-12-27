@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "request_id",
+    "schema_version",
+    "library_id",
+    "library_version",
+    "review_status",
+    "existing_coverage",
+    "suggestions",
+    "conflicts",
+    "unknowns",
+    "authority"
+  ],
+  "properties": {
+    "request_id": {},
+    "schema_version": {},
+    "library_id": {},
+    "library_version": {},
+    "review_status": {},
+    "existing_coverage": {},
+    "suggestions": {},
+    "conflicts": {},
+    "unknowns": {},
+    "authority": {},
+    "provenance": {}
+  }
+}

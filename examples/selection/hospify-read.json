@@ -1,0 +1,31 @@
+{
+  "request_id": "hospify-read",
+  "schema_version": 1,
+  "capabilities": [
+    "tenant_isolation",
+    "domain_rule_parity"
+  ],
+  "requirements": [
+    {
+      "requirement_id": "SYN-hospify-read",
+      "acceptance_criteria": [
+        {
+          "criterion_id": "SYN-tenant_isolation",
+          "capabilities": [
+            "tenant_isolation"
+          ]
+        },
+        {
+          "criterion_id": "SYN-domain_rule_parity",
+          "capabilities": [
+            "domain_rule_parity"
+          ]
+        }
+      ]
+    }
+  ],
+  "explicit_decisions": {
+    "membership_scope_defined": true,
+    "reference_outcomes_defined": true
+  }
+}

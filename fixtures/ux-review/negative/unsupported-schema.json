@@ -1,0 +1,6 @@
+{
+  "fixture_id": "UX-NEG-UNSUPPORTED",
+  "request": "fixtures/ux-review/negative/requests/unsupported-schema.yaml",
+  "expected_status": "UNSUPPORTED_SCHEMA",
+  "expected_exit_code": 32
+}

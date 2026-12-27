@@ -113,4 +113,50 @@ These fields help a future consumer decide whether only draft planning is safe. 
 
 ## Repository boundary
 
-The engine is constrained by `docs/repository-scope-and-content-policy.md` (`AOS-SP-REPOSITORY-SCOPE`). It may search, compose, and report on solution patterns, but it may not become an agent router, project controller, lifecycle manager, or approval authority.
+The engine is constrained by `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`). It may search, compose, and report on solution patterns, but it may not become an agent router, project controller, lifecycle manager, or approval authority.
+
+## Scoped selection · candidate 0.3.0
+
+Schema 1. В примерах используются синтетические данные. Для независимых
+способностей укажи разные критерии с уникальными непустыми ID. При совпадении
+лишь части критерия проверь `coverage[].gaps` и `unmatched_capabilities` даже
+при успешном подборе. Пустое покрытие не доказывает отсутствие требований.
+
+Восьми новым записям нужен подтверждённый контекст. Предпосылка
+`decision:membership_scope_defined` требует JSON boolean `true` по этому ключу
+в `explicit_decisions` без одноимённого `unknowns`. Отсутствие основания даёт
+MISSING_PREREQUISITE. Утверждение об определённости границ доступа не задаёт
+саму политику. Не заполняй флаги из примеров. Сопоставь вопросы
+`unresolved_decisions` с уже принятыми решениями перед обращением к владельцу.
+
+Каждая проверка относится к критериям своего паттерна и тех основных
+паттернов, которым он необходим. При совпадении названий проверок смотри
+`required_by_patterns`, ID проверки локален для отчёта. В контексте паттерна
+`blocking=true` означает required, `false` означает conditional. Условную
+проверку сопоставь с триггером в тексте. Определение обязательных проверок
+проекта остаётся у потребителя. Дублированный ID критерия даёт INVALID_REQUEST.
+
+Пример из корня закреплённого локального снимка
+
+```sh
+python -m pattern_selection.cli select --request examples/selection/plan-upgrade.json --registry registry.yaml --json
+```
+
+Ожидается SELECTION_COMPLETE_WITH_DECISIONS (exit 10). Доступны также
+`hospify-read.json`, `eq-write.json`, `cogitor-service.json` и `service-boundaries.json`.
+Рекомендации и черновые решения сами по себе не разрешают исполнение.
+
+## Direct cross-cutting selection
+
+A criterion can select a cross-cutting card as a primary report record for its explicit,
+otherwise-uncovered capability; unrelated cards are not attached. Existing required
+dependencies are still expanded. For directly selected legacy cross-cutting roots and
+their dependency closure, each untyped prerequisite needs explicit boolean `true` under
+`<pattern_id>:<normalized_prerequisite>` in `explicit_decisions`, with no corresponding
+unknown. For example `SOL-CROSS-IDEMPOTENCY:stable_idempotency_key`. Never infer these
+flags from a request capability or fixture. Existing legacy indirect prerequisite heuristics
+remain advisory and do not establish actual project readiness. Typed `decision:` works
+as above. `primary_patterns` means selection roots, not an authority level.
+A file-based SOL registry is bound to the `library.yaml` identity and card paths in its own snapshot root. The registry, metadata and card paths are checked before resolving; registry/card ID, version, maturity, category and title must agree.
+Path guards enforce component containment and reject symlink components in a local
+snapshot with trusted ancestor directories; they are not a concurrent-filesystem security sandbox.

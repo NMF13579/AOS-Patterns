@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from pathlib import Path
+from repo_runtime import confined_path
 from typing import Any, Dict, Mapping
 
 from .formats import load_data
@@ -18,13 +19,10 @@ class RegistryLoaderError(ValueError):
 
 
 def _ensure_within_root(root: Path, path: Path) -> Path:
-    resolved_root = root.resolve()
-    resolved = path.resolve()
     try:
-        resolved.relative_to(resolved_root)
-    except ValueError as exc:
-        raise RegistryLoaderError(f'path escapes repository root: {path}') from exc
-    return resolved
+        return confined_path(root, path)
+    except (ValueError, OSError, RuntimeError) as exc:
+        raise RegistryLoaderError(f'unsafe library path: {path}') from exc
 
 
 def _load_pattern_from_path(root: Path, rel_path: str) -> tuple[dict, str]:
@@ -97,11 +95,10 @@ def load_registry(source: str | Path | Mapping[str, Any]) -> Registry:
         data = dict(source)
         root = ROOT
     else:
-        path = Path(source)
-        root = path.resolve().parent
+        path = Path(source).absolute()
+        root = path.parent
+        path = _ensure_within_root(root, path)
         data = load_data(path)
-        if path.name != 'registry.yaml' and path.name != 'registry.json':
-            root = path.resolve().parent
     if not isinstance(data, dict):
         raise RegistryLoaderError('registry must be an object')
     missing = {'registry_id', 'schema_version', 'registry_version', 'patterns'} - set(data)
@@ -109,10 +106,22 @@ def load_registry(source: str | Path | Mapping[str, Any]) -> Registry:
         raise RegistryLoaderError(f'missing registry fields: {sorted(missing)[0]}')
     if int(data['schema_version']) != REGISTRY_SCHEMA_VERSION:
         raise RegistryLoaderError('unsupported registry schema version')
+    if not isinstance(source, Mapping):
+        try:
+            library = load_data(_ensure_within_root(root, root / 'library.yaml'))
+        except (ValueError, OSError) as exc:
+            raise RegistryLoaderError('missing or malformed library identity') from exc
+        if (not isinstance(library, dict) or data['registry_id'] != 'AOS-SOLUTION-PATTERNS-REGISTRY'
+                or library.get('library_id') != 'AOS-SOLUTION-PATTERNS'
+                or library.get('schema_version') != data['schema_version']
+                or library.get('library_version') != data['registry_version']):
+            raise RegistryLoaderError('library and registry identity mismatch')
     patterns: dict[str, RegistryPattern] = {}
     for entry in data.get('patterns', []):
         rel_path = entry['path']
-        fm, body = _load_pattern_from_path(ROOT, rel_path)
+        fm, body = _load_pattern_from_path(root, rel_path)
+        if any(not entry.get(key) or entry.get(key) != fm.get(key) for key in ('pattern_id', 'version', 'maturity', 'category', 'title')):
+            raise RegistryLoaderError(f'registry/card identity mismatch: {rel_path}')
         spec = RegistryPattern.from_dicts(entry, fm, body)
         if spec.pattern_id in patterns:
             raise RegistryLoaderError(f'duplicate pattern_id: {spec.pattern_id}')
@@ -122,5 +131,5 @@ def load_registry(source: str | Path | Mapping[str, Any]) -> Registry:
         library_version=str(data.get('registry_version', '0.1.0')),
         registry_version=str(data.get('registry_version', '0.1.0')),
         patterns=patterns,
-        root=ROOT,
+        root=root,
     )

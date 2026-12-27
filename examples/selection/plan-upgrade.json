@@ -1,0 +1,39 @@
+{
+  "request_id": "plan-upgrade",
+  "schema_version": 1,
+  "capabilities": [
+    "migration_compatibility",
+    "backup_restore",
+    "concurrency_control"
+  ],
+  "requirements": [
+    {
+      "requirement_id": "SYN-plan-upgrade",
+      "acceptance_criteria": [
+        {
+          "criterion_id": "SYN-migration_compatibility",
+          "capabilities": [
+            "migration_compatibility"
+          ]
+        },
+        {
+          "criterion_id": "SYN-backup_restore",
+          "capabilities": [
+            "backup_restore"
+          ]
+        },
+        {
+          "criterion_id": "SYN-concurrency_control",
+          "capabilities": [
+            "concurrency_control"
+          ]
+        }
+      ]
+    }
+  ],
+  "explicit_decisions": {
+    "supported_versions_defined": true,
+    "recovery_scope_defined": true,
+    "write_invariant_defined": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "request_id": "DEVOPS-POS-001",
+  "user_goal": "Explain how to safely deploy a new version",
+  "system": "customer-portal",
+  "environment": "production",
+  "scenario": "The user wants a safe deployment plan and a simple explanation.",
+  "constraints": ["non-programmer user", "must include rollback", "must include verification"],
+  "risk_level": "medium",
+  "user_skill_level": "non_programmer",
+  "needs_explanation": true
+}

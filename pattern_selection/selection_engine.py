@@ -55,6 +55,10 @@ def _request_has(request: SelectionRequest, *caps: str) -> bool:
 
 
 def _prerequisite_satisfied(request: SelectionRequest, registry: Registry, selected: Sequence[str], pattern_id: str, prereq: str) -> bool:
+    if prereq.startswith('decision:'):
+        key = prereq.partition(':')[2]
+        return (bool(key) and request.explicit_decisions.get(key) is True
+                and normalize_token(key) not in request.normalized_unknowns)
     low = prereq.lower()
     caps = set(request.normalized_capabilities)
     channels = {str(x).lower() for x in request.constraints.get('delivery_channels', [])}
@@ -95,12 +99,17 @@ def _prerequisite_satisfied(request: SelectionRequest, registry: Registry, selec
     return False
 
 
-def _validate_prerequisites(request: SelectionRequest, registry: Registry, selected: Sequence[str]) -> List[MissingPrerequisite]:
+def _validate_prerequisites(request: SelectionRequest, registry: Registry, selected: Sequence[str], strict_ids: set[str]) -> List[MissingPrerequisite]:
     missing: List[MissingPrerequisite] = []
     for pid in selected:
         pattern = registry.patterns[pid]
         for prereq in pattern.prerequisites:
-            if _prerequisite_satisfied(request, registry, selected, pid, prereq):
+            if pid in strict_ids and not prereq.startswith('decision:'):
+                key = f'{pid}:{_slug(prereq)}'
+                satisfied = request.explicit_decisions.get(key) is True and _slug(key) not in request.normalized_unknowns
+            else:
+                satisfied = _prerequisite_satisfied(request, registry, selected, pid, prereq)
+            if satisfied:
                 continue
             missing.append(MissingPrerequisite(pid, prereq, 'required prerequisite not satisfied', True))
     return missing
@@ -141,16 +150,18 @@ def _build_unresolved_decisions(request: SelectionRequest, registry: Registry, s
 def _validate_request_shape(request: SelectionRequest) -> None:
     if request.schema_version != 1:
         raise InvalidRequestError('unsupported request schema version')
+    criterion_ids = [c.criterion_id for req in request.requirements for c in req.acceptance_criteria]
+    if len(criterion_ids) != len(set(criterion_ids)) or any(not cid.strip() for cid in criterion_ids):
+        raise InvalidRequestError('criterion identifiers must be unique and nonempty')
     if not request.request_id or not request.capabilities or not request.requirements:
         raise InvalidRequestError('empty request')
 
 
-def _choose_primary_patterns(request: SelectionRequest, registry: Registry, candidates: List[CandidateMatch]) -> Tuple[List[PrimaryPatternRecord], List[str], List[str], List[str]]:
+def _choose_primary_patterns(request: SelectionRequest, registry: Registry, candidates: List[CandidateMatch]) -> Tuple[List[PrimaryPatternRecord], List[str]]:
     candidate_by_id = {c.pattern_id: c for c in candidates if registry.patterns[c.pattern_id].selection_mode == 'primary' and c.candidate_status == 'eligible'}
+    cross_candidates = [c for c in candidates if registry.patterns[c.pattern_id].selection_mode == 'cross_cutting' and c.candidate_status == 'eligible']
     selected_ids: List[str] = []
-    selected_criteria: List[str] = []
-    selected_requirements: List[str] = []
-    unmatched_caps: List[str] = []
+    by_pattern = {}
 
     for requirement in request.requirements:
         for criterion in requirement.acceptance_criteria:
@@ -168,19 +179,31 @@ def _choose_primary_patterns(request: SelectionRequest, registry: Registry, cand
                     best_score = score
                 elif score == best_score:
                     best.append(candidate)
-            if not best:
-                unmatched_caps.extend(list(criterion.capabilities))
-                continue
-            best.sort(key=lambda c: (-c.score, c.category, c.pattern_id))
-            if len(best) > 1 and best[0].score == best[1].score:
-                raise InvalidRequestError('ambiguous primary patterns')
-            chosen = best[0]
-            if chosen.pattern_id not in selected_ids:
-                selected_ids.append(chosen.pattern_id)
-            if requirement.requirement_id not in selected_requirements:
-                selected_requirements.append(requirement.requirement_id)
-            if criterion.criterion_id not in selected_criteria:
-                selected_criteria.append(criterion.criterion_id)
+            chosen_patterns = []
+            if best:
+                best.sort(key=lambda c: (-c.score, c.category, c.pattern_id))
+                if len(best) > 1 and best[0].score == best[1].score:
+                    raise InvalidRequestError('ambiguous primary patterns')
+                chosen_patterns.append(best[0])
+            covered = {cap for candidate in chosen_patterns for cap in registry.patterns[candidate.pattern_id].capabilities}
+            # Select a cross-cutting root only for an explicitly requested criterion not covered by its primary.
+            for cap in criterion.capabilities:
+                if cap in covered:
+                    continue
+                matches = [c for c in cross_candidates if cap in registry.patterns[c.pattern_id].capabilities]
+                if not matches:
+                    continue
+                matches.sort(key=lambda c: (-c.score, c.category, c.pattern_id))
+                if len(matches) > 1 and matches[0].score == matches[1].score:
+                    raise InvalidRequestError('ambiguous cross-cutting patterns')
+                chosen_patterns.append(matches[0])
+                covered.update(registry.patterns[matches[0].pattern_id].capabilities)
+            for chosen in chosen_patterns:
+                if chosen.pattern_id not in selected_ids:
+                    selected_ids.append(chosen.pattern_id)
+                refs = by_pattern.setdefault(chosen.pattern_id, ([], []))
+                refs[0].append(requirement.requirement_id)
+                refs[1].append(criterion.criterion_id)
 
     if not selected_ids:
         raise InvalidRequestError('no match')
@@ -189,8 +212,12 @@ def _choose_primary_patterns(request: SelectionRequest, registry: Registry, cand
     for pid in selected_ids:
         pattern = registry.patterns[pid]
         reasons = [f'matched capability {cap}' for cap in request.normalized_capabilities if cap in set(pattern.capabilities)]
-        records.append(PrimaryPatternRecord(pid, pattern.version, tuple(dedupe_preserve_order(reasons)), tuple(selected_requirements), tuple(selected_criteria)))
-    return records, selected_ids, selected_criteria, unmatched_caps
+        req_ids, criterion_ids = by_pattern[pid]
+        records.append(PrimaryPatternRecord(
+            pid, pattern.version, tuple(dedupe_preserve_order(reasons)),
+            tuple(dedupe_preserve_order(req_ids)), tuple(dedupe_preserve_order(criterion_ids)),
+        ))
+    return records, selected_ids
 
 
 def _build_required_records(registry: Registry, resolution_order, primary_ids: Sequence[str]) -> List[RequiredPatternRecord]:
@@ -205,37 +232,54 @@ def _build_required_records(registry: Registry, resolution_order, primary_ids: S
     return records
 
 
-def _build_validation_obligations(registry: Registry, selected: Sequence[str], matched_criteria: Sequence[str]) -> List[ValidationObligation]:
+def _build_validation_obligations(registry: Registry, selected: Sequence[str],
+                                  primary: Sequence[PrimaryPatternRecord],
+                                  request: SelectionRequest) -> List[ValidationObligation]:
+    # Only propagate a criterion down the dependency tree of its own primary.
+    refs = {pid: [] for pid in selected}
+    for record in primary:
+        for dep in expand_required_patterns([record.pattern_id], registry).ordered:
+            refs[dep.pattern_id].extend(record.matched_acceptance_criteria)
+    # A criterion can also directly reference a selected cross-cutting component.
+    for req in request.requirements:
+        for criterion in req.acceptance_criteria:
+            for pid in selected:
+                if _criterion_matches(registry.patterns[pid].capabilities, criterion.capabilities):
+                    refs[pid].append(criterion.criterion_id)
+
     out: List[ValidationObligation] = []
-    seen = set()
+    used = set()
     for pid in selected:
         pattern = registry.patterns[pid]
-        for item in list(pattern.required_validation) + list(pattern.conditional_validation):
-            vid = _slug(item)
-            if vid in seen:
-                continue
-            seen.add(vid)
-            out.append(ValidationObligation(vid, item, (pid,), tuple(matched_criteria), True))
+        for blocking, items in ((True, pattern.required_validation),
+                                (False, pattern.conditional_validation)):
+            for item in items:
+                # The same wording can have different applicability across patterns.
+                base = _slug(item) or 'check'
+                vid = base
+                suffix = 1
+                while vid in used:
+                    suffix += 1
+                    vid = f'{base}_{suffix}'
+                used.add(vid)
+                out.append(ValidationObligation(vid, item, (pid,),
+                           tuple(dedupe_preserve_order(refs[pid])), blocking))
     return out
 
 
-def _build_coverage(request: SelectionRequest, registry: Registry, selected: Sequence[str], validation: Sequence[ValidationObligation]) -> List[CoverageItem]:
+def _build_coverage(request: SelectionRequest, registry: Registry, selected: Sequence[str],
+                    validation: Sequence[ValidationObligation]) -> List[CoverageItem]:
     out: List[CoverageItem] = []
-    validation_ids = tuple(v.validation_id for v in validation)
     for requirement in request.requirements:
         for criterion in requirement.acceptance_criteria:
-            matched_patterns: List[str] = []
-            obligations: List[str] = []
-            gaps: List[str] = []
-            for pid in selected:
-                pattern = registry.patterns[pid]
-                if set(criterion.capabilities) & set(pattern.capabilities):
-                    matched_patterns.append(pid)
-                    obligations.append(pid)
-            if not matched_patterns:
-                gaps.extend(list(criterion.capabilities))
-            status = 'PLANNED' if matched_patterns and obligations and not gaps else ('PARTIALLY_PLANNED' if matched_patterns else 'UNPLANNED')
-            out.append(CoverageItem(criterion.criterion_id, tuple(criterion.capabilities), tuple(dedupe_preserve_order(matched_patterns)), tuple(dedupe_preserve_order(obligations)), validation_ids, status, tuple(dedupe_preserve_order(gaps))))
+            matched = tuple(pid for pid in selected
+                            if _criterion_matches(registry.patterns[pid].capabilities, criterion.capabilities))
+            covered = {cap for pid in matched for cap in registry.patterns[pid].capabilities}
+            gaps = tuple(cap for cap in criterion.capabilities if cap not in covered)
+            checks = tuple(v.validation_id for v in validation if criterion.criterion_id in v.matched_criteria)
+            status = 'UNPLANNED' if not matched else ('PARTIALLY_PLANNED' if gaps else 'PLANNED')
+            out.append(CoverageItem(criterion.criterion_id, tuple(criterion.capabilities),
+                                    matched, matched, checks, status, gaps))
     return out
 
 
@@ -255,7 +299,7 @@ def select(request: SelectionRequest, registry: Registry) -> SelectionOutcome:
 
     candidates = match_candidates(request, registry)
     try:
-        primary_records, primary_ids, matched_criteria, unmatched_caps = _choose_primary_patterns(request, registry, candidates)
+        primary_records, primary_ids = _choose_primary_patterns(request, registry, candidates)
     except InvalidRequestError as exc:
         status = 'NO_MATCH' if 'no match' in str(exc).lower() else 'HUMAN_REVIEW_REQUIRED'
         report = SelectionReport(request.request_id, request.schema_version, registry.library_id, registry.library_version, status, tuple(), tuple(), tuple(), tuple(), tuple(), tuple(), tuple(sorted(set(request.normalized_capabilities))), tuple(), tuple(), tuple(), AuthorityRecord(), None, None, 'PROVIDED' if request.provenance else 'NOT_PROVIDED', request.provenance, {}, {})
@@ -271,10 +315,12 @@ def select(request: SelectionRequest, registry: Registry) -> SelectionOutcome:
         return SelectionOutcome(request, 'INVALID_REGISTRY', STATUS_TO_EXIT['INVALID_REGISTRY'], report, tuple(candidates))
 
     selected_ids = list(primary_ids) + [dep.pattern_id for dep in resolution.ordered if dep.pattern_id not in primary_ids]
-    missing_prereqs = _validate_prerequisites(request, registry, selected_ids)
+    direct_cross = [pid for pid in primary_ids if registry.patterns[pid].selection_mode == 'cross_cutting']
+    strict_ids = {dep.pattern_id for dep in expand_required_patterns(direct_cross, registry).ordered}
+    missing_prereqs = _validate_prerequisites(request, registry, selected_ids, strict_ids)
     conflicts = check_compatibility(selected_ids, registry, request.excluded_patterns)
     unresolved = _build_unresolved_decisions(request, registry, selected_ids)
-    validation = _build_validation_obligations(registry, selected_ids, matched_criteria)
+    validation = _build_validation_obligations(registry, selected_ids, primary_records, request)
     coverage = _build_coverage(request, registry, selected_ids, validation)
     required_records = _build_required_records(registry, resolution.ordered, primary_ids)
     unmatched_caps = tuple(sorted(set(request.normalized_capabilities) - {cap for pid in selected_ids for cap in registry.patterns[pid].capabilities}))

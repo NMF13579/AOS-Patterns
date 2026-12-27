@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NMF13579/AOS-Solution-Patterns/schemas/devops-request.schema.json",
+  "title": "DevOps Advisory Request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {"type": "string"},
+    "user_goal": {"type": "string"},
+    "system": {"type": "string"},
+    "environment": {"type": "string"},
+    "scenario": {"type": "string"},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "risk_level": {"type": "string", "enum": ["low", "medium", "high", "unknown"]},
+    "user_skill_level": {"type": "string", "enum": ["non_programmer", "technical", "devops", "unknown"]},
+    "needs_explanation": {"type": "boolean"}
+  },
+  "required": ["request_id", "user_goal", "scenario", "user_skill_level"]
+}

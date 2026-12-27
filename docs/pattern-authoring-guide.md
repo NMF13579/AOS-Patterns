@@ -22,3 +22,18 @@ A pattern is a durable engineering shape. It should explain:
 ## Required body sections
 
 Each file must include all required section headings in the documented order.
+
+## When adding a new pattern family
+
+If the change introduces a **new family** rather than a single new pattern, follow `docs/library-evolution-algorithm.md` first.
+
+Minimum expectations for a new family:
+- stable ID namespace;
+- clear distinction from existing families;
+- registry support;
+- positive and negative fixtures;
+- validator coverage;
+- documentation update.
+
+
+Use `templates/new-section-manifest.template.yaml` when the change grows from a single pattern into a new section or pattern family.

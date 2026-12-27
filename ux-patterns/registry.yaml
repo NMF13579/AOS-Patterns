@@ -1,0 +1,3153 @@
+{
+  "library_id": "AOS-SOLUTION-PATTERNS",
+  "schema_version": 1,
+  "registry_version": "0.3.0",
+  "patterns": [
+    {
+      "ux_pattern_id": "UX-PAGE-SIGN-IN",
+      "title": "Sign-in Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-SIGN-IN.",
+      "path": "ux-patterns/page-archetypes/ux-page-sign-in.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-PASSWORD-RECOVERY-REQUEST",
+      "title": "Password Recovery Request Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-PASSWORD-RECOVERY.",
+      "path": "ux-patterns/page-archetypes/ux-page-password-recovery-request.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-PASSWORD-RESET",
+      "title": "Password Reset Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-PASSWORD-RESET.",
+      "path": "ux-patterns/page-archetypes/ux-page-password-reset.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-ACCOUNT-SECURITY",
+      "title": "Account Security Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-ACCOUNT-SECURITY.",
+      "path": "ux-patterns/page-archetypes/ux-page-account-security.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-ENTITY-LIST",
+      "title": "Entity List Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-ENTITY-LIST.",
+      "path": "ux-patterns/page-archetypes/ux-page-entity-list.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-ENTITY-DETAIL",
+      "title": "Entity Detail Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-ENTITY-DETAIL.",
+      "path": "ux-patterns/page-archetypes/ux-page-entity-detail.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-ADMIN-USERS",
+      "title": "Admin Users Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-ADMIN-USERS.",
+      "path": "ux-patterns/page-archetypes/ux-page-admin-users.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-ROLE-EDITOR",
+      "title": "Role Editor Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-ROLE-EDITOR.",
+      "path": "ux-patterns/page-archetypes/ux-page-role-editor.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-CAMPAIGN-LIST",
+      "title": "Campaign List Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-CAMPAIGN-LIST.",
+      "path": "ux-patterns/page-archetypes/ux-page-campaign-list.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-CAMPAIGN-EDITOR",
+      "title": "Campaign Editor Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-CAMPAIGN-EDITOR.",
+      "path": "ux-patterns/page-archetypes/ux-page-campaign-editor.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-CAMPAIGN-REVIEW",
+      "title": "Campaign Review Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-CAMPAIGN-REVIEW.",
+      "path": "ux-patterns/page-archetypes/ux-page-campaign-review.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-PAGE-CAMPAIGN-RESULTS",
+      "title": "Campaign Results Page",
+      "category": "page_archetype",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Framework-neutral archetype for PAGE-CAMPAIGN-RESULTS.",
+      "path": "ux-patterns/page-archetypes/ux-page-campaign-results.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FLOW-SIGN-IN",
+      "title": "Sign In",
+      "category": "user_flow_checklist",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Deterministic checklist for JOURNEY-SIGN-IN.",
+      "path": "ux-patterns/user-flow-checklists/ux-flow-sign-in.json",
+      "required_solution_patterns": [
+        "SOL-IDENTITY-PASSWORD-AUTHENTICATION"
+      ],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FLOW-PASSWORD-RECOVERY",
+      "title": "Password Recovery",
+      "category": "user_flow_checklist",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Deterministic checklist for JOURNEY-PASSWORD-RECOVERY.",
+      "path": "ux-patterns/user-flow-checklists/ux-flow-password-recovery.json",
+      "required_solution_patterns": [
+        "SOL-IDENTITY-PASSWORD-RECOVERY"
+      ],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FLOW-ROLE-ASSIGNMENT",
+      "title": "Role Assignment",
+      "category": "user_flow_checklist",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Deterministic checklist for JOURNEY-ROLE-ASSIGNMENT.",
+      "path": "ux-patterns/user-flow-checklists/ux-flow-role-assignment.json",
+      "required_solution_patterns": [
+        "SOL-AUTHORIZATION-ROLE-BASED-ACCESS"
+      ],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FLOW-BULK-MESSAGING",
+      "title": "Bulk Messaging",
+      "category": "user_flow_checklist",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Deterministic checklist for JOURNEY-BULK-MESSAGING.",
+      "path": "ux-patterns/user-flow-checklists/ux-flow-bulk-messaging.json",
+      "required_solution_patterns": [
+        "SOL-MESSAGING-BULK"
+      ],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FLOW-DESTRUCTIVE-ACTION",
+      "title": "Destructive Action",
+      "category": "user_flow_checklist",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Deterministic checklist for JOURNEY-DESTRUCTIVE-ACTION.",
+      "path": "ux-patterns/user-flow-checklists/ux-flow-destructive-action.json",
+      "required_solution_patterns": [
+        "SOL-AUTHORIZATION-ROLE-BASED-ACCESS"
+      ],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-INITIAL",
+      "title": "initial",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `initial`.",
+      "path": "ux-patterns/state-catalog/initial.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-LOADING",
+      "title": "loading",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `loading`.",
+      "path": "ux-patterns/state-catalog/loading.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-EMPTY",
+      "title": "empty",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `empty`.",
+      "path": "ux-patterns/state-catalog/empty.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-SUCCESS",
+      "title": "success",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `success`.",
+      "path": "ux-patterns/state-catalog/success.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-VALIDATION_ERROR",
+      "title": "validation_error",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `validation_error`.",
+      "path": "ux-patterns/state-catalog/validation_error.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-NETWORK_ERROR",
+      "title": "network_error",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `network_error`.",
+      "path": "ux-patterns/state-catalog/network_error.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-PERMISSION_DENIED",
+      "title": "permission_denied",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `permission_denied`.",
+      "path": "ux-patterns/state-catalog/permission_denied.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-NOT_FOUND",
+      "title": "not_found",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `not_found`.",
+      "path": "ux-patterns/state-catalog/not_found.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-RATE_LIMITED",
+      "title": "rate_limited",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `rate_limited`.",
+      "path": "ux-patterns/state-catalog/rate_limited.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-SESSION_EXPIRED",
+      "title": "session_expired",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `session_expired`.",
+      "path": "ux-patterns/state-catalog/session_expired.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-PARTIAL_FAILURE",
+      "title": "partial_failure",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `partial_failure`.",
+      "path": "ux-patterns/state-catalog/partial_failure.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-DISABLED",
+      "title": "disabled",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `disabled`.",
+      "path": "ux-patterns/state-catalog/disabled.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-SUBMITTING",
+      "title": "submitting",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `submitting`.",
+      "path": "ux-patterns/state-catalog/submitting.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-SUBMITTED",
+      "title": "submitted",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `submitted`.",
+      "path": "ux-patterns/state-catalog/submitted.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-DRAFT",
+      "title": "draft",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `draft`.",
+      "path": "ux-patterns/state-catalog/draft.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-REVIEW_READY",
+      "title": "review_ready",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `review_ready`.",
+      "path": "ux-patterns/state-catalog/review_ready.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-DELIVERY_PROGRESS",
+      "title": "delivery_progress",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `delivery_progress`.",
+      "path": "ux-patterns/state-catalog/delivery_progress.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-EXPIRED_TOKEN",
+      "title": "expired_token",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `expired_token`.",
+      "path": "ux-patterns/state-catalog/expired_token.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-STATE-CONSUMED_TOKEN",
+      "title": "consumed_token",
+      "category": "state_catalog",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized UX state `consumed_token`.",
+      "path": "ux-patterns/state-catalog/consumed_token.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-PAGE-HEADING",
+      "title": "PAGE-HEADING",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `PAGE-HEADING`.",
+      "path": "ux-patterns/element-obligations/page-heading.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-PRIMARY-ACTION",
+      "title": "PRIMARY-ACTION",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `PRIMARY-ACTION`.",
+      "path": "ux-patterns/element-obligations/primary-action.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-SECONDARY-ACTION",
+      "title": "SECONDARY-ACTION",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `SECONDARY-ACTION`.",
+      "path": "ux-patterns/element-obligations/secondary-action.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-FORM-FIELD",
+      "title": "FORM-FIELD",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `FORM-FIELD`.",
+      "path": "ux-patterns/element-obligations/form-field.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-FIELD-LABEL",
+      "title": "FIELD-LABEL",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `FIELD-LABEL`.",
+      "path": "ux-patterns/element-obligations/field-label.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-FIELD-ERROR",
+      "title": "FIELD-ERROR",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `FIELD-ERROR`.",
+      "path": "ux-patterns/element-obligations/field-error.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-GLOBAL-ERROR",
+      "title": "GLOBAL-ERROR",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `GLOBAL-ERROR`.",
+      "path": "ux-patterns/element-obligations/global-error.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-LOADING-INDICATOR",
+      "title": "LOADING-INDICATOR",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `LOADING-INDICATOR`.",
+      "path": "ux-patterns/element-obligations/loading-indicator.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-EMPTY-STATE",
+      "title": "EMPTY-STATE",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `EMPTY-STATE`.",
+      "path": "ux-patterns/element-obligations/empty-state.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-SUCCESS-FEEDBACK",
+      "title": "SUCCESS-FEEDBACK",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `SUCCESS-FEEDBACK`.",
+      "path": "ux-patterns/element-obligations/success-feedback.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-NAVIGATION-BACK",
+      "title": "NAVIGATION-BACK",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `NAVIGATION-BACK`.",
+      "path": "ux-patterns/element-obligations/navigation-back.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-PAGINATION",
+      "title": "PAGINATION",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `PAGINATION`.",
+      "path": "ux-patterns/element-obligations/pagination.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-FILTER-CONTROLS",
+      "title": "FILTER-CONTROLS",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `FILTER-CONTROLS`.",
+      "path": "ux-patterns/element-obligations/filter-controls.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-SEARCH-CONTROL",
+      "title": "SEARCH-CONTROL",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `SEARCH-CONTROL`.",
+      "path": "ux-patterns/element-obligations/search-control.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-CONFIRMATION-DIALOG",
+      "title": "CONFIRMATION-DIALOG",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `CONFIRMATION-DIALOG`.",
+      "path": "ux-patterns/element-obligations/confirmation-dialog.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-STATUS-SUMMARY",
+      "title": "STATUS-SUMMARY",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `STATUS-SUMMARY`.",
+      "path": "ux-patterns/element-obligations/status-summary.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-EMAIL-FIELD",
+      "title": "EMAIL-FIELD",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `EMAIL-FIELD`.",
+      "path": "ux-patterns/element-obligations/email-field.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-PASSWORD-FIELD",
+      "title": "PASSWORD-FIELD",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `PASSWORD-FIELD`.",
+      "path": "ux-patterns/element-obligations/password-field.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-SUBMIT-ACTION",
+      "title": "SUBMIT-ACTION",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `SUBMIT-ACTION`.",
+      "path": "ux-patterns/element-obligations/submit-action.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-PASSWORD-RECOVERY-LINK",
+      "title": "PASSWORD-RECOVERY-LINK",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `PASSWORD-RECOVERY-LINK`.",
+      "path": "ux-patterns/element-obligations/password-recovery-link.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-NEUTRAL-ACCOUNT-FEEDBACK",
+      "title": "NEUTRAL-ACCOUNT-FEEDBACK",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `NEUTRAL-ACCOUNT-FEEDBACK`.",
+      "path": "ux-patterns/element-obligations/neutral-account-feedback.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-NEW-PASSWORD-FIELD",
+      "title": "NEW-PASSWORD-FIELD",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `NEW-PASSWORD-FIELD`.",
+      "path": "ux-patterns/element-obligations/new-password-field.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-CONFIRM-PASSWORD-FIELD",
+      "title": "CONFIRM-PASSWORD-FIELD",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `CONFIRM-PASSWORD-FIELD`.",
+      "path": "ux-patterns/element-obligations/confirm-password-field.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-CURRENT-ROLE-VISIBILITY",
+      "title": "CURRENT-ROLE-VISIBILITY",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `CURRENT-ROLE-VISIBILITY`.",
+      "path": "ux-patterns/element-obligations/current-role-visibility.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-AUDIENCE-SUMMARY",
+      "title": "AUDIENCE-SUMMARY",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `AUDIENCE-SUMMARY`.",
+      "path": "ux-patterns/element-obligations/audience-summary.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-BOUNCE-COMPLAINT-SUMMARY",
+      "title": "BOUNCE-COMPLAINT-SUMMARY",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `BOUNCE-COMPLAINT-SUMMARY`.",
+      "path": "ux-patterns/element-obligations/bounce-complaint-summary.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ELEMENT-NAV-BACK-SIGN-IN",
+      "title": "NAV-BACK-SIGN-IN",
+      "category": "element_obligation",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Normalized element obligation `NAV-BACK-SIGN-IN`.",
+      "path": "ux-patterns/element-obligations/nav-back-sign-in.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ACCESS-ADMIN-USERS",
+      "title": "UX-ACCESS-ADMIN-USERS",
+      "category": "role_access_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Allowed actors for PAGE-ADMIN-USERS.",
+      "path": "ux-patterns/role-access-checks/ux-access-admin-users.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ACCESS-ROLE-EDITOR",
+      "title": "UX-ACCESS-ROLE-EDITOR",
+      "category": "role_access_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Allowed actors for PAGE-ROLE-EDITOR.",
+      "path": "ux-patterns/role-access-checks/ux-access-role-editor.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ACCESS-CAMPAIGN-PAGES",
+      "title": "UX-ACCESS-CAMPAIGN-PAGES",
+      "category": "role_access_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Allowed actors for PAGE-CAMPAIGN-EDITOR.",
+      "path": "ux-patterns/role-access-checks/ux-access-campaign-pages.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ACCESS-SIGN-IN",
+      "title": "UX-ACCESS-SIGN-IN",
+      "category": "role_access_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Allowed actors for PAGE-SIGN-IN.",
+      "path": "ux-patterns/role-access-checks/ux-access-sign-in.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-ACCESS-PASSWORD-RECOVERY",
+      "title": "UX-ACCESS-PASSWORD-RECOVERY",
+      "category": "role_access_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Allowed actors for PAGE-PASSWORD-RECOVERY.",
+      "path": "ux-patterns/role-access-checks/ux-access-password-recovery.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-VISIBLE_LABEL",
+      "title": "visible_label",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `visible_label`.",
+      "path": "ux-patterns/accessibility-checks/visible_label.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-KEYBOARD_NAVIGATION",
+      "title": "keyboard_navigation",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `keyboard_navigation`.",
+      "path": "ux-patterns/accessibility-checks/keyboard_navigation.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-FOCUS_MANAGEMENT",
+      "title": "focus_management",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `focus_management`.",
+      "path": "ux-patterns/accessibility-checks/focus_management.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-ERROR_ANNOUNCEMENT",
+      "title": "error_announcement",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `error_announcement`.",
+      "path": "ux-patterns/accessibility-checks/error_announcement.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-HEADING_SEMANTICS",
+      "title": "heading_semantics",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `heading_semantics`.",
+      "path": "ux-patterns/accessibility-checks/heading_semantics.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-ACCESSIBLE_ACTION_NAME",
+      "title": "accessible_action_name",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `accessible_action_name`.",
+      "path": "ux-patterns/accessibility-checks/accessible_action_name.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-NO_COLOR_ONLY_MEANING",
+      "title": "no_color_only_meaning",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `no_color_only_meaning`.",
+      "path": "ux-patterns/accessibility-checks/no_color_only_meaning.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-DIALOG_ACCESSIBILITY",
+      "title": "dialog_accessibility",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `dialog_accessibility`.",
+      "path": "ux-patterns/accessibility-checks/dialog_accessibility.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-FOCUS_AFTER_ERROR",
+      "title": "focus_after_error",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `focus_after_error`.",
+      "path": "ux-patterns/accessibility-checks/focus_after_error.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-A11Y-TAB_ORDER",
+      "title": "tab_order",
+      "category": "accessibility_check",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Accessibility obligation `tab_order`.",
+      "path": "ux-patterns/accessibility-checks/tab_order.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-NETWORK_UNAVAILABLE",
+      "title": "network_unavailable",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `network_unavailable`.",
+      "path": "ux-patterns/failure-paths/network_unavailable.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-PERMISSION_DENIED",
+      "title": "permission_denied",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `permission_denied`.",
+      "path": "ux-patterns/failure-paths/permission_denied.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-SESSION_EXPIRED",
+      "title": "session_expired",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `session_expired`.",
+      "path": "ux-patterns/failure-paths/session_expired.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-INVALID_INPUT",
+      "title": "invalid_input",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `invalid_input`.",
+      "path": "ux-patterns/failure-paths/invalid_input.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-EXTERNAL_PROVIDER_UNAVAILABLE",
+      "title": "external_provider_unavailable",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `external_provider_unavailable`.",
+      "path": "ux-patterns/failure-paths/external_provider_unavailable.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-DUPLICATE_SUBMISSION",
+      "title": "duplicate_submission",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `duplicate_submission`.",
+      "path": "ux-patterns/failure-paths/duplicate_submission.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-STALE_DATA",
+      "title": "stale_data",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `stale_data`.",
+      "path": "ux-patterns/failure-paths/stale_data.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-PARTIAL_SUCCESS",
+      "title": "partial_success",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `partial_success`.",
+      "path": "ux-patterns/failure-paths/partial_success.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-DESTRUCTIVE_OPERATION_CANCELLED",
+      "title": "destructive_operation_cancelled",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `destructive_operation_cancelled`.",
+      "path": "ux-patterns/failure-paths/destructive_operation_cancelled.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-FAILURE-RETRY_UNAVAILABLE",
+      "title": "retry_unavailable",
+      "category": "failure_path",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Failure path `retry_unavailable`.",
+      "path": "ux-patterns/failure-paths/retry_unavailable.json",
+      "required_solution_patterns": [],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-LINK-SOL-IDENTITY-PASSWORD-RECOVERY",
+      "title": "UX link for SOL-IDENTITY-PASSWORD-RECOVERY",
+      "category": "solution_to_ux_link",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Links SOL-IDENTITY-PASSWORD-RECOVERY to UX obligations.",
+      "path": "ux-patterns/solution-to-ux-links/sol-identity-password-recovery.json",
+      "required_solution_patterns": [
+        "SOL-IDENTITY-PASSWORD-RECOVERY"
+      ],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-LINK-SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+      "title": "UX link for SOL-IDENTITY-PASSWORD-AUTHENTICATION",
+      "category": "solution_to_ux_link",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Links SOL-IDENTITY-PASSWORD-AUTHENTICATION to UX obligations.",
+      "path": "ux-patterns/solution-to-ux-links/sol-identity-password-authentication.json",
+      "required_solution_patterns": [
+        "SOL-IDENTITY-PASSWORD-AUTHENTICATION"
+      ],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-LINK-SOL-AUTHORIZATION-ROLE-BASED-ACCESS",
+      "title": "UX link for SOL-AUTHORIZATION-ROLE-BASED-ACCESS",
+      "category": "solution_to_ux_link",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Links SOL-AUTHORIZATION-ROLE-BASED-ACCESS to UX obligations.",
+      "path": "ux-patterns/solution-to-ux-links/sol-authorization-role-based-access.json",
+      "required_solution_patterns": [
+        "SOL-AUTHORIZATION-ROLE-BASED-ACCESS"
+      ],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    },
+    {
+      "ux_pattern_id": "UX-LINK-SOL-MESSAGING-BULK",
+      "title": "UX link for SOL-MESSAGING-BULK",
+      "category": "solution_to_ux_link",
+      "domain": "ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "summary": "Links SOL-MESSAGING-BULK to UX obligations.",
+      "path": "ux-patterns/solution-to-ux-links/sol-messaging-bulk.json",
+      "required_solution_patterns": [
+        "SOL-MESSAGING-BULK"
+      ],
+      "related_solution_patterns": [],
+      "sources": [
+        {
+          "source_id": "W3C-WCAG-22",
+          "title": "WCAG 2.2 Overview",
+          "used_for": "accessibility obligations"
+        },
+        {
+          "source_id": "GOVUK-DESIGN-SYSTEM",
+          "title": "GOV.UK Design System",
+          "used_for": "page and form patterns"
+        },
+        {
+          "source_id": "NHS-DESIGN-SYSTEM",
+          "title": "NHS Design System",
+          "used_for": "error, recovery, and form guidance"
+        },
+        {
+          "source_id": "USWDS",
+          "title": "US Web Design System",
+          "used_for": "state and navigation guidance"
+        }
+      ]
+    }
+  ]
+}

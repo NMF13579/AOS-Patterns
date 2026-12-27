@@ -1,7 +1,7 @@
 {
   "registry_id": "AOS-SOLUTION-PATTERNS-REGISTRY",
   "schema_version": 1,
-  "registry_version": "0.1.0",
+  "registry_version": "0.3.0",
   "patterns": [
     {
       "pattern_id": "SOL-IDENTITY-USER-REGISTRATION",
@@ -278,6 +278,54 @@
       "selection_mode": "primary"
     },
     {
+      "pattern_id": "SOL-DEVOPS-ENVIRONMENT-PROFILE-AGENT",
+      "title": "DevOps Environment Profile Agent",
+      "category": "devops",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "path": "patterns/devops/sol-devops-environment-profile-agent.md",
+      "summary": "Build a local DevOps environment profile from official documentation, reuse it on later tasks, and refresh it only when the source or version changes.",
+      "triggers": [
+        "new provider onboarding",
+        "unknown cloud or hosting environment",
+        "service-specific deployment task",
+        "provider version change"
+      ],
+      "prerequisites": [
+        "provider or service identified",
+        "official documentation available",
+        "temporary scratch workspace available",
+        "project documentation workspace available"
+      ],
+      "required_patterns": [
+        "SOL-CROSS-AUDIT-LOGGING"
+      ],
+      "related_patterns": [
+        "SOL-CROSS-IDEMPOTENCY",
+        "SOL-CROSS-RETRY",
+        "SOL-CROSS-AUDIT-LOGGING"
+      ],
+      "incompatible_patterns": [
+        "ad hoc web wandering",
+        "unversioned environment memory",
+        "acting before profile check"
+      ],
+      "source_ids": [
+        "AOS_DEVOPS_REFERENCE_PACK",
+        "AOS_DEVOPS_AGENT_PLAYBOOK",
+        "AOS_FPF_AGENTIC_TOOL_USE_CALL_PLANNING",
+        "AOS_FPF_EVIDENCE_DECAY",
+        "AOS_FPF_PROVENANCE_LEDGER"
+      ],
+      "capabilities": [
+        "environment_profile_capture",
+        "provider_facts_reuse",
+        "documentation_refresh",
+        "safe_verification"
+      ],
+      "selection_mode": "primary"
+    },
+    {
       "pattern_id": "SOL-MESSAGING-TRANSACTIONAL",
       "title": "Transactional Messaging",
       "category": "messaging",
@@ -544,6 +592,243 @@
         "traceability"
       ],
       "selection_mode": "cross_cutting"
+    },
+    {
+      "pattern_id": "SOL-CROSS-TENANT-ISOLATION",
+      "title": "Tenant isolation",
+      "category": "cross-cutting",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "path": "patterns/cross-cutting/sol-cross-tenant-isolation.md",
+      "summary": "Открыть список, затем карточку объекта",
+      "triggers": [
+        "tenant isolation"
+      ],
+      "prerequisites": [
+        "decision:membership_scope_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-AUTHORIZATION-ROLE-BASED-ACCESS",
+        "SOL-CROSS-AUDIT-LOGGING"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_TENANT",
+        "REF_HOSPACCESS",
+        "REF_EQ",
+        "OWASP_ACCESS_CONTROL_CHEATSHEET"
+      ],
+      "capabilities": [
+        "tenant_isolation"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-DOMAIN-RULE-PARITY",
+      "title": "Domain rule parity",
+      "category": "domain",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "path": "patterns/domain/sol-domain-rule-parity.md",
+      "summary": "Получить один результат онлайн и из разрешённой локальной копии",
+      "triggers": [
+        "domain rule parity"
+      ],
+      "prerequisites": [
+        "decision:reference_outcomes_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-DATA-MIGRATION-COMPATIBILITY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_HOSPRULE",
+        "REF_PLAN"
+      ],
+      "capabilities": [
+        "domain_rule_parity"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-DATA-MIGRATION-COMPATIBILITY",
+      "title": "Data migration compatibility",
+      "category": "data",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "path": "patterns/data/sol-data-migration-compatibility.md",
+      "summary": "Открыть сохранённую до обновления запись после обновления",
+      "triggers": [
+        "migration compatibility"
+      ],
+      "prerequisites": [
+        "decision:supported_versions_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-DATA-BACKUP-RESTORE",
+        "SOL-CROSS-CONCURRENCY-CONTROL"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_PARALLEL",
+        "REF_PGDUMP",
+        "REF_EQDB",
+        "REF_PLANDB"
+      ],
+      "capabilities": [
+        "migration_compatibility"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-DATA-BACKUP-RESTORE",
+      "title": "Backup and restore",
+      "category": "data",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "path": "patterns/data/sol-data-backup-restore.md",
+      "summary": "Получить страницу и вложение после восстановления в отдельном окружении",
+      "triggers": [
+        "backup restore"
+      ],
+      "prerequisites": [
+        "decision:recovery_scope_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-DATA-MIGRATION-COMPATIBILITY",
+        "SOL-CROSS-SECRET-HANDLING"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_PGDUMP",
+        "REF_HOSP",
+        "REF_PLANDB"
+      ],
+      "capabilities": [
+        "backup_restore"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-CROSS-CONCURRENCY-CONTROL",
+      "title": "Concurrency control",
+      "category": "cross-cutting",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "path": "patterns/cross-cutting/sol-cross-concurrency-control.md",
+      "summary": "Сохранить две правки из одной исходной версии",
+      "triggers": [
+        "concurrency control"
+      ],
+      "prerequisites": [
+        "decision:write_invariant_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-IDEMPOTENCY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_PGTX",
+        "REF_EQQUEUE",
+        "REF_PLAN"
+      ],
+      "capabilities": [
+        "concurrency_control"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-CROSS-INPUT-VALIDATION",
+      "title": "Input validation",
+      "category": "cross-cutting",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "path": "patterns/cross-cutting/sol-cross-input-validation.md",
+      "summary": "Отправить допустимую форму и исправить ошибку поля",
+      "triggers": [
+        "input validation"
+      ],
+      "prerequisites": [
+        "decision:input_contract_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-TENANT-ISOLATION"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_INPUT",
+        "REF_HOSP",
+        "REF_PLAN"
+      ],
+      "capabilities": [
+        "input_validation"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-CROSS-SECRET-HANDLING",
+      "title": "Secret handling",
+      "category": "cross-cutting",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "path": "patterns/cross-cutting/sol-cross-secret-handling.md",
+      "summary": "Подключить разрешённый сервис с тестовой конфигурацией",
+      "triggers": [
+        "secret handling"
+      ],
+      "prerequisites": [
+        "decision:secret_consumers_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-AUDIT-LOGGING"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_SECRETS",
+        "REF_PLANCI",
+        "OWASP_LOGGING_CHEATSHEET"
+      ],
+      "capabilities": [
+        "secret_handling"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-CROSS-OBSERVABILITY",
+      "title": "Operational diagnostics",
+      "category": "cross-cutting",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "path": "patterns/cross-cutting/sol-cross-observability.md",
+      "summary": "Связать сообщение пользователя с событием и версией сервиса",
+      "triggers": [
+        "operational diagnostics"
+      ],
+      "prerequisites": [
+        "decision:diagnostic_scope_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-AUDIT-LOGGING"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_SRE",
+        "REF_COG",
+        "REF_HOSPOPS",
+        "OWASP_LOGGING_CHEATSHEET"
+      ],
+      "capabilities": [
+        "operational_diagnostics"
+      ],
+      "selection_mode": "primary"
     }
   ]
 }

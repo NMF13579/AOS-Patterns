@@ -1,0 +1,21 @@
+{
+  "request_id": "UX-NEG-UNKNOWN-ACTOR",
+  "schema_version": 1,
+  "selected_solution_patterns": [
+    "SOL-IDENTITY-PASSWORD-RECOVERY"
+  ],
+  "actors": [
+    "guest"
+  ],
+  "journeys": [],
+  "pages": [
+    {
+      "page_id": "PAGE-SIGN-IN",
+      "actors": [
+        "ghost"
+      ],
+      "elements": [],
+      "states": []
+    }
+  ]
+}

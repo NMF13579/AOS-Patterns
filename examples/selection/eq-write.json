@@ -1,0 +1,31 @@
+{
+  "request_id": "eq-write",
+  "schema_version": 1,
+  "capabilities": [
+    "concurrency_control",
+    "tenant_isolation"
+  ],
+  "requirements": [
+    {
+      "requirement_id": "SYN-eq-write",
+      "acceptance_criteria": [
+        {
+          "criterion_id": "SYN-concurrency_control",
+          "capabilities": [
+            "concurrency_control"
+          ]
+        },
+        {
+          "criterion_id": "SYN-tenant_isolation",
+          "capabilities": [
+            "tenant_isolation"
+          ]
+        }
+      ]
+    }
+  ],
+  "explicit_decisions": {
+    "write_invariant_defined": true,
+    "membership_scope_defined": true
+  }
+}

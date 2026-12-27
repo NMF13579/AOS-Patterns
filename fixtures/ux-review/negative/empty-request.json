@@ -1,0 +1,6 @@
+{
+  "fixture_id": "UX-NEG-EMPTY",
+  "request": "fixtures/ux-review/negative/requests/empty-request.yaml",
+  "expected_status": "INVALID_REQUEST",
+  "expected_exit_code": 30
+}

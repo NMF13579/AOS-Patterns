@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "request_id",
+    "schema_version",
+    "selected_solution_patterns",
+    "actors",
+    "journeys",
+    "pages",
+    "library_version"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer"
+    },
+    "selected_solution_patterns": {
+      "type": "array"
+    },
+    "actors": {
+      "type": "array"
+    },
+    "journeys": {
+      "type": "array"
+    },
+    "pages": {
+      "type": "array"
+    },
+    "known_constraints": {
+      "type": "object"
+    },
+    "excluded_recommendations": {
+      "type": "array"
+    },
+    "library_version": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

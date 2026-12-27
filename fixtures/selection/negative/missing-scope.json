@@ -1,0 +1,10 @@
+{
+  "fixture_id": "missing-scope",
+  "request_path": "fixtures/selection/negative/requests/missing-scope.request.json",
+  "expected_status": "MISSING_PREREQUISITE",
+  "expected_exit_code": 21,
+  "expected_primary_patterns": [
+    "SOL-CROSS-TENANT-ISOLATION"
+  ],
+  "expected_required_patterns": []
+}

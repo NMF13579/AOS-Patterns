@@ -10,6 +10,12 @@ Repository of Solution Patterns, registry metadata, composition rules, schemas, 
 - deterministic selector in `pattern_selection/`
 - validation tooling in `validators/`
 - docs in `docs/`
+- FPF reference pack in `docs/fpf/`
+- DevOps reference pack in `docs/devops/`
+
+## Candidate identity
+
+The combined library candidate is version `0.3.0`, schema `1`, status `DRAFT`. Existing pattern IDs and card-level versions are retained. The candidate is not a release or installation.
 
 ## Deterministic Pattern Selection Engine
 
@@ -53,6 +59,10 @@ python3 validators/validate_library.py --json
 python3 -m unittest discover -s tests -v
 ```
 
+Invocation rule:
+- library CLIs should be launched as modules, for example `python3 -m pattern_selection.cli ...` and `python3 -m ux_knowledge.cli ...`;
+- `validators/validate_library.py` is the supported direct-entry script and bootstraps the repo root explicitly.
+
 `fixtures/selection/negative/` uses explicit expected-refusal contracts. A negative fixture passes only when the Engine rejects it with its declared status and exit code; this validation PASS is not approval.
 
 ## Integration templates
@@ -62,4 +72,35 @@ python3 -m unittest discover -s tests -v
 
 ## Repository scope policy
 
-The normative boundary document is `docs/repository-scope-and-content-policy.md` (`AOS-SP-REPOSITORY-SCOPE`). It defines what this repository may contain, what it must not contain, and why `AOS-Solution-Patterns` remains advisory-only and optional relative to `AOS-FARM`.
+The normative boundary document is `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`). It defines what this repository may contain, what it must not contain, and why `AOS-Solution-Patterns` remains advisory-only and optional relative to `AOS-FARM`.
+
+
+## UX Completeness and Recommendation Library
+
+The repository now includes a deterministic, advisory-only UX Completeness and Recommendation Library. It reviews a structured Project UX Skeleton and returns byte-stable suggestions about missing pages, flows, elements, states, and failure paths. Accessibility obligations remain reference knowledge for project-specific review, not automatic checks. It does **not** mutate the project, grant approval, assign risk, or choose the final design.
+
+```bash
+python3 -m ux_knowledge.cli review \
+  --request examples/ux-review/password-recovery-incomplete.yaml \
+  --ux-registry ux-patterns/registry.yaml \
+  --solution-registry registry.yaml \
+  --json
+```
+
+
+## Library evolution algorithm
+
+When an agent adds a new section, pattern family, schema family, or advisory engine, it must follow `docs/library-evolution-algorithm.md`.
+
+Short form:
+- boundary first;
+- request/report contract first;
+- registry contract first;
+- fixtures/tests before full implementation;
+- validator integration is mandatory;
+- deterministic replay before review.
+
+Starter template: `templates/new-section-manifest.template.yaml`
+Manifest records: `section-manifests/<section-id>.yaml`
+
+Example filled manifest: `section-manifests/obs-quality-gates.example.yaml`

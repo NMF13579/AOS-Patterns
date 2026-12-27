@@ -1,0 +1,6 @@
+{
+  "fixture_id": "UX-NEG-AUTH",
+  "request": "fixtures/ux-review/negative/requests/request-with-authority.yaml",
+  "expected_status": "INVALID_REQUEST",
+  "expected_exit_code": 30
+}

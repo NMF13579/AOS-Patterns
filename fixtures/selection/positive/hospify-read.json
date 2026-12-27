@@ -1,0 +1,11 @@
+{
+  "fixture_id": "hospify-read",
+  "request_path": "examples/selection/hospify-read.json",
+  "expected_status": "SELECTION_COMPLETE_WITH_DECISIONS",
+  "expected_exit_code": 10,
+  "expected_primary_patterns": [
+    "SOL-CROSS-TENANT-ISOLATION",
+    "SOL-DOMAIN-RULE-PARITY"
+  ],
+  "expected_required_patterns": []
+}
