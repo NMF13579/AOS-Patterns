@@ -38,7 +38,12 @@ class ScopedChecks(unittest.TestCase):
                 seen.add(pid)
                 checks = [v for v in report['validation_obligations']
                           if v['validation_id'] in row['validation_obligations']]
-                self.assertEqual([v['blocking'] for v in checks], [True, True, False])
+                # Tenant Isolation 0.1.1 adds two required and two conditional
+                # checks. Keep the original fixed cardinality for the other cards.
+                expected = ([True] * 4 + [False] * 3
+                            if pid == 'SOL-CROSS-TENANT-ISOLATION'
+                            else [True, True, False])
+                self.assertEqual([v['blocking'] for v in checks], expected)
                 for check in checks:
                     self.assertEqual(check['matched_criteria'], [row['criterion_id']])
                     self.assertEqual(check['required_by_patterns'], [pid])

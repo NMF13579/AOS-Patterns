@@ -703,6 +703,48 @@
         "bounded calibration and selective audit",
         "separation of findings, proposed fixes, and verified recovery"
       ]
+    },
+    {
+      "source_id": "REF_IDEMPOTENT_APIS",
+      "title": "Making retries safe with idempotent APIs",
+      "organization": "Amazon Web Services",
+      "source_type": "architecture_guidance",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-28",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "scoped intent identity, atomic persistence of effect/outcome, equivalent replay, mismatched request"
+      ]
+    },
+    {
+      "source_id": "REF_RETRY_PATTERN",
+      "title": "Retry pattern",
+      "organization": "Microsoft",
+      "source_type": "pattern_catalog",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-28",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "transient failure classification, bounded retry, side-effect risk, nested retry policies"
+      ]
+    },
+    {
+      "source_id": "REF_TRANSACTIONAL_OUTBOX",
+      "title": "Transactional outbox",
+      "organization": "Chris Richardson / Microservices.io",
+      "source_type": "pattern_catalog",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-28",
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "atomic business change and message intent, relay may publish more than once"
+      ]
     }
   ]
 }

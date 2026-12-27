@@ -3,7 +3,7 @@
   "pattern_id": "SOL-CROSS-RETRY",
   "title": "Retry",
   "category": "cross-cutting",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "maturity": "DRAFT",
   "status": "DRAFT",
   "purpose": "Recover from transient errors without hiding failure or causing duplicate effects.",
@@ -23,10 +23,12 @@
     "surface terminal failure"
   ],
   "required_invariants": [
-    "retry budget explicit",
+    "bound total attempts including initial try and elapsed time/deadline; one policy owns the budget across layers",
     "retryable class explicit",
     "jitter or spread used where needed",
-    "terminal state visible"
+    "terminal state visible",
+    "timeout may follow a successful effect: replay only if safe or after reconciliation",
+    "budget exhaustion stops retries but does not prove an unknown effect failed"
   ],
   "required_components": [
     "failure classifier",
@@ -39,13 +41,17 @@
     "retrying",
     "succeeded",
     "terminal failure",
-    "dead-lettered"
+    "dead-lettered",
+    "unknown outcome (reconciliation needed)"
   ],
   "required_failure_paths": [
     "retry budget exhausted",
     "classifier error",
     "dependency down",
-    "clock or scheduler failure"
+    "clock or scheduler failure",
+    "lost response after successful effect",
+    "nested retry budgets",
+    "restart during persistent retry"
   ],
   "required_security": [
     "retry does not bypass auth or consent",
@@ -68,35 +74,41 @@
     "queue redrive"
   ],
   "required_decisions": [
-    "budget size",
+    "budget size including time/deadline and ownership across layers",
     "backoff curve",
     "jitter policy",
-    "terminal sink"
+    "terminal sink",
+    "safe replay or reconciliation policy for uncertain effects"
   ],
   "safe_defaults": [
     "bounded attempts",
     "jittered backoff",
-    "do not retry permanent failures"
+    "do not retry permanent failures",
+    "do not dispatch outside remaining budget; bound attempt timeout where possible"
   ],
   "forbidden_shortcuts": [
     "retry forever",
-    "retry without classifying error"
+    "retry without classifying error",
+    "treat timeout as proof of non-execution",
+    "multiply retry budgets across layers"
   ],
   "anti_patterns": [
     "retries hidden from observability",
-    "reties that amplify load spikes"
+    "retries that amplify load spikes"
   ],
   "required_tasks": [
-    "classify failure types",
+    "classify failure types and unknown outcomes",
     "implement backoff",
-    "add budget guard",
+    "add shared attempt/time budget guard",
     "test transient and permanent failures"
   ],
   "conditional_tasks": [
-    "if queued delivery exists, add dead-letter handling"
+    "if queued delivery exists, add dead-letter handling",
+    "if retries survive restart, persist count, deadline and next eligible time"
   ],
   "ordering_constraints": [
     "classify before retry",
+    "confirm safe replay and remaining budget before dispatch",
     "stop on terminal classification"
   ],
   "split_conditions": [
@@ -109,15 +121,19 @@
     "transient failure retried",
     "permanent failure not retried",
     "budget exhausted stops",
-    "retry logs visible"
+    "retry logs visible",
+    "timeout after possible effect: no repeat without reconciliation or safe-replay contract",
+    "total attempts or deadline exhausted: no further dispatch across layers; unknown outcome remains unknown"
   ],
   "conditional_validation": [
-    "dead-letter handling validated if used"
+    "dead-letter handling validated if used",
+    "persistent retry retains count, deadline and delay after restart"
   ],
   "evidence_expectations": [
     "retry matrix",
     "backoff evidence",
-    "terminal failure proof"
+    "terminal failure proof",
+    "lost-response and cross-layer budget trace"
   ],
   "required_patterns": [
     "SOL-CROSS-AUDIT-LOGGING"
@@ -134,12 +150,16 @@
   "composition_notes": "Pairs with idempotency for safety and with messaging for delivery robustness.",
   "source_ids": [
     "RFC_6585",
-    "OWASP_LOGGING_CHEATSHEET"
+    "OWASP_LOGGING_CHEATSHEET",
+    "REF_RETRY_PATTERN",
+    "RFC_9110"
   ],
-  "last_reviewed": "2026-07-11T06:21:40Z",
+  "last_reviewed": "2026-12-28",
   "sources": [
     "RFC_6585",
-    "OWASP_LOGGING_CHEATSHEET"
+    "OWASP_LOGGING_CHEATSHEET",
+    "REF_RETRY_PATTERN",
+    "RFC_9110"
   ]
 }
 ---
@@ -169,10 +189,12 @@ The error is permanent or the operation has already been completed.
 
 ## Инварианты
 
-- retry budget explicit
+- bound total attempts including initial try and elapsed time/deadline; one policy owns the budget across layers
 - retryable class explicit
 - jitter or spread used where needed
 - terminal state visible
+- timeout may follow a successful effect: replay only if safe or after reconciliation
+- budget exhaustion stops retries but does not prove an unknown effect failed
 
 ## Архитектурная схема
 
@@ -185,6 +207,7 @@ This pattern uses explicit components: failure classifier, retry scheduler, back
 - succeeded
 - terminal failure
 - dead-lettered
+- unknown outcome (reconciliation needed)
 
 ## Failure paths
 
@@ -192,6 +215,9 @@ This pattern uses explicit components: failure classifier, retry scheduler, back
 - classifier error
 - dependency down
 - clock or scheduler failure
+- lost response after successful effect
+- nested retry budgets
+- restart during persistent retry
 
 ## Security
 
@@ -220,23 +246,31 @@ This pattern uses explicit components: failure classifier, retry scheduler, back
 
 ## Trade-offs
 
-- budget size
+- budget size including time/deadline and ownership across layers
 - backoff curve
 - jitter policy
 - terminal sink
+- safe replay or reconciliation policy for uncertain effects
+
+A timeout can follow a successful mutation. Account for the attempt and remaining deadline; reconcile or reuse a verified safe identity instead of an unqualified new mutation.
 
 ## Anti-patterns
 
 - retries hidden from observability
-- reties that amplify load spikes
+- retries that amplify load spikes
+- retry forever
+- retry without classifying error
+- treat timeout as proof of non-execution
+- multiply retry budgets across layers
 
 ## Декомпозиция задач
 
-- classify failure types
+- classify failure types and unknown outcomes
 - implement backoff
-- add budget guard
+- add shared attempt/time budget guard
 - test transient and permanent failures
-- if queued delivery exists, add dead-letter handling
+- Conditional · if queued delivery exists, add dead-letter handling
+- Conditional · if retries survive restart, persist count, deadline and next eligible time
 
 ## Проверки
 
@@ -244,13 +278,17 @@ This pattern uses explicit components: failure classifier, retry scheduler, back
 - permanent failure not retried
 - budget exhausted stops
 - retry logs visible
-- dead-letter handling validated if used
+- timeout after possible effect: no repeat without reconciliation or safe-replay contract
+- total attempts or deadline exhausted: no further dispatch across layers; unknown outcome remains unknown
+- Conditional · dead-letter handling validated if used
+- Conditional · persistent retry retains count, deadline and delay after restart
 
 ## Evidence expectations
 
 - retry matrix
 - backoff evidence
 - terminal failure proof
+- lost-response and cross-layer budget trace
 
 ## Связанные паттерны
 
@@ -265,3 +303,5 @@ This pattern uses explicit components: failure classifier, retry scheduler, back
 
 - RFC_6585
 - OWASP_LOGGING_CHEATSHEET
+- REF_RETRY_PATTERN
+- RFC_9110

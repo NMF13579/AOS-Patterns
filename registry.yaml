@@ -329,7 +329,7 @@
       "pattern_id": "SOL-MESSAGING-TRANSACTIONAL",
       "title": "Transactional Messaging",
       "category": "messaging",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "maturity": "DRAFT",
       "path": "patterns/messaging/sol-messaging-transactional.md",
       "summary": "Send event-driven, user-specific messages with explicit recipient selection, idempotency, retry, and delivery observability.",
@@ -364,7 +364,10 @@
       "source_ids": [
         "RFC_5322",
         "RFC_8058",
-        "OWASP_LOGGING_CHEATSHEET"
+        "OWASP_LOGGING_CHEATSHEET",
+        "REF_TRANSACTIONAL_OUTBOX",
+        "REF_IDEMPOTENT_APIS",
+        "REF_RETRY_PATTERN"
       ],
       "capabilities": [
         "transactional_messaging",
@@ -468,7 +471,7 @@
       "pattern_id": "SOL-CROSS-IDEMPOTENCY",
       "title": "Idempotency",
       "category": "cross-cutting",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "maturity": "DRAFT",
       "path": "patterns/cross-cutting/sol-cross-idempotency.md",
       "summary": "Make repeated requests safe by binding a stable key to one effect and one result within a bounded scope.",
@@ -497,7 +500,9 @@
       ],
       "source_ids": [
         "RFC_9110",
-        "OWASP_LOGGING_CHEATSHEET"
+        "OWASP_LOGGING_CHEATSHEET",
+        "REF_IDEMPOTENT_APIS",
+        "OWASP_ACCESS_CONTROL_CHEATSHEET"
       ],
       "capabilities": [
         "idempotency",
@@ -510,7 +515,7 @@
       "pattern_id": "SOL-CROSS-RETRY",
       "title": "Retry",
       "category": "cross-cutting",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "maturity": "DRAFT",
       "path": "patterns/cross-cutting/sol-cross-retry.md",
       "summary": "Retry only explicitly retryable failures with bounded attempts, backoff, jitter, and visible terminal states.",
@@ -540,7 +545,9 @@
       ],
       "source_ids": [
         "RFC_6585",
-        "OWASP_LOGGING_CHEATSHEET"
+        "OWASP_LOGGING_CHEATSHEET",
+        "REF_RETRY_PATTERN",
+        "RFC_9110"
       ],
       "capabilities": [
         "retry",
@@ -597,10 +604,10 @@
       "pattern_id": "SOL-CROSS-TENANT-ISOLATION",
       "title": "Tenant isolation",
       "category": "cross-cutting",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "maturity": "DRAFT",
       "path": "patterns/cross-cutting/sol-cross-tenant-isolation.md",
-      "summary": "Открыть список, затем карточку объекта",
+      "summary": "Изолировать данные и действия организаций во всех применимых путях доступа.",
       "triggers": [
         "tenant isolation"
       ],
@@ -1075,7 +1082,7 @@
       "pattern_id": "SOL-DATA-OFFLINE-SYNC",
       "title": "Offline-first & Synchronization",
       "category": "data",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "maturity": "DRAFT",
       "prerequisites": [
         "decision:offline_conflict_policy_defined"
@@ -1090,7 +1097,9 @@
       "source_ids": [
         "REF_OFFLINE",
         "REF_EQQUEUE",
-        "REF_TENANT"
+        "REF_TENANT",
+        "REF_IDEMPOTENT_APIS",
+        "OWASP_ACCESS_CONTROL_CHEATSHEET"
       ],
       "path": "patterns/data/sol-data-offline-sync.md",
       "summary": "Сетевой сбой превращает действия пользователя в потерянные или двойные операции; устаревшие данные выглядят актуальными.",
