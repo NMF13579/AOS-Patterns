@@ -1,4 +1,6 @@
-# AOS-FARM Integration Contract
+# Integration Contract (historical filename)
+
+AOS-MD uses its own pinned, read-only retrieval tool; the historical AOS-FARM templates below are optional reference examples, not mandatory AOS-MD workflow. Preserve them for reproducibility. The consuming project owns all decisions and execution permissions.
 
 This library is consumed as a **pinned, read-only snapshot**. It remains advisory for deterministic selection and composition only. The boundary contract is `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`).
 

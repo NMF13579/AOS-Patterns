@@ -21,7 +21,7 @@ Follow `docs/library-evolution-algorithm.md` before implementation.
 Additional UX-specific rules:
 - keep the family framework-neutral;
 - do not generate components or visual style systems here;
-- keep `Project UX Skeleton` ownership in `AOS-FARM`;
+- keep `Project UX Skeleton` ownership in `AOS-MD`;
 - ensure the report remains advisory-only and deterministic;
 - do not let one `(page_id, state_id)` become duplicate advisory noise across incompatible suggestion types.
 

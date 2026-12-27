@@ -1,4 +1,4 @@
-# AOS-Solution-Patterns
+# AOS-Patterns
 
 Repository of Solution Patterns, registry metadata, composition rules, schemas, fixtures, and deterministic selection tooling.
 
@@ -15,7 +15,9 @@ Repository of Solution Patterns, registry metadata, composition rules, schemas, 
 
 ## Candidate identity
 
-The combined library candidate is version `0.3.0`, schema `1`, status `DRAFT`. Existing pattern IDs and card-level versions are retained. The candidate is not a release or installation.
+The combined library candidate is version `0.4.0`, schema `1`, status `DRAFT`. Existing pattern IDs and card-level versions are retained. The candidate is not a release or installation.
+
+The stable machine ID remains `AOS-SOLUTION-PATTERNS`; 21 original cards are retained, 22 additive DRAFT cards cover architecture, API, data, testing, CI, reliability, security and UI/UX. The 92 UX skeleton entries are unchanged. Display name and repository location may change independently from the digest-bound pin. See [engineering principles and pilot](docs/engineering-principles-and-pilot.md).
 
 ## Deterministic Pattern Selection Engine
 
@@ -67,12 +69,12 @@ Invocation rule:
 
 ## Integration templates
 
-`integration-templates/` contains the contract pack for future AOS-FARM consumption: snapshot identity, request provenance, selection consumption, decision ledger, draft task-breakdown mapping, constrained router handoff, and update impact. These templates are non-authoritative and do not implement routing or governance.
+`integration-templates/` contains the contract pack for historical structured integration examples (not an AOS-MD runtime contract): snapshot identity, request provenance, selection consumption, decision ledger, draft task-breakdown mapping, constrained router handoff, and update impact. These templates are non-authoritative and do not implement routing or governance.
 
 
 ## Repository scope policy
 
-The normative boundary document is `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`). It defines what this repository may contain, what it must not contain, and why `AOS-Solution-Patterns` remains advisory-only and optional relative to `AOS-FARM`.
+The normative boundary document is `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`). It defines what this repository may contain, what it must not contain, and why `AOS-Patterns` remains advisory-only and optional relative to `AOS-MD`.
 
 
 ## UX Completeness and Recommendation Library

@@ -1,6 +1,6 @@
 # Library Evolution Algorithm
 
-This document defines the **agent-safe algorithm** for adding a new section, pattern family, or advisory engine to `AOS-Solution-Patterns`.
+This document defines the **agent-safe algorithm** for adding a new section, pattern family, or advisory engine to `AOS-Patterns`.
 
 Primary boundary contract: `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`).
 
@@ -10,7 +10,7 @@ Without a fixed workflow, the repository tends to drift in four ways:
 - different naming and granularity across sections;
 - duplicated concepts expressed in multiple incompatible forms;
 - weak validator coverage;
-- accidental expansion into `AOS-FARM` governance responsibilities.
+- accidental expansion into `AOS-MD` governance responsibilities.
 
 The purpose of the algorithm is to keep the library:
 - advisory-only;
@@ -21,9 +21,9 @@ The purpose of the algorithm is to keep the library:
 
 ## Core rule
 
-**AOS-FARM manages.**
+**AOS-MD guides the process; the consuming project owns requirements and decisions.**
 
-**AOS-Solution-Patterns recommends.**
+**AOS-Patterns recommends.**
 
 If a proposed addition needs approval, execution authority, lifecycle control, Risk Profile assignment, task routing, project mutation, or project-owned Source of Truth, it does not belong here.
 
@@ -37,7 +37,7 @@ Before creating files, the agent must answer all of these questions with `yes`:
 2. Can the inputs be structured?
 3. Can the outputs be structured and deterministic?
 4. Can a validator check the boundary and fixture contracts?
-5. Does `AOS-FARM` remain owner of project decisions and Source of Truth?
+5. Do project decisions and Source of Truth remain in the consuming project under its AOS-MD workflow?
 
 If any answer is `no`, stop and escalate to human review.
 

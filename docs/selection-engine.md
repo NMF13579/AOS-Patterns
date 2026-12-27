@@ -115,14 +115,14 @@ These fields help a future consumer decide whether only draft planning is safe. 
 
 The engine is constrained by `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-SCOPE`). It may search, compose, and report on solution patterns, but it may not become an agent router, project controller, lifecycle manager, or approval authority.
 
-## Scoped selection · candidate 0.3.0
+## Scoped selection · candidate 0.4.0
 
 Schema 1. В примерах используются синтетические данные. Для независимых
 способностей укажи разные критерии с уникальными непустыми ID. При совпадении
 лишь части критерия проверь `coverage[].gaps` и `unmatched_capabilities` даже
 при успешном подборе. Пустое покрытие не доказывает отсутствие требований.
 
-Восьми новым записям нужен подтверждённый контекст. Предпосылка
+Добавленным в 0.3.0 и 0.4.0 записям нужен подтверждённый контекст. Предпосылка
 `decision:membership_scope_defined` требует JSON boolean `true` по этому ключу
 в `explicit_decisions` без одноимённого `unknowns`. Отсутствие основания даёт
 MISSING_PREREQUISITE. Утверждение об определённости границ доступа не задаёт

@@ -121,7 +121,7 @@ def _build_unresolved_decisions(request: SelectionRequest, registry: Registry, s
 
     if request.provenance is None:
         seen.add('selection_request_provenance_not_provided')
-        out.append(UnresolvedDecision('selection_request_provenance_not_provided', tuple(selected), 'selection request provenance not provided', 'selection provenance required for AOS-FARM consumption', tuple(), None, False, False, True))
+        out.append(UnresolvedDecision('selection_request_provenance_not_provided', tuple(selected), 'selection request provenance not provided', 'selection provenance required for consuming-project review', tuple(), None, False, False, True))
 
     for unk in request.normalized_unknowns:
         if unk in seen:

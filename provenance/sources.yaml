@@ -419,6 +419,272 @@
       "used_for": [
         "secret_handling"
       ]
+    },
+    {
+      "source_id": "REF_MONOLITH",
+      "title": "Monolith First",
+      "organization": "Martin Fowler",
+      "source_type": "architecture_guidance",
+      "version_or_revision": "2015 article",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://martinfowler.com/bliki/MonolithFirst.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "modular design and incremental decomposition"
+      ]
+    },
+    {
+      "source_id": "REF_EAA",
+      "title": "Patterns of Enterprise Application Architecture catalog",
+      "organization": "Martin Fowler",
+      "source_type": "pattern_catalog",
+      "version_or_revision": "2003 catalog",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://martinfowler.com/eaaCatalog/",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "service layer, repository, data mapping, transaction and layering"
+      ]
+    },
+    {
+      "source_id": "REF_OPENAPI",
+      "title": "OpenAPI Specification",
+      "organization": "OpenAPI Initiative",
+      "source_type": "specification",
+      "version_or_revision": "3.1.2",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://spec.openapis.org/oas/v3.1.2",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "HTTP API interface descriptions and compatibility"
+      ]
+    },
+    {
+      "source_id": "REF_CLOUD_PATTERNS",
+      "title": "Cloud Design Patterns",
+      "organization": "Microsoft",
+      "source_type": "pattern_catalog",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "adapter, resilience, queue and cache tradeoffs"
+      ]
+    },
+    {
+      "source_id": "REF_ASYNC",
+      "title": "Asynchronous Request-Reply",
+      "organization": "Microsoft",
+      "source_type": "pattern_catalog",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "long-running job state and async result"
+      ]
+    },
+    {
+      "source_id": "REF_QUEUE",
+      "title": "Queue-Based Load Leveling",
+      "organization": "Microsoft",
+      "source_type": "pattern_catalog",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "queue capacity and idempotent consumers"
+      ]
+    },
+    {
+      "source_id": "REF_BREAKER",
+      "title": "Circuit Breaker",
+      "organization": "Microsoft",
+      "source_type": "pattern_catalog",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "bounded failure recovery"
+      ]
+    },
+    {
+      "source_id": "REF_OWASP_FILES",
+      "title": "File Upload Cheat Sheet",
+      "organization": "OWASP",
+      "source_type": "cheat_sheet",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "safe upload, file type and storage"
+      ]
+    },
+    {
+      "source_id": "REF_ASVS",
+      "title": "Application Security Verification Standard",
+      "organization": "OWASP",
+      "source_type": "standard",
+      "version_or_revision": "5.0.0",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://asvs.owasp.org/",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "security verification and injection prevention"
+      ]
+    },
+    {
+      "source_id": "REF_OFFLINE",
+      "title": "Build an offline-first app",
+      "organization": "Android Developers",
+      "source_type": "architecture_guidance",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://developer.android.com/topic/architecture/data-layer/offline-first",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "offline data, sync and conflict reconciliation"
+      ]
+    },
+    {
+      "source_id": "REF_TEST_PYRAMID",
+      "title": "The Practical Test Pyramid",
+      "organization": "Martin Fowler / Ham Vocke",
+      "source_type": "engineering_guidance",
+      "version_or_revision": "2018 article",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "unit, integration, contract and end-to-end testing"
+      ]
+    },
+    {
+      "source_id": "REF_DORA_CI",
+      "title": "Continuous integration",
+      "organization": "DORA",
+      "source_type": "research_guidance",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://dora.dev/capabilities/continuous-integration/",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "automated tests and fast feedback"
+      ]
+    },
+    {
+      "source_id": "REF_DORA_DEPLOY",
+      "title": "Deployment automation",
+      "organization": "DORA",
+      "source_type": "research_guidance",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://dora.dev/capabilities/deployment-automation/",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "release automation and smoke testing"
+      ]
+    },
+    {
+      "source_id": "REF_DORA_DB",
+      "title": "Database change management",
+      "organization": "DORA",
+      "source_type": "research_guidance",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://dora.dev/capabilities/database-change-management/",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "versioned migrations and production-like test data"
+      ]
+    },
+    {
+      "source_id": "REF_PW_BEST",
+      "title": "Playwright Best Practices",
+      "organization": "Microsoft / Playwright",
+      "source_type": "official_documentation",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://playwright.dev/docs/best-practices",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "user-visible behavior and isolated tests"
+      ]
+    },
+    {
+      "source_id": "REF_PW_VISUAL",
+      "title": "Playwright Visual comparisons",
+      "organization": "Microsoft / Playwright",
+      "source_type": "official_documentation",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://playwright.dev/docs/test-snapshots",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "visual snapshots and platform differences"
+      ]
+    },
+    {
+      "source_id": "REF_PW_A11Y",
+      "title": "Playwright Accessibility testing",
+      "organization": "Microsoft / Playwright",
+      "source_type": "official_documentation",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://playwright.dev/docs/accessibility-testing",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "axe and manual accessibility checks"
+      ]
+    },
+    {
+      "source_id": "REF_PW_EMULATION",
+      "title": "Playwright Emulation",
+      "organization": "Microsoft / Playwright",
+      "source_type": "official_documentation",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://playwright.dev/docs/emulation",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "browser device and viewport emulation"
+      ]
+    },
+    {
+      "source_id": "REF_WAI_TOOLS",
+      "title": "Selecting Web Accessibility Evaluation Tools",
+      "organization": "W3C WAI",
+      "source_type": "standard_guidance",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-27T16:10:00Z",
+      "url": "https://www.w3.org/WAI/test-evaluate/tools/selecting/",
+      "license": "Not evaluated for redistribution. Reference only.",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "automated checks limitations and human evaluation"
+      ]
     }
   ]
 }

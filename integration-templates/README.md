@@ -1,3 +1,5 @@
+> Historical AOS-FARM examples are retained for reference and reproducibility. AOS-MD consumption uses its pinned retrieval contract; these examples do not grant any authority or establish current governance.
+
 # Integration Templates
 
 These templates define the **consumption boundary** between the deterministic Pattern Selection Engine and a future AOS-FARM adapter.

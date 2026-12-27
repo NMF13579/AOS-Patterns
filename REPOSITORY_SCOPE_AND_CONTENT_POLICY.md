@@ -1,22 +1,22 @@
 # REPOSITORY_SCOPE_AND_CONTENT_POLICY
 
 - `document_id`: `AOS-SP-REPOSITORY-SCOPE`
-- `document_version`: `1`
-- `repository`: `NMF13579/AOS-Solution-Patterns`
+- `document_version`: `2`
+- `repository`: `NMF13579/AOS-Patterns`
 - `status`: `DRAFT`
 - `purpose`: `repository_scope_and_content_policy`
 
 ## Core rule
 
-**AOS-FARM управляет.**
+**AOS-MD направляет процесс, проект владеет требованиями и решениями.**
 
-**AOS-Solution-Patterns рекомендует.**
+**AOS-Patterns рекомендует.**
 
 Этот репозиторий остаётся внешней advisory-библиотекой. Он может повышать полноту, качество и надёжность проектных решений, но не получает authority над проектом, человеком, агентом, execution flow или lifecycle.
 
 ## Repository boundary
 
-`AOS-Solution-Patterns` может содержать:
+`AOS-Patterns` может содержать:
 
 - Solution Patterns;
 - registry metadata;
@@ -30,7 +30,7 @@
 - external advisory methodology packs and reference digests (for example, FPF).
 - operational knowledge packs that help an agent explain deployment, monitoring, recovery, and incident workflows in plain language.
 
-`AOS-Solution-Patterns` не может содержать как authoritative logic:
+`AOS-Patterns` не может содержать как authoritative logic:
 
 - approval;
 - Risk Profile assignment;
@@ -46,9 +46,9 @@
 
 ## Governing-system boundary
 
-`AOS-FARM` остаётся системой, которая управляет проектом и агентом.
+`AOS-MD` задаёт процесс разработки; исходные требования, риски, данные, проверки и решения принадлежат принимающему проекту и человеку. Библиотека только консультирует. Исторический AOS-FARM — референс, не активный управляющий слой.
 
-Отсутствие, повреждение или несовместимость `AOS-Solution-Patterns` не должны лишать `AOS-FARM` способности:
+Отсутствие, повреждение или несовместимость `AOS-Patterns` не должны лишать `AOS-MD` способности:
 
 - собирать и уточнять требования;
 - создавать specification и task graph;
@@ -111,9 +111,9 @@ UX-библиотека является **advisory-only**.
 - выбирать визуальный стиль;
 - автоматически принимать собственные suggestions.
 
-Project UX Skeleton принадлежит `AOS-FARM`.
+Project UX Skeleton принадлежит принимающему проекту.
 Библиотечное предложение не является решением проекта.
-Итоговое решение принимает человек через `AOS-FARM`.
+Итоговое решение принимает человек в процессе принимающего проекта.
 
 ## Validator obligations
 

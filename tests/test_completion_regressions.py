@@ -89,8 +89,8 @@ class CompletionRegressionTests(unittest.TestCase):
 
     def test_ux_version_mismatch_and_absent(self):
         for version in ('999.0.0','',None):
-            r=self.ux_review({'library_version':version});self.assertEqual(r['review_status'],'INVALID_REQUEST');self.assertEqual(r['library_version'],'0.3.0')
-        self.assertEqual(self.ux_review({'library_version':'0.3.0'})['review_status'],'REVIEW_COMPLETE')
+            r=self.ux_review({'library_version':version});self.assertEqual(r['review_status'],'INVALID_REQUEST');self.assertEqual(r['library_version'],'0.4.0')
+        self.assertEqual(self.ux_review({'library_version':'0.4.0'})['review_status'],'REVIEW_COMPLETE')
 
     def test_known_unlinked_is_unknown_not_invalid_or_pass(self):
         r=self.ux_review({'selected_solution_patterns':['SOL-IDENTITY-SESSION-MANAGEMENT']})

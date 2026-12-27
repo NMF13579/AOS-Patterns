@@ -1,7 +1,7 @@
 {
   "registry_id": "AOS-SOLUTION-PATTERNS-REGISTRY",
   "schema_version": 1,
-  "registry_version": "0.3.0",
+  "registry_version": "0.4.0",
   "patterns": [
     {
       "pattern_id": "SOL-IDENTITY-USER-REGISTRATION",
@@ -827,6 +827,673 @@
       ],
       "capabilities": [
         "operational_diagnostics"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-ARCH-MODULAR-MONOLITH",
+      "title": "Modular Monolith",
+      "category": "architecture",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:module_boundary_problem_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-ARCH-LAYER-BOUNDARIES",
+        "SOL-ARCH-SERVICE-REPOSITORY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_MONOLITH",
+        "REF_EAA"
+      ],
+      "path": "patterns/architecture/sol-arch-modular-monolith.md",
+      "summary": "Независимые функции начинают менять друг друга через общие внутренности; преждевременное распределение повышает стоимость.",
+      "triggers": [
+        "modular_monolith"
+      ],
+      "capabilities": [
+        "modular_monolith"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-ARCH-LAYER-BOUNDARIES",
+      "title": "Layered Architecture & Dependency Boundaries",
+      "category": "architecture",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:dependency_direction_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-ARCH-MODULAR-MONOLITH",
+        "SOL-DOMAIN-RULE-PARITY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_EAA",
+        "REF_MONOLITH"
+      ],
+      "path": "patterns/architecture/sol-arch-layer-boundaries.md",
+      "summary": "UI, HTTP, SQL и доменные решения смешаны, поэтому правки меняют несколько независимых обязанностей.",
+      "triggers": [
+        "layer_boundaries"
+      ],
+      "capabilities": [
+        "layer_boundaries"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-ARCH-SERVICE-REPOSITORY",
+      "title": "Service Layer / Repository",
+      "category": "architecture",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:operation_storage_boundary_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-ARCH-LAYER-BOUNDARIES",
+        "SOL-DATA-TRANSACTION-INTEGRITY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_EAA",
+        "REF_PGTX"
+      ],
+      "path": "patterns/architecture/sol-arch-service-repository.md",
+      "summary": "Одна бизнес-операция повторяет запросы, правила и координацию в разных обработчиках.",
+      "triggers": [
+        "service_repository"
+      ],
+      "capabilities": [
+        "service_repository"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-ARCH-ADAPTER",
+      "title": "Adapter / External Integration",
+      "category": "architecture",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:provider_contract_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-RETRY",
+        "SOL-CROSS-IDEMPOTENCY",
+        "SOL-TEST-CONTRACT"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_EAA",
+        "REF_CLOUD_PATTERNS",
+        "REF_SECRETS"
+      ],
+      "path": "patterns/architecture/sol-arch-adapter.md",
+      "summary": "Внешняя схема, ошибки и настройки провайдера проникают в продукт и затрудняют замену.",
+      "triggers": [
+        "external_adapter"
+      ],
+      "capabilities": [
+        "external_adapter"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-API-CONTRACT-VERSIONING",
+      "title": "API Contract & Versioning",
+      "category": "api",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:supported_consumers_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-INPUT-VALIDATION",
+        "SOL-TEST-CONTRACT",
+        "SOL-DATA-MIGRATION-COMPATIBILITY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_OPENAPI",
+        "RFC_9110",
+        "REF_PARALLEL"
+      ],
+      "path": "patterns/api/sol-api-contract-versioning.md",
+      "summary": "Изменение JSON, кодов ответа или семантики незаметно ломает старых клиентов.",
+      "triggers": [
+        "api_contract_versioning"
+      ],
+      "capabilities": [
+        "api_contract_versioning"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-API-ERRORS-PAGINATION",
+      "title": "API Errors, Filtering & Pagination",
+      "category": "api",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:list_and_error_contract_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-INPUT-VALIDATION",
+        "SOL-CROSS-TENANT-ISOLATION"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_OPENAPI",
+        "RFC_9110",
+        "REF_INPUT",
+        "REF_TENANT"
+      ],
+      "path": "patterns/api/sol-api-errors-pagination.md",
+      "summary": "Списки теряют строки, сортировка скачет, ошибки раскрывают внутренности или неоднозначны.",
+      "triggers": [
+        "api_errors_pagination"
+      ],
+      "capabilities": [
+        "api_errors_pagination"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-DATA-TRANSACTION-INTEGRITY",
+      "title": "Transaction & Data Integrity",
+      "category": "data",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:atomic_business_invariant_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-CONCURRENCY-CONTROL",
+        "SOL-CROSS-IDEMPOTENCY",
+        "SOL-DATA-MIGRATION-COMPATIBILITY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_PGTX",
+        "REF_EAA"
+      ],
+      "path": "patterns/data/sol-data-transaction-integrity.md",
+      "summary": "Часть связанных изменений сохраняется, а часть теряется при конфликте или сбое.",
+      "triggers": [
+        "transaction_integrity"
+      ],
+      "capabilities": [
+        "transaction_integrity"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-DATA-SECURE-FILES",
+      "title": "Secure File Handling",
+      "category": "data",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:file_types_and_access_scope_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-TENANT-ISOLATION",
+        "SOL-CROSS-INPUT-VALIDATION",
+        "SOL-RELIABILITY-BACKGROUND-QUEUE"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_OWASP_FILES",
+        "REF_INPUT",
+        "REF_TENANT"
+      ],
+      "path": "patterns/data/sol-data-secure-files.md",
+      "summary": "Загруженное содержимое, путь или доступ к вложению создают риски утечки и исполнения.",
+      "triggers": [
+        "secure_file_handling"
+      ],
+      "capabilities": [
+        "secure_file_handling"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-DATA-OFFLINE-SYNC",
+      "title": "Offline-first & Synchronization",
+      "category": "data",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:offline_conflict_policy_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-CONCURRENCY-CONTROL",
+        "SOL-CROSS-IDEMPOTENCY",
+        "SOL-DOMAIN-RULE-PARITY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_OFFLINE",
+        "REF_EQQUEUE",
+        "REF_TENANT"
+      ],
+      "path": "patterns/data/sol-data-offline-sync.md",
+      "summary": "Сетевой сбой превращает действия пользователя в потерянные или двойные операции; устаревшие данные выглядят актуальными.",
+      "triggers": [
+        "offline_sync"
+      ],
+      "capabilities": [
+        "offline_sync"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-TEST-STRATEGY",
+      "title": "Risk-Based Test Strategy",
+      "category": "testing",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:risk_and_acceptance_scenarios_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-TEST-CONTRACT",
+        "SOL-TEST-REGRESSION-ORACLE",
+        "SOL-CI-REPRODUCIBLE"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_TEST_PYRAMID",
+        "REF_DORA_CI",
+        "REF_PW_BEST"
+      ],
+      "path": "patterns/testing/sol-test-strategy.md",
+      "summary": "Много тестов не гарантируют проверку результата; тестируются внутренности или только happy path.",
+      "triggers": [
+        "test_strategy"
+      ],
+      "capabilities": [
+        "test_strategy"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-TEST-CONTRACT",
+      "title": "Consumer / Provider Contract Testing",
+      "category": "testing",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:contract_and_consumers_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-API-CONTRACT-VERSIONING",
+        "SOL-TEST-STRATEGY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_TEST_PYRAMID",
+        "REF_OPENAPI"
+      ],
+      "path": "patterns/testing/sol-test-contract.md",
+      "summary": "Mock клиента не соответствует действительному API; регрессия проявляется после доставки.",
+      "triggers": [
+        "contract_testing"
+      ],
+      "capabilities": [
+        "contract_testing"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-TEST-REGRESSION-ORACLE",
+      "title": "Regression & Independent Reference Data",
+      "category": "testing",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:independent_expected_outcomes_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-DOMAIN-RULE-PARITY",
+        "SOL-TEST-STRATEGY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_TEST_PYRAMID",
+        "REF_HOSPRULE",
+        "REF_PLAN"
+      ],
+      "path": "patterns/testing/sol-test-regression-oracle.md",
+      "summary": "Два одинаково ошибочных вычислителя и постоянно меняемые тесты создают ложный прогресс.",
+      "triggers": [
+        "regression_oracle"
+      ],
+      "capabilities": [
+        "regression_oracle"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-CI-REPRODUCIBLE",
+      "title": "Reproducible Build & CI",
+      "category": "ci",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:build_environment_and_checks_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-TEST-STRATEGY",
+        "SOL-CI-RELEASE-ROLLBACK",
+        "SOL-CROSS-SECRET-HANDLING"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_DORA_CI",
+        "REF_DORA_DEPLOY",
+        "REF_PLANCI"
+      ],
+      "path": "patterns/ci/sol-ci-reproducible.md",
+      "summary": "На другом компьютере сборка отличается; suite случайно пропускает тесты или не проверяет итоговую версию.",
+      "triggers": [
+        "reproducible_ci"
+      ],
+      "capabilities": [
+        "reproducible_ci"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-CI-RELEASE-ROLLBACK",
+      "title": "Safe Release & Rollback",
+      "category": "ci",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:release_verification_and_recovery_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-DATA-MIGRATION-COMPATIBILITY",
+        "SOL-DATA-BACKUP-RESTORE",
+        "SOL-CI-REPRODUCIBLE"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_DORA_DEPLOY",
+        "REF_DORA_DB",
+        "REF_PGDUMP"
+      ],
+      "path": "patterns/ci/sol-ci-release-rollback.md",
+      "summary": "Деплой считают релизом, хотя пользователи не получили версию; откат кода не откатывает схему или данные.",
+      "triggers": [
+        "release_rollback"
+      ],
+      "capabilities": [
+        "release_rollback"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-RELIABILITY-TIMEOUT-CIRCUIT",
+      "title": "Timeout & Circuit Breaker",
+      "category": "reliability",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:dependency_deadline_and_failure_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-RETRY",
+        "SOL-CROSS-IDEMPOTENCY",
+        "SOL-CROSS-OBSERVABILITY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_CLOUD_PATTERNS",
+        "REF_BREAKER"
+      ],
+      "path": "patterns/reliability/sol-reliability-timeout-circuit.md",
+      "summary": "Недоступная зависимость занимает ресурсы или вызывает лавину повторов.",
+      "triggers": [
+        "timeout_circuit_breaker"
+      ],
+      "capabilities": [
+        "timeout_circuit_breaker"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-RELIABILITY-BACKGROUND-QUEUE",
+      "title": "Background Jobs & Queue",
+      "category": "reliability",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:job_state_and_effect_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-IDEMPOTENCY",
+        "SOL-CROSS-RETRY",
+        "SOL-CROSS-TENANT-ISOLATION"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_ASYNC",
+        "REF_QUEUE",
+        "REF_CLOUD_PATTERNS"
+      ],
+      "path": "patterns/reliability/sol-reliability-background-queue.md",
+      "summary": "Длительная обработка блокирует UI, теряет работу после перезапуска или выполняет задачу дважды.",
+      "triggers": [
+        "background_queue"
+      ],
+      "capabilities": [
+        "background_queue"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-RELIABILITY-CACHE-ASIDE",
+      "title": "Cache-Aside & Freshness",
+      "category": "reliability",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:freshness_scope_and_benchmark_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-TENANT-ISOLATION",
+        "SOL-CROSS-OBSERVABILITY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_CLOUD_PATTERNS",
+        "REF_TENANT"
+      ],
+      "path": "patterns/reliability/sol-reliability-cache-aside.md",
+      "summary": "Повторные дорогие чтения замедляют работу; кэш может вернуть устаревшие или чужие сведения.",
+      "triggers": [
+        "cache_aside"
+      ],
+      "capabilities": [
+        "cache_aside"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-SECURITY-APPLICATION-BOUNDARY",
+      "title": "Application Boundary Security",
+      "category": "security",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:trust_boundaries_and_attack_surface_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CROSS-INPUT-VALIDATION",
+        "SOL-CROSS-SECRET-HANDLING",
+        "SOL-CROSS-TENANT-ISOLATION"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_ASVS",
+        "REF_INPUT",
+        "OWASP_ACCESS_CONTROL_CHEATSHEET",
+        "REF_OWASP_FILES"
+      ],
+      "path": "patterns/security/sol-security-application-boundary.md",
+      "summary": "Недоверенные данные пересекают SQL, shell, HTML, сеть и модель; валидация формы не исключает инъекции или обход прав.",
+      "triggers": [
+        "application_boundary_security"
+      ],
+      "capabilities": [
+        "application_boundary_security"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-UX-VISUAL-REGRESSION",
+      "title": "Visual Regression Testing",
+      "category": "ui-ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:approved_visual_baseline_and_viewports_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-UX-ACCESSIBILITY-RESPONSIVE",
+        "SOL-UX-AGENT-USABILITY"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_PW_VISUAL",
+        "REF_PW_EMULATION",
+        "REF_WAI_TOOLS"
+      ],
+      "path": "patterns/ui-ux/sol-ux-visual-regression.md",
+      "summary": "Тесты функций проходят при перекрытых кнопках, обрезанном тексте и непреднамеренной смене дизайна.",
+      "triggers": [
+        "visual_regression"
+      ],
+      "capabilities": [
+        "visual_regression"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-UX-ACCESSIBILITY-RESPONSIVE",
+      "title": "Accessibility & Responsive Testing",
+      "category": "ui-ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:target_devices_states_and_a11y_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-UX-VISUAL-REGRESSION",
+        "SOL-UX-HUMAN-ACCEPTANCE"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_PW_A11Y",
+        "REF_PW_EMULATION",
+        "REF_WAI_TOOLS"
+      ],
+      "path": "patterns/ui-ux/sol-ux-accessibility-responsive.md",
+      "summary": "Интерфейс работает в desktop тесте, но недоступен с клавиатуры или ломается на узком экране.",
+      "triggers": [
+        "accessibility_responsive"
+      ],
+      "capabilities": [
+        "accessibility_responsive"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-UX-AGENT-USABILITY",
+      "title": "Agent-led Usability Audit",
+      "category": "ui-ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:user_goals_roles_and_evidence_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-UX-VISUAL-REGRESSION",
+        "SOL-UX-ACCESSIBILITY-RESPONSIVE",
+        "SOL-UX-HUMAN-ACCEPTANCE"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_PW_BEST",
+        "REF_WAI_TOOLS",
+        "REF_TEST_PYRAMID"
+      ],
+      "path": "patterns/ui-ux/sol-ux-agent-usability.md",
+      "summary": "Сценарий формально работает, но пользователь не находит действие, делает лишние шаги или не понимает последствие.",
+      "triggers": [
+        "agent_usability_audit"
+      ],
+      "capabilities": [
+        "agent_usability_audit"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-UX-HUMAN-ACCEPTANCE",
+      "title": "Risk-Based Human Acceptance",
+      "category": "ui-ux",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:acceptance_scope_and_risk_owner_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-UX-AGENT-USABILITY",
+        "SOL-UX-ACCESSIBILITY-RESPONSIVE"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_WAI_TOOLS",
+        "REF_DORA_CI",
+        "REF_PW_BEST"
+      ],
+      "path": "patterns/ui-ux/sol-ux-human-acceptance.md",
+      "summary": "Владелец вручную повторяет все сценарии либо автоматический зелёный статус подменяет приемку нового продукта.",
+      "triggers": [
+        "risk_based_human_acceptance"
+      ],
+      "capabilities": [
+        "risk_based_human_acceptance"
       ],
       "selection_mode": "primary"
     }

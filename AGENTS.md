@@ -9,7 +9,7 @@ Use `templates/new-section-manifest.template.yaml` as the checklist/template bef
 
 - Default to read-only unless a task explicitly requires writes in this repository.
 - Do not expand scope beyond the approved repository goal.
-- Do not modify AOS-FARM from this repository.
+- Do not modify the consuming project or AOS-MD from this repository; coordinated consumer updates need their own scope.
 - Do not simulate approval, risk assignment, or human sign-off.
 - When something cannot be established, say `UNKNOWN` or `UNKNOWN_BLOCKED`.
 
@@ -60,7 +60,7 @@ Use `templates/new-section-manifest.template.yaml` as the checklist/template bef
 
 ## Integration templates
 
-- `integration-templates/` defines non-authoritative consumption contracts for future AOS-FARM integration.
+- `integration-templates/` defines non-authoritative consumption contracts for future AOS-MD integration.
 - Do not treat integration templates as Solution Patterns or approval artifacts.
 - Do not let a selection report or router handoff imply execution authority.
 

@@ -30,7 +30,7 @@ Key status values:
 - `UNSUPPORTED_SCHEMA`
 - `UNKNOWN_BLOCKED`
 
-`decision_required: true` means a human must decide through AOS-FARM. It is not an automatic acceptance or rejection.
+`decision_required: true` means a human must decide in the consuming project. It is not an automatic acceptance or rejection.
 
 ## Canonical suggestion typing
 
@@ -44,7 +44,7 @@ Therefore the same `(page_id, state_id)` pair must not appear both as `missing_s
 
 The engine may still report the same `state_id` on different pages if each page independently lacks that state.
 
-## Snapshot identity and coverage limits (0.3.0 candidate)
+## Snapshot identity and coverage limits (0.4.0 candidate)
 
 `library_version` is required and must exactly equal the UX and SOL registry and library versions in the same snapshot root.
 The SOL registry and cards are validated by the SOL loader; UX registry/card identities must agree. Registry, metadata and card paths reject symlink components within the snapshot. Reports use the verified registry version; incompatible or missing versions are invalid.

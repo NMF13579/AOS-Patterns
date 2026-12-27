@@ -44,4 +44,4 @@
 
 ## Provenance
 
-A structured request may optionally carry provenance that points back to the originating Specification and requirement IDs. The Engine validates the structured provenance fields but does not read the referenced Specification file. Missing provenance remains allowed for standalone library use and is surfaced as a review decision for AOS-FARM consumption.
+A structured request may optionally carry provenance that points back to the originating Specification and requirement IDs. The Engine validates the structured provenance fields but does not read the referenced Specification file. Missing provenance remains allowed for standalone library use and is surfaced as a review decision for AOS-MD consumption.

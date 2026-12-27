@@ -17,4 +17,4 @@ It may not:
 - change lifecycle;
 - authorize execution;
 - generate components;
-- control AOS-FARM.
+- control AOS-MD.

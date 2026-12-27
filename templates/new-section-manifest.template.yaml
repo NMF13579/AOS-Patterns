@@ -6,7 +6,7 @@ section_identity:
   section_name: New Section Name
   section_kind: advisory_knowledge_section
   section_root: replace-me-root
-  owner_boundary: AOS-FARM
+  owner_boundary: CONSUMING_PROJECT_AOS_MD
   status: DRAFT
 
 admission_check:
@@ -14,7 +14,7 @@ admission_check:
   structured_input_possible: false
   structured_output_possible: false
   deterministic_validation_possible: false
-  source_of_truth_remains_in_aos_farm: false
+  source_of_truth_remains_in_consuming_project: false
   human_review_required_if_any_false: true
 
 boundary_update:

@@ -1,7 +1,7 @@
 {
   "library_id": "AOS-SOLUTION-PATTERNS",
   "schema_version": 1,
-  "registry_version": "0.3.0",
+  "registry_version": "0.4.0",
   "patterns": [
     {
       "ux_pattern_id": "UX-PAGE-SIGN-IN",

@@ -4,10 +4,10 @@ Reference policy: `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-S
 
 ## Boundary checks
 
-- [ ] Изменение остаётся внутри зоны ответственности `AOS-Solution-Patterns`.
+- [ ] Изменение остаётся внутри зоны ответственности `AOS-Patterns`.
 - [ ] Изменение не переносит в библиотеку управление агентом, проектом, lifecycle, approval, Risk Profile или execution authority.
-- [ ] Изменение не делает `AOS-FARM` зависимым от этой библиотеки как обязательного управляющего слоя.
-- [ ] Изменение не копирует canonical sources `AOS-FARM`.
+- [ ] Изменение не делает `AOS-MD` зависимым от этой библиотеки как обязательного управляющего слоя.
+- [ ] Изменение не копирует canonical sources `AOS-MD`.
 
 ## Content checks
 
@@ -32,5 +32,5 @@ Reference policy: `REPOSITORY_SCOPE_AND_CONTENT_POLICY.md` (`AOS-SP-REPOSITORY-S
 
 ## Human review triggers
 
-- [ ] Если изменение затрагивает boundary между `AOS-FARM` и `AOS-Solution-Patterns`, оно явно помечено для human review.
+- [ ] Если изменение затрагивает boundary между `AOS-MD` и `AOS-Patterns`, оно явно помечено для human review.
 - [ ] Если хотя бы один вопрос о границе ответственности остаётся неясным, решение переведено в `UNKNOWN_BLOCKED`, а не скрыто принято.

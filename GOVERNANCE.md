@@ -9,7 +9,7 @@ This repository is an advisory knowledge layer. It does not assign risk, approve
 - pattern content review
 - integration contract review
 - risk profile assignment
-- AOS-FARM connection decision
+- AOS-MD connection decision
 - merge to main decision
 - first release decision
 

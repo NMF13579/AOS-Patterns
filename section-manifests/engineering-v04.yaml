@@ -1,0 +1,49 @@
+manifest_kind: section_addition_template
+manifest_version: 1
+section_identity:
+  section_id: ENGINEERING-V04
+  section_name: Engineering and UI/UX pattern families
+  section_kind: advisory_knowledge_section
+  section_root: patterns
+  owner_boundary: CONSUMING_PROJECT_AOS_MD
+  status: DRAFT
+admission_check:
+  advisory_only: true
+  structured_input_possible: true
+  structured_output_possible: true
+  deterministic_validation_possible: true
+  source_of_truth_remains_in_consuming_project: true
+  human_review_required_if_any_false: true
+boundary_update:
+  repository_scope_update_required: true
+  may_do:
+    - recommend applicable engineering and UX checks against observed problems
+  must_not_do:
+    - authorize execution or project mutation
+    - assign risk or approve a release
+contracts:
+  executable_or_reviewable: true
+  request_schema_path: schemas/selection-request.schema.json
+  report_schema_path: schemas/selection-report.schema.json
+  deterministic_ordering_notes: reuse existing selector and statuses without new engine
+registry_contract:
+  registry_entrypoint_path: registry.yaml
+  stable_id_prefix: SOL-
+  relation_fields:
+    - prerequisites
+    - required_patterns
+    - related_patterns
+    - incompatible_patterns
+minimum_seed_set:
+  overview_doc_path: docs/engineering-principles-and-pilot.md
+  authoring_guide_path: docs/pattern-authoring-guide.md
+  positive_fixture_path: fixtures/positive/valid-registry.json
+  negative_fixture_path: fixtures/selection/negative/empty-request.json
+  validator_hook: validate_registry
+  test_targets:
+    - tests/test_v04_expansion.py
+human_review_boundary:
+  auto_approval_forbidden: true
+  auto_execution_forbidden: true
+  auto_release_forbidden: true
+  final_acceptance_owner: human_review
