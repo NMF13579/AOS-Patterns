@@ -1380,7 +1380,7 @@
       "pattern_id": "SOL-UX-VISUAL-REGRESSION",
       "title": "Visual Regression Testing",
       "category": "ui-ux",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "maturity": "DRAFT",
       "prerequisites": [
         "decision:approved_visual_baseline_and_viewports_defined"
@@ -1394,10 +1394,11 @@
       "source_ids": [
         "REF_PW_VISUAL",
         "REF_PW_EMULATION",
-        "REF_WAI_TOOLS"
+        "REF_WAI_TOOLS",
+        "REF_UIUX_PILOT_20261228"
       ],
       "path": "patterns/ui-ux/sol-ux-visual-regression.md",
-      "summary": "Тесты функций проходят при перекрытых кнопках, обрезанном тексте и непреднамеренной смене дизайна.",
+      "summary": "Функциональный тест проходит, хотя важное действие находится за экраном, перекрыто или обрезано; похожие снимки скрывают потерю визуального состояния.",
       "triggers": [
         "visual_regression"
       ],
@@ -1410,7 +1411,7 @@
       "pattern_id": "SOL-UX-ACCESSIBILITY-RESPONSIVE",
       "title": "Accessibility & Responsive Testing",
       "category": "ui-ux",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "maturity": "DRAFT",
       "prerequisites": [
         "decision:target_devices_states_and_a11y_defined"
@@ -1424,7 +1425,8 @@
       "source_ids": [
         "REF_PW_A11Y",
         "REF_PW_EMULATION",
-        "REF_WAI_TOOLS"
+        "REF_WAI_TOOLS",
+        "REF_UIUX_PILOT_20261228"
       ],
       "path": "patterns/ui-ux/sol-ux-accessibility-responsive.md",
       "summary": "Интерфейс работает в desktop тесте, но недоступен с клавиатуры или ломается на узком экране.",
@@ -1440,7 +1442,7 @@
       "pattern_id": "SOL-UX-AGENT-USABILITY",
       "title": "Agent-led Usability Audit",
       "category": "ui-ux",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "maturity": "DRAFT",
       "prerequisites": [
         "decision:user_goals_roles_and_evidence_defined"
@@ -1449,16 +1451,19 @@
       "related_patterns": [
         "SOL-UX-VISUAL-REGRESSION",
         "SOL-UX-ACCESSIBILITY-RESPONSIVE",
-        "SOL-UX-HUMAN-ACCEPTANCE"
+        "SOL-UX-HUMAN-ACCEPTANCE",
+        "SOL-TEST-REGRESSION-ORACLE",
+        "SOL-TEST-STRATEGY"
       ],
       "incompatible_patterns": [],
       "source_ids": [
         "REF_PW_BEST",
         "REF_WAI_TOOLS",
-        "REF_TEST_PYRAMID"
+        "REF_TEST_PYRAMID",
+        "REF_UIUX_PILOT_20261228"
       ],
       "path": "patterns/ui-ux/sol-ux-agent-usability.md",
-      "summary": "Сценарий формально работает, но пользователь не находит действие, делает лишние шаги или не понимает последствие.",
+      "summary": "Сценарий формально работает, но видимый текст обещает другой результат, пользователь не находит действие или агент правдоподобно объявляет успех/дефект без достаточных доказательств.",
       "triggers": [
         "agent_usability_audit"
       ],
@@ -1471,7 +1476,7 @@
       "pattern_id": "SOL-UX-HUMAN-ACCEPTANCE",
       "title": "Risk-Based Human Acceptance",
       "category": "ui-ux",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "maturity": "DRAFT",
       "prerequisites": [
         "decision:acceptance_scope_and_risk_owner_defined"
@@ -1485,7 +1490,8 @@
       "source_ids": [
         "REF_WAI_TOOLS",
         "REF_DORA_CI",
-        "REF_PW_BEST"
+        "REF_PW_BEST",
+        "REF_UIUX_PILOT_20261228"
       ],
       "path": "patterns/ui-ux/sol-ux-human-acceptance.md",
       "summary": "Владелец вручную повторяет все сценарии либо автоматический зелёный статус подменяет приемку нового продукта.",

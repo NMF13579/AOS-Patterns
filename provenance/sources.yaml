@@ -685,6 +685,24 @@
       "used_for": [
         "automated checks limitations and human evaluation"
       ]
+    },
+    {
+      "source_id": "REF_UIUX_PILOT_20261228",
+      "title": "Bounded UI/UX comparison on an isolated demo interface, 2026-12-28",
+      "organization": "AOS Patterns / consuming project pilot",
+      "source_type": "project_reference",
+      "version_or_revision": "pilot 2026-12-28; source base 1d9c0e5d829747de55a13bc78ad560ee6cb56461",
+      "retrieved_at": "2026-12-28",
+      "url": "docs/ui-ux-testing-pilot-2026-12-28.md",
+      "license": "Internal empirical digest; raw material not redistributed. Reference only.",
+      "authority_level": "project_observation; bounded author-scored pilot, advisory only",
+      "used_for": [
+        "visual geometry and action oracle",
+        "focus visibility separate from reachability",
+        "semantic label/outcome mismatch",
+        "bounded calibration and selective audit",
+        "separation of findings, proposed fixes, and verified recovery"
+      ]
     }
   ]
 }
