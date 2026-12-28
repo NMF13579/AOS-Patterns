@@ -745,6 +745,62 @@
       "used_for": [
         "atomic business change and message intent, relay may publish more than once"
       ]
+    },
+    {
+      "source_id": "REF_GIT_WORKTREE",
+      "title": "Git worktree",
+      "organization": "Git project",
+      "source_type": "official_documentation",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-28",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "license": "Reference only, not evaluated for redistribution",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "worktree identity and unique working state"
+      ]
+    },
+    {
+      "source_id": "REF_DOCKER_BUILD_GC",
+      "title": "Build garbage collection",
+      "organization": "Docker",
+      "source_type": "official_documentation",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-28",
+      "url": "https://docs.docker.com/build/cache/garbage-collection/",
+      "license": "Reference only, not evaluated for redistribution",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "bounded cache retention"
+      ]
+    },
+    {
+      "source_id": "REF_AWS_ECR_PREVIEW",
+      "title": "Amazon ECR lifecycle policies",
+      "organization": "AWS",
+      "source_type": "official_documentation",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-28",
+      "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html",
+      "license": "Reference only, not evaluated for redistribution",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "preview before lifecycle action"
+      ]
+    },
+    {
+      "source_id": "REF_GITLAB_ARTIFACTS",
+      "title": "Job artifacts",
+      "organization": "GitLab",
+      "source_type": "official_documentation",
+      "version_or_revision": "web edition",
+      "retrieved_at": "2026-12-28",
+      "url": "https://docs.gitlab.com/ci/jobs/job_artifacts/",
+      "license": "Reference only, not evaluated for redistribution",
+      "authority_level": "primary reference; advisory application",
+      "used_for": [
+        "artifact retention and successful-build preservation"
+      ]
     }
   ]
 }

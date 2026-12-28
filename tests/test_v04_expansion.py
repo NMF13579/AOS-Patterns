@@ -28,8 +28,8 @@ class ExpansionTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls): cls.reg=load_registry(ROOT/'registry.yaml')
  def test_counts_and_compatibility(self):
-  self.assertEqual(len(self.reg.patterns),43)
-  self.assertEqual(self.reg.library_version,'0.4.0')
+  self.assertEqual(len(self.reg.patterns),44)
+  self.assertEqual(self.reg.library_version,'0.5.0')
   self.assertEqual(len(json.loads((ROOT/'ux-patterns/registry.yaml').read_text())['patterns']),92)
   self.assertTrue(set(EXPECTED)<=set(self.reg.patterns))
  def test_exact_card_selection_and_blocked_prerequisite(self):

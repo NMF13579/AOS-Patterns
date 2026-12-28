@@ -135,7 +135,7 @@ class PatternGuaranteeRegressions(unittest.TestCase):
     def test_offline_persistent_scoped_operation_and_revocation(self):
         self.check_pattern(OFFLINE)
 
-    def test_catalog_identity_and_counts_unchanged(self):
-        self.assertEqual(self.registry.library_version, '0.4.0')
-        self.assertEqual(len(self.registry.patterns), 43)
+    def test_catalog_identity_and_expected_counts(self):
+        self.assertEqual(self.registry.library_version, '0.5.0')
+        self.assertEqual(len(self.registry.patterns), 44)
         self.assertEqual(len(json.loads((ROOT / 'ux-patterns/registry.yaml').read_text())['patterns']), 92)

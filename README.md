@@ -15,7 +15,7 @@ Repository of Solution Patterns, registry metadata, composition rules, schemas, 
 
 ## Candidate identity
 
-The combined library candidate is version `0.4.0`, schema `1`, status `DRAFT`. Existing pattern IDs are retained. The registry tracks individual card versions, including Idempotency, Retry, Tenant Isolation, Offline Sync and Transactional Messaging at `0.1.1`. Four UI/UX cards have candidate revision `0.2.0` following [the bounded UI/UX pilot](docs/ui-ux-testing-pilot-2026-12-28.md); the library identity and schema are unchanged. The candidate is not a release or installation.
+The combined library candidate is version `0.5.0`, schema `1`, status `DRAFT`. Existing pattern IDs are retained. The isolated 0.5.0 DRAFT adds one advisory Post-Release Hygiene engineering card; v0.4.0 published snapshots remain unchanged. The registry tracks individual card versions, including Idempotency, Retry, Tenant Isolation, Offline Sync and Transactional Messaging at `0.1.1`. Four UI/UX cards have candidate revision `0.2.0` following [the bounded UI/UX pilot](docs/ui-ux-testing-pilot-2026-12-28.md); the library identity and schema are unchanged. The candidate is not a release or installation.
 
 The stable machine ID remains `AOS-SOLUTION-PATTERNS`; 21 original cards are retained, 22 additive DRAFT cards cover architecture, API, data, testing, CI, reliability, security and UI/UX. The 92 UX skeleton entries are unchanged. Display name and repository location may change independently from the digest-bound pin. See [engineering principles and pilot](docs/engineering-principles-and-pilot.md).
 

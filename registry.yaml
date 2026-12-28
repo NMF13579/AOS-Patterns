@@ -1,7 +1,7 @@
 {
   "registry_id": "AOS-SOLUTION-PATTERNS-REGISTRY",
   "schema_version": 1,
-  "registry_version": "0.4.0",
+  "registry_version": "0.5.0",
   "patterns": [
     {
       "pattern_id": "SOL-IDENTITY-USER-REGISTRATION",
@@ -1509,6 +1509,40 @@
       ],
       "capabilities": [
         "risk_based_human_acceptance"
+      ],
+      "selection_mode": "primary"
+    },
+    {
+      "pattern_id": "SOL-DEVOPS-POST-RELEASE-HYGIENE",
+      "title": "Post-Release Hygiene",
+      "category": "devops",
+      "version": "0.1.0",
+      "maturity": "DRAFT",
+      "prerequisites": [
+        "decision:maintenance_policy_and_rollback_defined"
+      ],
+      "required_patterns": [],
+      "related_patterns": [
+        "SOL-CI-RELEASE-ROLLBACK",
+        "SOL-CI-REPRODUCIBLE",
+        "SOL-DATA-BACKUP-RESTORE"
+      ],
+      "incompatible_patterns": [],
+      "source_ids": [
+        "REF_GIT_WORKTREE",
+        "REF_DOCKER_BUILD_GC",
+        "REF_AWS_ECR_PREVIEW",
+        "REF_GITLAB_ARTIFACTS"
+      ],
+      "path": "patterns/devops/sol-devops-post-release-hygiene.md",
+      "summary": "После релизов могут накапливаться зависимости, cache, evidence и временные копии. Само число tracked файлов или одинаковый hash не доказывают, что файлы можно безопасно убрать.",
+      "triggers": [
+        "repository_hygiene",
+        "post_release_cleanup"
+      ],
+      "capabilities": [
+        "repository_hygiene",
+        "post_release_cleanup"
       ],
       "selection_mode": "primary"
     }

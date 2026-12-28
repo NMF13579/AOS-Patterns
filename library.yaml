@@ -2,7 +2,7 @@
   "library_id": "AOS-SOLUTION-PATTERNS",
   "name": "AOS-Patterns",
   "schema_version": 1,
-  "library_version": "0.4.0",
+  "library_version": "0.5.0",
   "status": "DRAFT",
   "default_language": "en",
   "content_model": "markdown_with_structured_frontmatter",
